@@ -3525,6 +3525,16 @@ const GOALS=[
  {id:'confirm',t:'Confirm and remind',s:'Success: customer confirms, reschedules or cancels',need:()=>S.ch.out,tag:'Calls out'},
  {id:'feedback',t:'Collect feedback after a purchase',s:'Success: a rating and one comment',need:()=>S.ch.out,tag:'Calls out'}
 ];
+const CALLW={'Bangladesh':[9,20,6,'BST'],'India':[9,19,5.5,'IST'],'Pakistan':[9,20,5,'PKT'],'Sri Lanka':[9,20,5.5,'IST'],'United Arab Emirates':[9,20,4,'GST'],'Saudi Arabia':[9,21,3,'AST'],'Malaysia':[9,20,8,'MYT'],'Singapore':[9,21,8,'SGT'],'United Kingdom':[8,21,0,'GMT'],'United States':[8,21,-5,'Eastern, strictest zone'],'Canada':[9,21,-5,'Eastern'],'Australia':[9,20,10,'AEST']};
+const hh=n=>{n=((n%24)+24)%24;const H=Math.floor(n),m=Math.round((n-H)*60);return (H%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' am':' pm')};
+const myOff=()=>-new Date().getTimezoneOffset()/60;
+const nowIn=off=>{const d=new Date();return ((d.getUTCHours()+d.getUTCMinutes()/60+off)%24+24)%24};
+function callWin(k){const c=S.camp;c.win=c.win||{};const l=CALLW[k];if(!c.win[k])c.win[k]={from:l[0],to:l[1]};return c.win[k]}
+function winOpen(k){const w=callWin(k),n=nowIn(CALLW[k][2]);return n>=w.from&&n<w.to}
+function winTimeline(k){const w=callWin(k),l=CALLW[k],mo=myOff(),sh=((l[2]-mo)%24+24)%24;
+ const a=(w.from-sh+24)%24,len=w.to-w.from,seg=(s,e)=>`<span style="position:absolute;left:${s/24*100}%;width:${(e-s)/24*100}%;top:0;bottom:0;background:var(--green-100,#18a326);opacity:.85"></span>`;
+ const bar=a+len>24?seg(a,24)+seg(0,a+len-24):seg(a,a+len);
+ return `<div style="position:relative;height:10px;border-radius:99px;background:var(--off-80);overflow:hidden;margin-top:8px" role="img" aria-label="Allowed calling hours shown in your time">${bar}</div><div class="row spread small muted" style="margin-top:3px"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div><div class="small muted" style="margin-top:2px">That is ${hh(a)} to ${hh(a+len)} in your time.</div>`}
 const COUNTRIES={'Bangladesh':'9 am to 8 pm','India':'9 am to 7 pm','Pakistan':'9 am to 8 pm','Sri Lanka':'9 am to 8 pm','United Arab Emirates':'9 am to 8 pm','Saudi Arabia':'9 am to 9 pm','Malaysia':'9 am to 8 pm','Singapore':'9 am to 9 pm','United Kingdom':'8 am to 9 pm','United States':'8 am to 9 pm','Canada':'9 am to 9 pm','Australia':'9 am to 8 pm'};
 const TONES=['Friendly','Professional','Empathetic','Consultative'];
 const COLORS=['#004fff','#0b6b73','#6c69f9','#d92020','#253748'];
@@ -4335,6 +4345,7 @@ V.golive=function(){
  return `<div class="page">${stepper()}<h1>Ready to start work?</h1><p class="sub">Open items don\u2019t stop you. They just tell you what to expect.</p>
  ${f?`<div class="banner warn" style="margin-top:16px"><div><b>${f} source${f>1?'s':''} couldn\u2019t be read.</b> Questions about them go to your team.</div><button class="btn sm" data-act="go" data-id="teach">Fix</button></div>`:''}
  <div class="card" style="margin-top:16px">
+${S.ch.chat?`<div class="field"><span class="lbl">Put the chat on your website</span><div class="card" style="margin:0;padding:14px 16px;box-shadow:none"><div class="small muted">Paste this once, just before the closing &lt;/body&gt; tag of your site. On Shopify or WooCommerce, connecting your store below does this for you.</div><pre style="margin:8px 0;padding:10px 12px;background:var(--off-60);border-radius:10px;overflow-x:auto;font-size:12.5px">&lt;script src="https://chat.reve.example/widget.js" data-agent="${esc((S.name||'agent').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\W+/g,'-'))}" async&gt;&lt;/script&gt;</pre><div class="row" style="gap:8px"><button class="btn sm" data-act="copysnip">Copy code</button><button class="btn sm" data-act="mailsnip">Email it to my developer</button></div></div></div>`:''}
  <div class="field"><span class="lbl">Connect your channels <span class="muted" style="font-weight:400">Optional. Connect what you use</span></span><div class="cgrid">${CONNS.map(([k,t,s])=>`<div class="conn"><span class="lg">${LG[k]}</span><div class="grow"><b>${t}</b><span class="s">${s}</span></div>${S.connected[k]?'<span class="pill ok">Connected</span>':`<button class="btn sm" data-act="connch" data-id="${k}">Connect</button>`}</div>`).join('')}</div></div>
  <div class="field"><span class="lbl">How do you want to start?</span><div>
   ${[['small','Start small <span class="pill info">Recommended</span>','Chat: only visitors on help and product pages. Calls: only outside office hours. Widen whenever you like.'],['draft','Draft mode','Agent suggests replies; your team approves each one'],['all','Everyone, everywhere','']].map(([id,t,s])=>`<button class="opt ${S.rollout===id?'on':''}" data-act="rollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div></div>
@@ -4434,7 +4445,7 @@ V.campaigns=function(){
  if(st===3)h+=safety();
  if(st===4)h+=`<h3>Test on yourself</h3><p class="muted" style="margin-top:6px">The agent calls your own phone with sample details, so you hear exactly what customers will hear.</p><div class="row" style="margin-top:12px"><button class="btn pri" data-act="go" data-id="rehearse" data-tab="out">Open the test call</button><button class="btn" data-act="ctested">${c.tested||(S.tested&&S.tested.out)?'Tested ✓':'I\u2019ve tested it'}</button></div>`;
  if(st===5)h+=`<h3>Dry run</h3><p class="muted" style="margin-top:6px">What the first words would be for 3 real contacts. Nobody is called.</p><div class="list">${[['Alex','4 pm tomorrow'],['Maria','10 am tomorrow'],['Daniel','2:30 pm tomorrow']].map(([n,a])=>`<div class="li"><div class="grow"><b>${n}</b><span>Hi ${n}, this is ${esc(S.name)} from ${biz()}. I\u2019m calling to confirm your appointment at ${a}. Does that still work?</span></div></div>`).join('')}</div>`;
- if(st===6)h+=`<h3>Launch</h3><div style="margin-top:10px">${[['ten','Start with 10% of the list <span class="pill info">Recommended</span>','Calls 13 people first. You review the results, then continue.'],['all','Call everyone','128 people']].map(([id,t,s])=>`<button class="opt ${c.rollout===id?'on':''}" data-act="crollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div>`;
+ if(st===6)h+=`<h3>Launch</h3>${launchWin()}<div style="margin-top:10px">${[['ten','Start with 10% of the list <span class="pill info">Recommended</span>','Calls 13 people first. You review the results, then continue.'],['all','Call everyone','128 people']].map(([id,t,s])=>`<button class="opt ${c.rollout===id?'on':''}" data-act="crollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div>`;
  const can=st===2?c.list:st===3?(c.countries.length&&c.consent):st===4?(c.tested||(S.tested&&S.tested.out)):true;
  h+=`<div class="foot-nav"><button class="btn" data-act="cstep" data-id="${Math.max(1,st-1)}" ${st===1?'disabled':''}>Back</button>${st<6?`<button class="btn pri" data-act="cstep" data-id="${st+1}" ${can?'':'disabled'}>Continue</button>`:`<button class="btn pri" data-act="launch">Launch campaign</button>`}</div></div></div>`;
  return h;
@@ -4444,14 +4455,23 @@ function safety(){
  return `<h3>Where are your customers?</h3><p class="muted" style="margin-top:4px">We apply calling hours and consent rules for each country you pick.</p>
  <div class="field"><span class="lbl">Countries you will call</span><div class="dd"><button class="dd-box ${c.dd?'open':''}" data-act="ddtoggle" aria-haspopup="listbox" aria-expanded="${c.dd}">${c.countries.map(x=>`<span class="chip">${x}</span>`).join('')||'<span class="muted">Choose countries</span>'}<span style="margin-left:auto;color:var(--gray-60)">▾</span></button>${c.dd?`<div class="dd-menu" role="listbox">${Object.keys(COUNTRIES).map(k=>`<button data-act="country" data-id="${k}" role="option" aria-selected="${c.countries.includes(k)}"><span class="cb ${c.countries.includes(k)?'on':''}"></span>${k}</button>`).join('')}</div>`:''}</div></div>
  <div class="field"><span class="lbl">What we will apply</span><div class="list" style="margin-top:0">
- ${c.countries.map(k=>`<div class="li"><span class="dot g"></span><div class="grow"><b>Calling hours · ${k}</b><span>${COUNTRIES[k]}, customer\u2019s local time</span></div><span class="pill ok">Applied</span></div>`).join('')||'<div class="li muted">Pick a country to see its rules.</div>'}
+ ${c.countries.map(k=>{const w=callWin(k),l=CALLW[k],op=winOpen(k),opts=(v)=>{let o='';for(let t=l[0];t<=l[1];t++)o+=`<option value="${t}" ${t===v?'selected':''}>${hh(t)}</option>`;return o};return `<div class="li" style="display:block"><div class="row spread"><div><b>${k}</b> <span class="small muted">Customer\u2019s local time (${l[3]})</span></div><span class="pill ${op?'ok':'warn'}">${op?'Open now':'Closed now. Calls wait'}</span></div><div class="row" style="margin-top:8px;gap:8px"><label class="small muted" for="wf-${k}">Call from</label><select id="wf-${k}" data-bind="camp.win.${k}.from" data-render="1" style="width:auto">${opts(w.from).replace(/<option value="(\d+)"/g,(m,v)=>+v>=w.to?'<option disabled value="'+v+'"':m)}</select><label class="small muted" for="wt-${k}">to</label><select id="wt-${k}" data-bind="camp.win.${k}.to" data-render="1" style="width:auto">${opts(w.to).replace(/<option value="(\d+)"/g,(m,v)=>+v<=w.from?'<option disabled value="'+v+'"':m)}</select><span class="small muted">Legal limit: ${COUNTRIES[k]}</span></div>${winTimeline(k)}</div>`}).join('')||'<div class="li muted">Pick a country to see its rules.</div>'}
+ <div class="li"><span class="dot g"></span><div class="grow"><b>Never at night or outside these hours</b><span>Anyone outside their window waits in a queue. Calls go out by themselves when it opens.</span></div><span class="pill ok">Applied</span></div>
+ <button type="button" class="li" style="width:100%;text-align:left;border:0;background:none;font:inherit;cursor:pointer" data-act="csun" role="switch" aria-checked="${c.sun!==false}"><span class="dot ${c.sun!==false?'g':''}"></span><div class="grow"><b>Skip Sundays and public holidays</b><span>Recommended. Calls move to the next working day</span></div><span class="pill ${c.sun!==false?'ok':''}">${c.sun!==false?'On':'Off'}</span></button>
  <div class="li"><span class="dot g"></span><div class="grow"><b>Do-not-call and opt-outs</b><span>Contacts who asked not to be called are skipped</span></div><span class="pill ok">Applied</span></div></div></div>
  <button class="opt ${c.consent?'on':''}" style="margin-top:12px" data-act="consent" role="checkbox" aria-checked="${c.consent}"><span class="cb"></span><span><b>I confirm these customers agreed to be called</b></span></button>
- <div class="banner warn">The hours shown are examples. Real rules for each country need legal sign-off before launch.</div>`;
+ <div class="banner warn">You can only narrow the hours, never widen them past the legal limit. The limits shown are examples. Real rules for each country need legal sign-off before launch.</div>`;
+}
+function launchWin(){
+ const c=S.camp,ks=c.countries,open=ks.filter(winOpen),wait=ks.filter(k=>!winOpen(k));
+ const nxt=k=>{const w=callWin(k),l=CALLW[k],n=nowIn(l[2]);let d=(w.from-n+24)%24;return hh(((new Date().getHours()+new Date().getMinutes()/60+d)%24))};
+ return `<div class="banner ${wait.length?'warn':'ok'}" style="margin-top:10px"><div><b>Calling hours are respected.</b> ${open.length?`Calling now: ${open.join(', ')}. `:'Nobody is in their calling hours right now. '}${wait.length?`Waiting for their hours: ${wait.map(k=>k+' (opens about '+nxt(k)+' your time)').join(', ')}.`:''}</div></div>`;
 }
 function runView(){
  const r=S.camp.run;
- const msg=r.state==='paused'?`<div class="banner warn"><div><b>Paused automatically.</b> 5 calls in a row weren\u2019t answered. Your caller number may be flagged. Review before you continue.</div><button class="btn sm" data-act="resume">Resume</button></div>`:r.state==='done'?`<div class="banner ok"><div><b>Finished.</b> 128 called · 41 confirmed · 9 rescheduled · 14 no answer.</div></div>`:'';
+ const qn=S.camp.countries.filter(k=>!winOpen(k));
+ const qmsg=qn.length&&r.state==='running'?`<div class="banner info"><div><b>${qn.length} countr${qn.length>1?'ies are':'y is'} waiting for calling hours:</b> ${qn.join(', ')}. Calls start automatically when their window opens.</div></div>`:'';
+ const msg=qmsg+(r.state==='paused'?`<div class="banner warn"><div><b>Paused automatically.</b> 5 calls in a row weren\u2019t answered. Your caller number may be flagged. Review before you continue.</div><button class="btn sm" data-act="resume">Resume</button></div>`:r.state==='done'?`<div class="banner ok"><div><b>Finished.</b> 128 called · 41 confirmed · 9 rescheduled · 14 no answer. Every call was inside its country\u2019s calling hours.</div></div>`:'');
  return `<h3>${r.state==='done'?'Campaign finished':r.state==='paused'?'Campaign paused':'Campaign running'}</h3><div class="progress" style="margin-top:12px"><i style="width:${r.pct}%"></i></div><div class="row spread small muted" style="margin-top:6px"><span>${Math.round(r.pct*1.28)} of 128 called</span><span>${r.pct}%</span></div>${msg}<div class="row" style="margin-top:14px"><button class="btn" data-act="newcamp">New campaign</button></div>`;
 }
 function tickCampaign(){
@@ -4634,6 +4654,9 @@ const A={
  clist(){S.camp.list=true},
  ddtoggle(){S.camp.dd=!S.camp.dd},
  country(d){const c=S.camp.countries,i=c.indexOf(d.id);if(i>=0)c.splice(i,1);else c.push(d.id)},
+ copysnip(){try{navigator.clipboard.writeText('<scr'+'ipt src="https://chat.reve.example/widget.js" async></scr'+'ipt>')}catch(e){}toast('Code copied.')},
+ mailsnip(){toast('Email drafted (simulated).')},
+ csun(){S.camp.sun=S.camp.sun===false},
  consent(){S.camp.consent=!S.camp.consent},
  ctested(){S.camp.tested=true},
  crollout(d){S.camp.rollout=d.id},
@@ -4642,7 +4665,7 @@ const A={
  newcamp(){S.camp=fresh().camp},
  bell(){S.bell=!S.bell;if(S.bell)S.unread=0},
  notif(d){const n=S.notifs.find(x=>x.id===d.id);S.bell=false;if(n)go(n.view)},
- reset(){clearT();S=fresh();render()}
+ reset(){if(!window.__noConfirm&&!confirm('Start over? This clears everything you set up in this prototype.'))return;clearT();S=fresh();render()}
 };
 A.apiopen=()=>{S.api.open=true};
 A.apiclose=()=>{S.api.open=false};
@@ -4678,7 +4701,7 @@ function onInput(e){
  const t=e.target;
  if(t.dataset&&t.dataset.act==='color-input'){S.color=t.value;render();return}
  if(t.dataset&&t.dataset.bind){
-  const p=t.dataset.bind.split('.');let o=S;while(p.length>1)o=o[p.shift()];o[p[0]]=t.value;
+  const p=t.dataset.bind.split('.');let o=S;while(p.length>1)o=o[p.shift()];o[p[0]]=(t.tagName==='SELECT'&&/^\d+$/.test(t.value))?+t.value:t.value;
   if(t.dataset.render)render();
  }
 }
