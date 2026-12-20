@@ -19,7 +19,7 @@
   --red-10:#fbe8e8;--red-20:#f7d2d2;--red-90:#d92020;--red-100:#b10606;
   --yellow-10:#fdf6eb;--yellow-20:#fdf0dc;--yellow-100:#f4b24e;--amber-text:#8a5a12;
   --purple-20:#e2e1fe;
-  --primary:var(--blue-90);--border:var(--off-100);--muted:var(--gray-80);
+  --primary:var(--blue-90);--border:var(--off-100);--muted:#5b7186;
   --brand:#004fff;
   --shadow-sm:0 3px 12px rgba(67,77,101,.14);--shadow-md:0 7px 25px rgba(67,77,101,.14);
   --focus:0 0 0 3px rgba(119,161,255,.5);
@@ -41,20 +41,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .side{background:var(--white);border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;padding:4px 8px 16px}
 .logo i{width:28px;height:28px;border-radius:8px;background:var(--primary);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
-.nav-h{font-size:11px;font-weight:600;color:var(--gray-60);text-transform:uppercase;letter-spacing:.05em;padding:14px 10px 4px}
+.nav-h{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:14px 10px 4px}
 .nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;font-weight:500;color:var(--gray-100);cursor:pointer}
 .nav:hover{background:var(--off-60)}
 .nav.on{background:var(--blue-30);color:var(--blue-100);font-weight:600}
 .nav .badge{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--red-90)}
 .nav .badge.y{background:var(--yellow-100)}
 .nav[disabled]{opacity:.45;cursor:not-allowed}
-.side .foot{margin-top:auto;padding:12px 10px 0;font-size:12px;color:var(--gray-60)}
+.side .foot{margin-top:auto;padding:12px 10px 0;font-size:12px;color:var(--muted)}
 .link{background:none;border:0;color:var(--primary);cursor:pointer;padding:0;font-weight:500;text-decoration:underline}
 .main{display:flex;flex-direction:column;min-width:0;height:100%}
 .top{display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--white);border-bottom:1px solid var(--border);min-height:56px;flex-wrap:wrap}
 .top .t{font-weight:600;font-size:15px}
 .meter{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
 .meter .seg{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--off-80);color:var(--gray-100)}
+.meter .seg.compact{display:none}
 .meter .seg i{width:7px;height:7px;border-radius:50%;background:var(--gray-40)}
 .meter .seg.ok{background:var(--green-10);color:var(--green-100)}.meter .seg.ok i{background:var(--green-90)}
 .meter .seg.warn{background:var(--yellow-20);color:var(--amber-text)}.meter .seg.warn i{background:var(--yellow-100)}
@@ -71,7 +72,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .page{max-width:980px;margin:0 auto}
 .page.wide{max-width:1120px}
 .sub{color:var(--muted);margin-top:4px}
-@media(max-width:820px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border);gap:4px}.side .logo,.side .nav-h,.side .foot{display:none}.nav{white-space:nowrap;width:auto}.pop{right:12px}}
+@media(max-width:820px){.meter .seg:not(.compact){display:none}.meter .seg.compact{display:flex}.top{padding:8px 14px}.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border);gap:4px}.side .logo,.side .nav-h,.side .foot{display:none}.nav{white-space:nowrap;width:auto}.pop{right:12px}}
 
 /* stepper */
 .stepper{display:flex;gap:0;margin:0 0 20px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
@@ -206,7 +207,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--black);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:var(--shadow-md);max-width:92vw}
 .big{font-size:28px;font-weight:700}
 .kpi{display:grid;gap:2px}
-.demo{font-size:11.5px;color:var(--gray-60)}
+.demo{font-size:11.5px;color:var(--muted)}
+h1:focus{outline:none}
 .hero-card{background:linear-gradient(135deg,var(--blue-20),#fff);border:1px solid var(--blue-40);border-radius:16px;padding:26px}
 </style>
 </head>
@@ -225,9 +227,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const T=[];
-const later=(fn,ms)=>{const id=setTimeout(fn,ms);T.push(id);return id};
-const clearT=()=>{while(T.length)clearTimeout(T.pop())};
+const TG={};
+const later=(fn,ms,g='misc')=>{const id=setTimeout(fn,ms);(TG[g]=TG[g]||[]).push(id);return id};
+const clearT=g=>{(g?[g]:Object.keys(TG)).forEach(k=>{(TG[k]||[]).splice(0).forEach(clearTimeout)})};
+const laterR=(fn,ms)=>later(fn,ms,'read'),laterC=(fn,ms)=>later(fn,ms,'call');
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800)}
 const uid=(()=>{let n=0;return()=>'i'+(++n)})();
@@ -243,34 +246,34 @@ const GOALS=[
 const COUNTRIES={'Bangladesh':'9 am to 8 pm','India':'9 am to 7 pm','Pakistan':'9 am to 8 pm','Sri Lanka':'9 am to 8 pm','United Arab Emirates':'9 am to 8 pm','Saudi Arabia':'9 am to 9 pm','Malaysia':'9 am to 8 pm','Singapore':'9 am to 9 pm','United Kingdom':'8 am to 9 pm','United States':'8 am to 9 pm','Canada':'9 am to 9 pm','Australia':'9 am to 8 pm'};
 const TONES=['Friendly','Professional','Empathetic','Consultative'];
 const COLORS=['#004fff','#0b6b73','#6c69f9','#d92020','#253748'];
-const VOICES=[['Ayesha','Warm · Female'],['Arif','Calm · Male'],['Sana','Bright · Female']];
-const SAMPLE_GAPS=['Do you do custom blouse stitching?','Is there a student discount?'];
+const VOICES=[['Ava','Warm · Female'],['Noah','Calm · Male'],['Sofia','Bright · Female']];
+const SAMPLE_GAPS=['Do you do custom tailoring?','Is there a student discount?'];
 
 function fresh(){return{
- view:'home',hired:false,live:false,url:'nakshithreads.com',
+ view:'home',hired:false,live:false,url:'maisonlumiere.com',
  ch:{chat:true,in:true,out:false},team:'team',
  sources:[],notifs:[],unread:0,fix:null,add:null,tmp:{},
  goals:{answer:true,leads:true,book:false,confirm:false,feedback:false},
  conn:{shopify:false,calendar:false},
  handover:['Customer asks for a person','Customer sounds upset','Refund or payment issue'],
  never:['Promise discounts','Give medical or legal advice'],
- name:'',tone:'Consultative',greeting:'',color:COLORS[0],voice:'Ayesha',
+ name:'',tone:'Consultative',greeting:'',color:COLORS[0],voice:'Ava',
  words:[
-  {w:'Nakshi Threads',note:'Your business name',st:'ok',say:''},
-  {w:'Jamdani',note:'Product name',st:'bad',say:''},
-  {w:'Dr. Rahman',note:'Person name',st:'ok',say:''},
-  {w:'Dhakai',note:'Product name',st:'new',say:''}],
- terms:[{w:'COD',m:'cash on delivery'},{w:'bKash',m:'a mobile payment service',hear:'',off:true}],
+  {w:'Maison Lumière',note:'Your business name',st:'bad',say:''},
+  {w:'Chambray',note:'Product name',st:'ok',say:''},
+  {w:'Dr. Nguyen',note:'Person name',st:'ok',say:''},
+  {w:'Pashmina',note:'Product name',st:'new',say:''}],
+ terms:[{w:'SKU',m:'the item code on the tag'},{w:'Klarna',m:'a buy now, pay later service',hear:'',off:true}],
  shapeTab:'say',playing:null,
  taught:[],gaps:SAMPLE_GAPS.slice(),over:{},
  visited:{},scen:{},rtab:'chat',chat:[],call:null,callMode:'full',
- camp:{step:1,goal:'confirm',script:'',list:false,countries:['Bangladesh'],consent:false,tested:false,rollout:'ten',run:null,dd:false},
- dd:false,bell:false,rollout:'small',connected:{web:false,phone:false}
+ camp:{step:1,goal:'confirm',script:'',list:false,countries:['United States'],consent:false,tested:false,rollout:'ten',run:null,dd:false},
+ dd:false,bell:false,rollout:'small',connected:{web:false,phone:false},callType:'normal',help:false,hq:{chat:null,in:null,out:null},hello:null,tested:{}
 }}
 let S=fresh();
 
 /* ---------- derived ---------- */
-const biz=()=>S.url?'Nakshi Threads':'Your business';
+const biz=()=>S.url?'Maison Lumière':'Your business';
 const hasVoice=()=>S.ch.in||S.ch.out;
 const ready=()=>S.sources.filter(s=>s.st==='ready').length;
 const failed=()=>S.sources.filter(s=>s.st==='failed');
@@ -280,7 +283,7 @@ function summary(){
  let s='';if(!a.length&&!S.ch.out)return null;
  if(a.length)s+='answers '+a.join(' and ');
  if(S.ch.out)s+=(a.length?' and ':'')+'makes outgoing calls';
- return 'one agent that '+s+(S.team==='team'?', with Live Chat for your team.':', with no team backup.');
+ return 'one agent that '+s+(S.team==='team'?(S.ch.chat?', with Live Chat for your team.':', with a teammate to transfer calls to.'):', with no team backup.');
 }
 function activeGoals(){return GOALS.filter(g=>S.goals[g.id]&&g.need())}
 function skills(){
@@ -300,7 +303,7 @@ const norm=q=>q.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').tri
 
 /* ---------- reading simulation ---------- */
 function startReading(){
- clearT();S.sources=[];
+ clearT('read');S.sources=[];
  if(!S.url){return}
  const u=S.url;
  S.sources=[
@@ -311,46 +314,75 @@ function startReading(){
   {id:'rates',name:'delivery-rates.pdf',detail:'Linked from your delivery page',st:'reading',kind:'file'}
  ];
  const set=(id,st,detail,reason)=>{const s=S.sources.find(x=>x.id===id);if(!s||s.st==='skipped')return;s.st=st;if(detail)s.detail=detail;s.reason=reason||null;if(S.view==='teach'||S.view==='home')render()};
- later(()=>set('products','ready','48 products'),1500);
- later(()=>set('policies','ready','Returns, delivery, payment · 3 pages'),2400);
- [3,8,14,22].forEach((n,i)=>later(()=>{const s=S.sources.find(x=>x.id==='help');if(s&&s.st==='reading'){s.detail='Reading page '+n+' of 22';if(S.view==='teach')render()}},1200+i*1000));
- later(()=>set('help','ready','Help centre · 22 pages'),5200);
- later(()=>{set('stores','failed','Your site asks bots not to read this page','robots');if(!S.notifs.some(n=>n.id==='nf-stores')){S.notifs.unshift({id:'nf-stores',kind:'bad',title:'A page couldn\u2019t be read',body:'Your agent can\u2019t answer store-location questions yet. Fix it in a minute.',view:'teach'});S.unread++;render()}},3200);
- later(()=>{set('rates','failed','This PDF is a scanned picture, so there is no text to read','scanned');S.notifs.unshift({id:'nf-rates',kind:'bad',title:'A file couldn\u2019t be read',body:'delivery-rates.pdf has no readable text. Paste the text instead.',view:'teach'});S.unread++;render()},3900);
+ laterR(()=>set('products','ready','48 products'),1500);
+ laterR(()=>set('policies','ready','Returns, delivery, payment · 3 pages'),2400);
+ [3,8,14,22].forEach((n,i)=>laterR(()=>{const s=S.sources.find(x=>x.id==='help');if(s&&s.st==='reading'){s.detail='Reading page '+n+' of 22';if(S.view==='teach')render()}},1200+i*1000));
+ laterR(()=>set('help','ready','Help centre · 22 pages'),5200);
+ laterR(()=>{set('stores','failed','Your site asks bots not to read this page','robots');if(!S.notifs.some(n=>n.id==='nf-stores')){S.notifs.unshift({id:'nf-stores',kind:'bad',title:'A page couldn\u2019t be read',body:'Your agent can\u2019t answer store-location questions yet. Fix it in a minute.',view:'teach'});S.unread++;render()}},3200);
+ laterR(()=>{set('rates','failed','This PDF is a scanned picture, so there is no text to read','scanned');S.notifs.unshift({id:'nf-rates',kind:'bad',title:'A file couldn\u2019t be read',body:'delivery-rates.pdf has no readable text. Paste the text instead.',view:'teach'});S.unread++;render()},3900);
 }
 
 /* ---------- chat engine ---------- */
-function respond(q){
- const n=norm(q),has=(...w)=>w.some(x=>n.includes(x));
- const team=S.team==='team';
- if(/\b0?1\d{9}\b|\b\S+@\S+\.\S+/.test(q)){S.scen.lead=true;return{topic:'lead',text:'Thanks! I\u2019ve saved your details and a teammate will follow up soon.',src:'Saved as a lead'}}
- if(has('terrible','angry','worst','furious','unacceptable','useless')){S.scen.handover=true;return{topic:'upset',text:team?'I\u2019m really sorry about that. I\u2019m bringing in a teammate to help you right now.':'I\u2019m really sorry about that. I\u2019ve passed your message on, and we\u2019ll email you today.',src:'Rule: customer sounds upset',handover:true}}
- if(has('person','human','teammate','real agent','talk to someone')){S.scen.handover=true;return{topic:'human',text:team?'Of course. I\u2019m connecting you to a teammate now.':'Sure. I\u2019ve noted your message and we\u2019ll email you back.',src:'Rule: customer asks for a person',handover:true}}
- if(has('return','refund','exchange')){S.scen.q=true;return{topic:'returns',text:'Returns are accepted within 7 days of delivery, unused and with tags.',src:'Returns policy'}}
- if(has('deliver','shipping','how long','ship')){S.scen.q=true;const r=S.sources.find(x=>x.id==='rates'&&x.st==='ready');return{topic:'delivery',text:'We deliver inside Dhaka in 2 days and the rest of Bangladesh in 4 to 5 days.'+(r?' Express delivery costs BDT 120.':''),src:r?'Delivery page, delivery rates':'Delivery page'}}
- if(has('pay','bkash','cod','cash','card')){S.scen.q=true;return{topic:'payment',text:'You can pay by card, bKash, or cash on delivery.',src:'Payment policy'}}
- if(has('jamdani','saree','sari','price','cotton','cost')){S.scen.q=true;return{topic:'products',text:'Our Jamdani sarees start at BDT 4,500. Handmade ones take about 5 days to prepare.',src:'Products'}}
- if(has('store','location','address','visit','open','hours')){
-  const ok=S.sources.find(x=>x.id==='stores'&&x.st==='ready');
-  if(ok){S.scen.q=true;return{topic:'stores',text:'Our Dhanmondi store is open 10 am to 8 pm, every day except Friday morning.',src:'Store page'}}
+const STOP=new Set(['what','does','have','your','with','that','this','from','about','when','where','which','there','their','would','could','should','please','much','many','long']);
+function findOver(n){
+ const a=new Set(n.split(' ').filter(w=>w.length>2));
+ for(const k of Object.keys(S.over)){
+  if(k.slice(0,2)!=='u:')continue;
+  const b=new Set(k.slice(2).split(' ').filter(w=>w.length>2));
+  let sh=0;a.forEach(w=>{if(b.has(w))sh++});
+  if(k==='u:'+n||(sh>=2&&sh/Math.min(a.size,b.size)>=.6))return{key:k,text:S.over[k]};
  }
- S.scen.unknown=true;S.gaps.unshift(q);
+ return null;
+}
+function fromText(words){
+ for(const s of S.sources){
+  if(s.st!=='ready'||!s.text)continue;
+  for(const p of s.text.split(/(?<=[.!?])\s+|\n+/)){
+   if(norm(p).split(' ').some(w=>w.length>3&&!STOP.has(w)&&words.has(w)))return{name:s.name,text:p.trim()};
+  }
+ }
+ return null;
+}
+function respond(q,dry){
+ const n=norm(q),tok=n.split(' '),words=new Set(tok.concat(tok.map(w=>w.replace(/s$/,'')))),padded=' '+n+' ';
+ const has=(...w)=>w.some(x=>x.includes(' ')?padded.includes(' '+x+' '):words.has(x));
+ const mark=k=>{if(!dry)S.scen[k]=true};
+ const team=S.team==='team';
+ if(/\+?\d[\d\s().-]{7,}\d|\b\S+@\S+\.\S+/.test(q)){mark('lead');return{topic:'lead',text:'Thanks! I\u2019ve saved your details and a teammate will follow up soon.',src:'Saved as a lead'}}
+ if(has('terrible','angry','worst','furious','unacceptable','useless')){mark('handover');return{topic:'upset',text:team?'I\u2019m really sorry about that. I\u2019m bringing in a teammate to help you right now.':'I\u2019m really sorry about that. I\u2019ve passed your message on, and we\u2019ll email you today.',src:'Rule: customer sounds upset',handover:true}}
+ if(has('person','human','teammate','real agent','talk to someone')){mark('handover');return{topic:'human',text:team?'Of course. I\u2019m connecting you to a teammate now.':'Sure. I\u2019ve noted your message and we\u2019ll email you back.',src:'Rule: customer asks for a person',handover:true}}
+ if(S.url){
+  if(has('return','refund','exchange')){mark('q');return{topic:'returns',text:'Returns are accepted within 30 days of delivery, unused and with tags.',src:'Returns policy'}}
+  if(has('deliver','delivery','shipping','ship','how long')){mark('q');const r=S.sources.find(x=>x.id==='rates'&&x.st==='ready');return{topic:'delivery',text:'We deliver in New York in 2 days and the rest of the US in 4 to 5 days.'+(r?' Express delivery costs $12.':''),src:r?'Delivery page, delivery rates':'Delivery page'}}
+  if(has('pay','payment','klarna','paypal','cash','card','apple pay')){mark('q');return{topic:'payment',text:'You can pay by card, PayPal, Apple Pay or Klarna.',src:'Payment policy'}}
+  if(has('shirt','scarf','pashmina','chambray','price','cotton','cost')){mark('q');return{topic:'products',text:'Our Chambray shirts start at $48. Pashmina scarves are made to order and take about 5 days.',src:'Products'}}
+  if(has('store','location','address','visit','open','hours')){
+   const ok=S.sources.find(x=>x.id==='stores'&&x.st==='ready');
+   if(ok){mark('q');return{topic:'stores',text:'Our SoHo store is open 10 am to 8 pm, every day.',src:'Store page'}}
+  }
+ }else{
+  const h=fromText(words);
+  if(h){mark('q');return{topic:'t:'+h.name,text:h.text,src:h.name}}
+ }
+ const mo=findOver(n);
+ if(mo)return{topic:mo.key,text:mo.text,src:'Taught answer',tag:'Taught'};
+ mark('unknown');if(!dry)S.gaps.unshift(q);
  return{topic:'u:'+n,text:team?'I\u2019m not sure about that one. I\u2019ve passed it to your team and will add it to what I learn.':'I\u2019m not sure about that one. I\u2019ve noted it for the team.',src:'Not in what it knows',unknown:true};
 }
 function sendChat(q){
  if(!q.trim())return;
  S.chat.push({who:'u',text:q});
  let r=respond(q);const key=r.topic;
- if(S.over[key]){r={...r,text:S.over[key],tag:'Taught'}}
+ if(S.over[key]&&!r.tag){r={...r,text:S.over[key],tag:'Taught',unknown:false}}
  S.chat.push({who:'a',text:r.text,src:r.src,tag:r.tag,key,unknown:r.unknown});
  S.tested=S.tested||{};S.tested.chat=true;
 }
 
 /* ---------- call simulation ---------- */
-function lineAgent(text){return text}
 function buildScript(kind){
- const w=S.words.find(x=>x.w==='Jamdani'),fixed=w.st==='fixed';
- const bk=S.terms.find(x=>x.w==='bKash'&&!x.off);
+ const w=S.words.find(x=>x.w==='Maison Lumière')||{st:'ok',say:''},fixed=w.st==='fixed';
+ const bk=S.terms.find(x=>x.w==='Klarna'&&!x.off);
+ const team=S.team==='team',ct=S.callType;
  if(kind==='out'){
   const t=S.tmp,fn=t.fn||'Alex',ap=t.ap||'4 pm tomorrow';
   return [
@@ -358,24 +390,27 @@ function buildScript(kind){
    ['u','Yes, that works for me.'],
    ['a','Great, you\u2019re confirmed. We\u2019ll see you then. Goodbye!']];
  }
+ if(ct==='angry')return[['u','This is the third time my order is late. This is terrible.'],['a',team?'I\u2019m really sorry about that. I\u2019m transferring you to a teammate right now.':'I\u2019m really sorry about that. I\u2019ve noted it and we\u2019ll call you back today.']];
+ if(ct==='person')return[['u','Can I speak to a person?'],['a',team?'Of course. Connecting you to a teammate now.':'Sure. I\u2019ve taken a message and we\u2019ll call you back.']];
+ if(ct==='unknown')return[['u','Do you sell wedding dresses?'],['a','I\u2019m not sure about that one. I\u2019ve passed it to your team.']];
  return [
-  ['u','Hi, do you deliver to Dhaka?'],
-  ['a',fixed?'Yes! We deliver inside Dhaka in 2 days. For the '+w.say+' collection there\u2019s a handmade wait of 5 days.':'Yes! We deliver inside Dhaka in 2 days. For the \u0001Jamdani\u0002 collection there\u2019s a handmade wait of 5 days.',fixed?null:{flag:'Mispronounced',word:'Jamdani'}],
-  ['u','Great. Do you take bKash?'],
-  ['a',bk?'Yes, bKash, cards and cash on delivery are all fine.':'Sorry, can you repeat that?',bk?null:{flag:'Misheard',term:'bKash'}]];
+  ['u','Hi, do you deliver to New York?'],
+  ['a',fixed?'Yes! '+w.say+' delivers in New York in 2 days. Made-to-order pieces take about 5 days.':'Yes! \u0001Maison Lumière\u0002 delivers in New York in 2 days. Made-to-order pieces take about 5 days.',fixed?null:{flag:'Mispronounced',word:'Maison Lumière'}],
+  ['u','Great. Do you take Klarna?'],
+  ['a',bk?'Yes, Klarna, PayPal and cards are all fine.':'Sorry, can you repeat that?',bk?null:{flag:'Misheard',term:'Klarna'}]];
 }
 function startCall(kind,mode){
- clearT();
+ clearT('call');
  const script=buildScript(kind);
  S.call={kind,mode:mode||'full',phase:kind==='out'?'ring':'live',state:'Connecting',cap:'',secs:0,lines:[]};
- if(kind==='out'){later(()=>{if(S.call){S.call.phase='accept';render()}},1800);render();return}
+ if(kind==='out'){laterC(()=>{if(S.call){S.call.phase='accept';render()}},1800);render();return}
  runScript(script);
 }
 function runScript(script){
  const c=S.call;c.phase='live';c.state='Connecting';render();
  let t=900;
  script.forEach((l,i)=>{
-  later(()=>{
+  laterC(()=>{
    if(!S.call)return;
    const [who,text,flag]=l;
    c.state=who==='a'?'Speaking':'Listening';c.cap=text;c.capWho=who;
@@ -385,16 +420,16 @@ function runScript(script){
   },t);
   t+=2600;
  });
- later(()=>{if(S.call){endCall()}},t);
- const tick=()=>{if(S.call&&S.call.phase==='live'){S.call.secs++;const e=$('#secs');if(e)e.textContent=fmt(S.call.secs);later(tick,1000)}};
- later(tick,1000);
+ laterC(()=>{if(S.call){endCall()}},t);
+ const tick=()=>{if(S.call&&S.call.phase==='live'){S.call.secs++;const e=$('#secs');if(e)e.textContent=fmt(S.call.secs);laterC(tick,1000)}};
+ laterC(tick,1000);
 }
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function endCall(){
- const c=S.call;if(!c)return;clearT();
+ const c=S.call;if(!c)return;clearT('call');
  c.phase='review';c.state='Ended';
  S.tested=S.tested||{};
- if(c.kind==='out'){S.tested.out=true;S.scen.confirm=true}else{S.tested.in=true;S.scen.call=true}
+ if(c.kind==='out'){S.tested.out=true;S.scen.confirm=true}else{S.tested.in=true;S.scen.call=true;if(S.callType==='angry'||S.callType==='person')S.scen.handover=true;if(S.callType==='unknown'){S.scen.unknown=true;if(!S.gaps.includes('Do you sell wedding dresses?'))S.gaps.unshift('Do you sell wedding dresses?')}}
  if(c.mode==='widget'){S.chat.push({who:'a',text:'Voice call ended · '+fmt(c.secs),src:'',key:'callend',sys:true});c.mode='full';S.call=null;render();return}
  render();
 }
@@ -424,11 +459,12 @@ function hire(){
    </div></div>
   <div class="field"><span class="lbl">When the agent can\u2019t help, who steps in?</span>
    <div>
-    ${opt('team',S.team==='team','My team <span class="pill info" style="margin-left:4px">Recommended</span>','Adds Live Chat, a shared inbox where your team takes over','setTeam',true)}
+    ${opt('team',S.team==='team','My team <span class="pill info" style="margin-left:4px">Recommended</span>',(S.ch.chat?'Adds Live Chat, a shared inbox where your team takes over':'Calls are transferred to a teammate\u2019s phone'),'setTeam',true)}
     ${opt('none',S.team==='none','Nobody. AI agent only','It takes a message and emails you instead','setTeam',true)}
    </div></div>
+  ${S.help?helpCard():''}
   <div class="sum">${sm?'<b>You\u2019re setting up:</b> '+sm+' <span class="demo">Behind the scenes: '+productType()+'</span>':'<b>Pick at least one way customers reach you.</b>'}</div>
-  <div class="row spread" style="margin-top:16px"><span class="muted small">Not sure? Most shops start with chat and incoming calls.</span><button class="btn pri" data-act="start" ${sm?'':'disabled'}>Start setup · about 10 minutes</button></div>
+  <div class="row spread" style="margin-top:16px"><button class="link" data-act="help">Not sure? Help me choose</button><button class="btn pri" data-act="start" ${sm?'':'disabled'}>Start setup · about 10 minutes</button></div>
  </div></div>`;
 }
 function opt(id,on,t,s,act,radio){return `<button class="opt ${on?'on':''}" data-act="${act}" data-id="${id}" role="${radio?'radio':'checkbox'}" aria-checked="${on}"><span class="cb ${radio?'rb':''}"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`}
@@ -461,13 +497,26 @@ function meterParts(){
 }
 function readyList(){return `<div class="list">${meterParts().map(p=>`<div class="li"><span class="dot ${p.c==='ok'?'g':p.c==='warn'?'y':''}"></span><div class="grow"><b>${p.n}</b><span>${p.sub}</span></div><span class="pill ${p.c}">${p.c==='ok'?'Done':p.c==='warn'?'Needs attention':'Not yet'}</span></div>`).join('')}</div>`}
 
+/* --- Hire helper + hello card --- */
+function helpCard(){
+ const q=[['chat','Do customers message you online (website, WhatsApp, Instagram)?'],['in','Do customers phone you?'],['out','Do you want to call customers (reminders, follow-ups)?']];
+ const done=q.every(([k])=>S.hq[k]!==null);
+ return `<div class="card" style="margin-top:16px;padding:14px 16px"><h3>Answer three quick questions</h3>${q.map(([k,t])=>`<div class="row spread" style="margin-top:10px"><span>${t}</span><span class="row" style="gap:6px"><button class="btn sm ${S.hq[k]===true?'pri':''}" data-act="hq" data-k="${k}" data-v="1">Yes</button><button class="btn sm ${S.hq[k]===false?'pri':''}" data-act="hq" data-k="${k}" data-v="0">No</button></span></div>`).join('')}<div class="row" style="margin-top:12px"><button class="btn pri sm" data-act="happly" ${done?'':'disabled'}>Use these answers</button><button class="btn sm" data-act="help">Close</button></div></div>`;
+}
+function helloCard(){
+ if(ready()<1)return '';
+ const h=S.hello;
+ return `<div class="card" style="margin:14px 0;padding:14px 16px"><div class="row spread"><h3>Say hello to your agent</h3><span class="pill ok">Ready to answer</span></div><p class="muted small" style="margin-top:2px">It already knows everything marked Ready. Ask it something from your own site.</p><div class="chips" style="margin-top:8px">${['How long does delivery take?','What is your returns policy?','Where is your store?'].map(q=>`<button class="btn sm" data-act="hello" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>${h?`<div class="bub u" style="margin-top:10px;display:inline-block">${esc(h.q)}</div><div class="bub a" style="margin-top:6px">${esc(h.text)}</div><div class="src" style="margin-top:4px">${h.unknown?'<span class="tag" style="background:var(--yellow-20);color:var(--amber-text)">Not in what it knows yet</span>':'Used: <span class="tag">'+esc(h.src)+'</span>'}</div>`:''}</div>`;
+}
+
 /* --- Teach --- */
 V.teach=function(){
  const f=failed(),n=S.sources.length;
  let html=`<div class="page">${stepper()}<h1>What should your agent know?</h1><p class="sub">It only answers from what you give it here.</p>`;
  if(S.hired&&n===0)html+=`<div class="banner info">You have no website, so tell us about your business another way: paste text or upload a file below.</div>`;
- else if(f.length)html+=`<div class="banner warn"><span class="dot y" style="margin-top:6px"></span><div><b>${f.length} source${f.length>1?'s':''} need attention.</b> Your agent already knows ${ready()} source${ready()===1?'':'s'}, so you can keep going. We\u2019ll remind you on Home and in the bell.</div></div>`;
+ else if(f.length)html+=`<div class="banner warn"><span class="dot y" style="margin-top:6px"></span><div><b>${f.length} source${f.length>1?'s':''} need attention.</b> Your agent already knows ${ready()} source${ready()===1?'':'s'}, so you can keep going. We\u2019ll remind you on Home and in the bell, and email you in an hour if it\u2019s still open.</div></div>`;
  else if(ready()>0&&ready()===n)html+=`<div class="banner ok">Everything was read. Your agent knows ${n} sources.</div>`;
+ html+=helloCard();
  html+=`<div class="list">${S.sources.map(srcRow).join('')||'<div class="li muted">No sources yet.</div>'}</div>`;
  html+=`<div class="sep"></div><div class="row"><button class="btn sm" data-act="add" data-id="page">Add website page</button><label class="btn sm" for="file">Upload files (.pdf .docx .txt .csv)</label><input id="file" type="file" multiple accept=".pdf,.docx,.txt,.csv" hidden><button class="btn sm" data-act="add" data-id="text">Paste text</button><button class="btn sm" data-act="connect">Connect store</button></div>`;
  if(S.add==='page')html+=`<div class="card" style="margin-top:12px"><label class="lbl" for="addp">Page address</label><div class="row" style="margin-top:6px"><input id="addp" type="text" data-bind="tmp.page" value="${esc(S.tmp.page||'')}" placeholder="${esc(S.url||'yourshop.com')}/faq" style="flex:1;min-width:200px"><button class="btn pri" data-act="addpage">Add</button><button class="btn" data-act="add" data-id="">Cancel</button></div></div>`;
@@ -490,7 +539,7 @@ function fixPanel(s){
   <div class="fixopt"><div class="grow"><b>Send these steps to my developer</b><span class="s">Copies the steps so you can paste them into an email</span></div><button class="btn sm" data-act="copysteps">Copy steps</button></div>${textOpt}${skip}`;
  return `<h4>Fix "${esc(s.name)}"</h4><div class="small" style="margin-bottom:8px">We couldn\u2019t find text inside this file. Pick the quickest way:</div>${textOpt}
   <div class="fixopt"><div class="grow"><b>Upload a different version</b><span class="s">PDF with selectable text, Word, Excel, CSV</span></div><label class="btn sm" for="filefix">Upload</label><input id="filefix" data-fixid="${s.id}" type="file" accept=".pdf,.docx,.txt,.csv" hidden></div>${skip}`
-  +(S.tmp.fixtext===s.id?`<div style="margin-top:10px"><label class="lbl" for="ft">Paste the text from this file</label><textarea id="ft" data-bind="tmp.ftext" placeholder="For example: Dhaka 60 BDT, outside Dhaka 110 BDT, express 120 BDT">${esc(S.tmp.ftext||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="savefix" data-id="${s.id}">Save text</button></div></div>`:'');
+  +(S.tmp.fixtext===s.id?`<div style="margin-top:10px"><label class="lbl" for="ft">Paste the text from this file</label><textarea id="ft" data-bind="tmp.ftext" placeholder="For example: New York $6, rest of US $9, express $12">${esc(S.tmp.ftext||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="savefix" data-id="${s.id}">Save text</button></div></div>`:'');
 }
 
 /* --- Goals --- */
@@ -515,7 +564,7 @@ function addBox(k){return `<div class="row" style="margin-top:8px"><input type="
 V.shape=function(){
  S.visited.shape=true;
  if(!S.name)S.name=biz()+' Assistant';
- if(!S.greeting)S.greeting=`Hi! I\u2019m ${S.name}. Ask me about delivery, returns or our sarees.`;
+ if(!S.greeting)S.greeting=`Hi! I\u2019m ${S.name}. Ask me about delivery, returns or our collection.`;
  let h=`<div class="page wide">${stepper()}<h1>${hasVoice()?'How should it sound and look?':'How should it look and talk?'}</h1><p class="sub">Everything can be changed later.</p><div class="grid g2" style="margin-top:16px;align-items:start"><div class="card" style="margin-top:0">
  <div class="field" style="margin-top:0"><label for="nm">Customer-facing name</label><input id="nm" type="text" data-bind="name" data-render="1" value="${esc(S.name)}"></div>
  <div class="field"><span class="lbl">Communication style</span><div class="chips" style="margin-top:0">${TONES.map(t=>`<button class="opt ${S.tone===t?'on':''}" style="width:auto;padding:7px 13px" data-act="tone" data-id="${t}"><b style="font-size:13px">${t}</b></button>`).join('')}</div></div>
@@ -525,7 +574,7 @@ V.shape=function(){
   h+=`<div class="sep"></div><div class="lbl">Voice</div><div style="margin-top:8px">${VOICES.map(([v,d])=>`<button class="opt ${S.voice===v?'on':''}" data-act="voice" data-id="${v}"><span class="cb rb"></span><span><b>${v}</b><span class="s">${d}</span></span></button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="speak" data-t="${esc(S.greeting)}">Play greeting</button></div>`;
  }
  h+=`</div><div>`;
- h+=`<div class="card" style="margin-top:0"><h3>Live preview</h3><div class="phone" style="height:260px;margin-top:10px;box-shadow:none"><div class="ph-head" style="background:${S.color}">${esc(S.name)}</div><div class="ph-body"><div class="bub a">${esc(S.greeting)}</div><div class="bub u">Do you deliver to Dhaka?</div><div class="bub a">${S.tone==='Professional'?'Yes. Delivery in Dhaka takes 2 days.':S.tone==='Empathetic'?'Great question! Yes, we do. It takes 2 days in Dhaka.':S.tone==='Friendly'?'Yep! We deliver in Dhaka in 2 days':'Yes we do. Delivery in Dhaka takes 2 days. Want help choosing something?'}</div></div></div></div>`;
+ h+=`<div class="card" style="margin-top:0"><h3>Live preview</h3><div class="phone" style="height:260px;margin-top:10px;box-shadow:none"><div class="ph-head" style="background:${S.color}">${esc(S.name)}</div><div class="ph-body"><div class="bub a">${esc(S.greeting)}</div><div class="bub u">Do you deliver to New York?</div><div class="bub a">${S.tone==='Professional'?'Yes. Delivery in New York takes 2 days.':S.tone==='Empathetic'?'Great question! Yes, we do. It takes 2 days in New York.':S.tone==='Friendly'?'Yep! We deliver in New York in 2 days':'Yes we do. Delivery in New York takes 2 days. Want help choosing something?'}</div></div></div></div>`;
  if(hasVoice())h+=wordsCard();
  h+=`</div></div>${nextPrev('shape')}</div>`;
  return h;
@@ -534,13 +583,13 @@ function wordsCard(){
  let h=`<div class="card"><h3>Words</h3><div class="tabs"><button class="${S.shapeTab==='say'?'on':''}" data-act="stab" data-id="say">Say it right</button><button class="${S.shapeTab==='know'?'on':''}" data-act="stab" data-id="know">Understand these words</button></div>`;
  if(S.shapeTab==='say'){
   const bad=S.words.filter(w=>w.st==='bad'||w.st==='new').length;
-  h+=`<div class="banner info"><span>We found <b>${S.words.length} words</b> on your website that a voice may get wrong. Press Play to hear each one.</span></div><div class="list">`;
+  h+=`<div class="banner info"><span>${S.words.length?'We found <b>'+S.words.length+' words</b> on your website that a voice may get wrong. Press Play to hear each one.':'No words found yet. Add names a caller might hear.'} <span class="pill new">Prototype: detection simulated</span></span></div><div class="list">`;
   S.words.forEach((w,i)=>{
    const pill=w.st==='ok'?'<span class="pill ok">Sounds right</span>':w.st==='fixed'?'<span class="pill ok">Fixed</span>':w.st==='bad'?'<button class="btn sm pri" data-act="wfix" data-i="'+i+'">Fix</button>':'<span class="pill">Not checked</span> <button class="btn sm" data-act="wfix" data-i="'+i+'">Fix</button>';
-   h+=`<div class="li"><button class="btn sm" data-act="play" data-i="${i}">${S.playing===i?'Playing…':'Play'}</button><div class="grow"><b>${esc(w.w)}</b><span>${w.st==='bad'?'Heard as "jam-DAN-ee". ':''}${esc(w.note)}${w.say?' · says "'+esc(w.say)+'"':''}</span></div>${pill}</div>`;
+   h+=`<div class="li"><button class="btn sm" data-act="play" data-i="${i}">${S.playing===i?'Playing…':'Play'}</button><div class="grow"><b>${esc(w.w)}</b><span>${w.st==='bad'?'Heard as "MAY-son LOO-mee-er". ':''}${esc(w.note)}${w.say?' · says "'+esc(w.say)+'"':''}</span></div>${pill}</div>`;
    if(S.fix==='w'+i)h+=wordFix(i);
   });
-  h+='</div>';
+  h+=`</div><div class="row" style="margin-top:10px"><input type="text" id="nw" data-bind="tmp.nw" value="${esc(S.tmp.nw||'')}" placeholder="Add a word or name" aria-label="Add a word or name" style="flex:1;min-width:150px"><button class="btn sm" data-act="addword">Add</button></div>`;
  }else{
   h+=`<div class="banner info"><span>Teach it meanings, short forms and how customers might be misheard.</span></div><div class="list">`;
   S.terms.filter(t=>!t.off).forEach((t,i)=>h+=`<div class="li"><div class="grow"><b>${esc(t.w)}</b><span>means: ${esc(t.m)}${t.hear?'. Customers may say "'+esc(t.hear)+'"':''}</span></div><span class="tag">Meaning</span></div>`);
@@ -550,7 +599,7 @@ function wordsCard(){
 }
 function wordFix(i){
  const w=S.words[i];
- return `<div class="drawer"><h4>Fix "${esc(w.w)}"</h4><div class="row"><input id="wsay" type="text" data-bind="tmp.say" value="${esc(S.tmp.say!=null?S.tmp.say:(w.say||(w.w==='Jamdani'?'jum-DAH-nee':'')))}" style="flex:1;min-width:160px"><button class="btn sm pri" data-act="hear">Hear it</button></div><div class="small muted" style="margin:6px 0 8px">Write it the way it sounds. Capitals mark the stressed part.</div><div class="row"><button class="btn sm pri" data-act="savesay" data-i="${i}">Save and apply to calls and greeting</button><button class="btn sm" data-act="wfix" data-i="${i}">Cancel</button></div></div>`;
+ return `<div class="drawer"><h4>Fix "${esc(w.w)}"</h4><div class="row"><input id="wsay" type="text" data-bind="tmp.say" value="${esc(S.tmp.say!=null?S.tmp.say:(w.say||(w.w==='Maison Lumière'?'may-ZOHN loo-mee-AIR':'')))}" style="flex:1;min-width:160px"><button class="btn sm pri" data-act="hear">Hear it</button></div><div class="small muted" style="margin:6px 0 8px">Write it the way it sounds. Capitals mark the stressed part.</div><div class="row"><button class="btn sm pri" data-act="savesay" data-i="${i}">Save and apply to calls and greeting</button><button class="btn sm" data-act="wfix" data-i="${i}">Cancel</button></div></div>`;
 }
 
 /* --- Rehearse --- */
@@ -558,9 +607,9 @@ const SCEN=()=>{
  const r=[];
  if(S.ch.chat){
   r.push({k:'q',t:'Answer a question about delivery or returns',go:()=>{S.rtab='chat';sendChat('How long does delivery take?')}});
-  if(S.goals.leads)r.push({k:'lead',t:'Collect a lead',go:()=>{S.rtab='chat';sendChat('I\u2019d like to order. Call me on 01712345678')}});
+  if(S.goals.leads)r.push({k:'lead',t:'Collect a lead',go:()=>{S.rtab='chat';sendChat('I\u2019d like to order. Call me on 212 555 0142')}});
   r.push({k:'handover',t:'Hand over to a person',go:()=>{S.rtab='chat';sendChat('Can I talk to a person?')}});
-  r.push({k:'unknown',t:'Handle something it doesn\u2019t cover',go:()=>{S.rtab='chat';sendChat('Do you sell wedding lehengas?')}});
+  r.push({k:'unknown',t:'Handle something it doesn\u2019t cover',go:()=>{S.rtab='chat';sendChat('Do you sell wedding dresses?')}});
  }
  if(S.ch.in)r.push({k:'call',t:'Take a call',go:()=>{S.rtab='in';startCall('in')}});
  if(S.ch.out)r.push({k:'confirm',t:'Confirm an appointment (call)',go:()=>{S.rtab='out'}});
@@ -570,8 +619,11 @@ V.rehearse=function(){
  const tabs=[];if(S.ch.chat)tabs.push(['chat','Chat']);if(S.ch.in)tabs.push(['in','Incoming call']);if(S.ch.out)tabs.push(['out','Outgoing call']);
  if(!tabs.find(t=>t[0]===S.rtab))S.rtab=tabs[0][0];
  let panel=S.rtab==='chat'?chatPanel():S.rtab==='in'?callPanel('in'):outPanel();
+ const t0=S.tested||{};
+ const nx=S.ch.in&&!t0.in&&S.rtab!=='in'?['in','Next, hear it on a call. Try a normal caller, then an angry one.']:S.ch.out&&!t0.out&&S.rtab!=='out'?['out','Next, let your agent call you and hear the outgoing script.']:null;
+ const nudge=nx?`<div class="banner info"><div>${nx[1]}</div><button class="btn sm" data-act="rtab" data-id="${nx[0]}">Open</button></div>`:'';
  return `<div class="page wide">${stepper()}<h1>Rehearse</h1><p class="sub">Try your agent like a customer would. Fix anything that sounds wrong, right where you see it.</p>
- <div class="tabs">${tabs.map(([id,t])=>`<button class="${S.rtab===id?'on':''}" data-act="rtab" data-id="${id}">${t}</button>`).join('')}</div>
+ <div class="tabs">${tabs.map(([id,t])=>`<button class="${S.rtab===id?'on':''}" data-act="rtab" data-id="${id}">${t}</button>`).join('')}</div>${nudge}
  <div class="reh" style="margin-top:16px"><div class="stagebox">${panel}</div><div>${teachPanel()}</div></div>${nextPrev('rehearse')}</div>`;
 };
 function teachPanel(){
@@ -584,8 +636,8 @@ function chatPanel(){
  const c=S.call&&S.call.mode==='widget'&&S.call.phase==='live'?S.call:null;
  return `<div class="phone"><div class="ph-head" style="background:${S.color}"><span>${esc(S.name)}</span>${S.ch.in?`<button data-act="widgetcall">Call</button>`:''}</div>
  <div class="ph-body" id="msgs">${c?`<div class="callstrip"><span>On a call · <span id="secs">${fmt(c.secs)}</span></span><button data-act="endcall">End</button></div>`:''}${S.chat.map((m,i)=>msg(m,i)).join('')}</div>
- <div class="qs"><button data-act="quick" data-q="Can I return a sari after 10 days?">Returns after 10 days</button><button data-act="quick" data-q="Where is your store?">Store location</button><button data-act="quick" data-q="This is terrible, I am angry">Angry customer</button><button data-act="quick" data-q="Can I talk to a person?">Asks for a person</button><button data-act="quick" data-q="Do you sell wedding lehengas?">Something not covered</button></div>
- <form class="ph-foot" data-form="chat"><input id="chatIn" type="text" placeholder="Type a message" autocomplete="off" aria-label="Type a message"><button class="btn pri" type="submit">Send</button></form></div>`;
+ <div class="qs"><button data-act="quick" data-q="Can I return a shirt after 10 days?">Returns after 10 days</button><button data-act="quick" data-q="Where is your store?">Store location</button><button data-act="quick" data-q="This is terrible, I am angry">Angry customer</button><button data-act="quick" data-q="Can I talk to a person?">Asks for a person</button><button data-act="quick" data-q="Do you sell wedding dresses?">Something not covered</button></div>
+ <form class="ph-foot" data-form="chat"><input id="chatIn" type="text" data-bind="tmp.chatIn" value="${esc(S.tmp.chatIn||'')}" placeholder="Type a message" autocomplete="off" aria-label="Type a message"><button class="btn pri" type="submit">Send</button></form></div>`;
 }
 function msg(m,i){
  if(m.who==='u')return `<div class="bub u">${esc(m.text)}${m.spoken?' <span class="tag">spoken</span>':''}</div>`;
@@ -599,7 +651,7 @@ function msg(m,i){
 }
 function callPanel(kind){
  const c=S.call&&S.call.kind===kind&&S.call.mode==='full'?S.call:null;
- if(!c)return `<div class="phone"><div class="callbg"><div class="state">${kind==='in'?'Incoming call test':''}</div><div class="orb"></div><div class="cap">Hear your agent answer a call. You can interrupt it any time, just like a real caller.</div><div class="ctl" style="margin-top:auto"><button class="btn pri" style="width:auto;border-radius:999px;padding:0 22px;height:46px" data-act="startcall" data-id="in">Start a test call</button></div></div></div>`;
+ if(!c)return `<div class="phone"><div class="callbg"><div class="state">${kind==='in'?'Incoming call test':''}</div><div class="orb"></div><div class="cap">Hear your agent answer a call. You can interrupt it any time, just like a real caller.</div><div class="chips" style="justify-content:center">${[['normal','Normal caller'],['angry','Angry customer'],['person','Asks for a person'],['unknown','Not covered']].map(([k,t])=>`<button class="btn sm" style="${S.callType===k?'background:#fff;color:#253748':'background:rgba(255,255,255,.15);color:#fff;border-color:transparent'}" data-act="ctype" data-id="${k}" aria-pressed="${S.callType===k}">${t}</button>`).join('')}</div><div class="ctl" style="margin-top:auto"><button class="btn pri" style="width:auto;border-radius:999px;padding:0 22px;height:46px" data-act="startcall" data-id="in">Start a test call</button></div></div></div>`;
  if(c.phase==='review')return reviewPanel(c);
  const cap=c.cap.replace(/\u0001([^\u0002]*)\u0002/g,'<em>$1</em>');
  return `<div class="phone"><div class="callbg"><div class="state">${c.state} · <span id="secs">${fmt(c.secs)}</span></div><div class="orb ${c.state==='Speaking'?'speaking':c.state==='Listening'?'listening':''}"></div><div class="cap" aria-live="polite">${c.cap?'“'+cap+'”':''}</div><div class="small" style="opacity:.7">You can interrupt at any time</div><div class="ctl"><button data-act="nop">Mute</button><button data-act="nop">Type</button><button data-act="nop">Speaker</button><button class="end" data-act="endcall">End</button></div></div></div>`;
@@ -613,7 +665,7 @@ function reviewPanel(c){
   let h=`<div class="tl ${l.who}"><span class="who">${l.who==='a'?'Agent':'You'}</span>${txt}${l.flag&&!l.done?` <span class="pill bad">${l.flag}</span>`:''}${l.flag&&l.done?' <span class="pill ok">Fixed</span>':''}</div>`;
   if(l.flag&&!l.done){
    h+=`<div class="acts">${l.flag==='Mispronounced'?`<button class="hl" data-act="rvfixp" data-i="${i}">Fix pronunciation</button>`:`<button class="hl" data-act="rvterm" data-i="${i}">Add as understood word</button>`}<button data-act="rvdismiss" data-i="${i}">Not an issue</button></div>`;
-   if(S.fix==='rv'+i)h+=`<div class="fixbox"><b>Fix "Jamdani"</b><div class="row"><input id="rvsay" type="text" data-bind="tmp.rvsay" value="${esc(S.tmp.rvsay!=null?S.tmp.rvsay:'jum-DAH-nee')}" style="flex:1;min-width:120px"><button class="btn sm" data-act="hear" data-k="rvsay">Hear it</button></div><div class="acts"><button class="hl" data-act="rvsave" data-i="${i}">Save</button></div></div>`;
+   if(S.fix==='rv'+i)h+=`<div class="fixbox"><b>Fix "Maison Lumière"</b><div class="row"><input id="rvsay" type="text" data-bind="tmp.rvsay" value="${esc(S.tmp.rvsay!=null?S.tmp.rvsay:'may-ZOHN loo-mee-AIR')}" style="flex:1;min-width:120px"><button class="btn sm" data-act="hear" data-k="rvsay">Hear it</button></div><div class="acts"><button class="hl" data-act="rvsave" data-i="${i}">Save</button></div></div>`;
   }
   return h;}).join('')}
  <div class="row" style="margin-top:6px"><button class="btn sm" data-act="${c.kind==='out'?'outagain':'startcall'}" data-id="in">Call again</button></div></div></div>`;
@@ -621,14 +673,14 @@ function reviewPanel(c){
 function outPanel(){
  const c=S.call&&S.call.kind==='out'&&S.call.mode==='full'?S.call:null;
  if(c&&c.phase==='review')return reviewPanel(c);
- if(c&&c.phase==='ring')return `<div class="phone"><div class="callbg"><div class="state">Calling your phone</div><div class="orb"></div><div class="cap">Calling ${esc(S.tmp.ph||'+880 17•• ••• •••')}…</div><div class="ctl"><button class="end" data-act="endcall">End</button></div></div></div>`;
+ if(c&&c.phase==='ring')return `<div class="phone"><div class="callbg"><div class="state">Calling your phone</div><div class="orb"></div><div class="cap">Calling ${esc(S.tmp.ph||'+1 212 ••• ••••')}…</div><div class="ctl"><button class="end" data-act="endcall">End</button></div></div></div>`;
  if(c&&c.phase==='accept')return `<div class="phone"><div class="callbg" style="justify-content:center"><div class="state">Incoming call</div><div class="big" style="font-size:20px">${esc(S.name)}</div><div class="cap" style="min-height:40px">Your phone is ringing. In this prototype, press Accept to answer.</div><div class="ctl" style="margin-top:20px"><button class="end" data-act="endcall">Decline</button><button style="background:var(--green-90)" data-act="accept">Accept</button></div></div></div>`;
  if(c)return callPanel('out_live');
  return `<div class="phone"><div class="ph-head" style="background:var(--off-60);color:var(--black)">Test an outgoing call</div><div class="ph-body" style="gap:4px;padding:16px">
  <label class="lbl" for="oj">Which job?</label><select id="oj"><option>Confirm tomorrow\u2019s appointment</option></select>
  <div class="lbl" style="margin-top:10px">Pretend to be this customer</div>
  <input type="text" id="ofn" data-bind="tmp.fn" value="${esc(S.tmp.fn||'Alex')}" aria-label="first_name"><input type="text" id="oap" data-bind="tmp.ap" value="${esc(S.tmp.ap||'4 pm tomorrow')}" aria-label="appointment" style="margin-top:6px">
- <label class="lbl" for="oph" style="margin-top:10px">Your phone</label><input type="tel" id="oph" data-bind="tmp.ph" value="${esc(S.tmp.ph||'+880 1712 345678')}">
+ <label class="lbl" for="oph" style="margin-top:10px">Your phone</label><input type="tel" id="oph" data-bind="tmp.ph" value="${esc(S.tmp.ph||'+1 212 555 0142')}">
  <button class="btn pri" data-act="startcall" data-id="out" style="margin-top:14px">Call my phone</button>
  <div class="banner info" style="margin-top:12px;font-size:12px">Your phone will ring from your agent\u2019s number. Prototype: the call is simulated.</div>
  <div class="muted small" style="margin-top:6px">After the call you\u2019ll see if the goal was reached, plus a transcript you can fix.</div></div></div>`;
@@ -693,7 +745,7 @@ V.campaigns=function(){
  if(st===2)h+=`<h3>Choose who to call</h3><div class="row" style="margin-top:12px"><button class="btn ${c.list?'':'pri'}" data-act="clist">${c.list?'List loaded':'Use sample list'}</button><span class="muted small">Or upload a CSV or paste up to 20 numbers (not wired in this prototype)</span></div>${c.list?`<div class="banner ok"><div><b>128 contacts found.</b> 12 skipped: they asked not to be called or have no country code.</div></div>`:''}`;
  if(st===3)h+=safety();
  if(st===4)h+=`<h3>Test on yourself</h3><p class="muted" style="margin-top:6px">The agent calls your own phone with sample details, so you hear exactly what customers will hear.</p><div class="row" style="margin-top:12px"><button class="btn pri" data-act="go" data-id="rehearse" data-tab="out">Open the test call</button><button class="btn" data-act="ctested">${c.tested||(S.tested&&S.tested.out)?'Tested ✓':'I\u2019ve tested it'}</button></div>`;
- if(st===5)h+=`<h3>Dry run</h3><p class="muted" style="margin-top:6px">What the first words would be for 3 real contacts. Nobody is called.</p><div class="list">${[['Alex','4 pm tomorrow'],['Mina','10 am tomorrow'],['Rafiq','2:30 pm tomorrow']].map(([n,a])=>`<div class="li"><div class="grow"><b>${n}</b><span>Hi ${n}, this is ${esc(S.name)} from ${biz()}. I\u2019m calling to confirm your appointment at ${a}. Does that still work?</span></div></div>`).join('')}</div>`;
+ if(st===5)h+=`<h3>Dry run</h3><p class="muted" style="margin-top:6px">What the first words would be for 3 real contacts. Nobody is called.</p><div class="list">${[['Alex','4 pm tomorrow'],['Maria','10 am tomorrow'],['Daniel','2:30 pm tomorrow']].map(([n,a])=>`<div class="li"><div class="grow"><b>${n}</b><span>Hi ${n}, this is ${esc(S.name)} from ${biz()}. I\u2019m calling to confirm your appointment at ${a}. Does that still work?</span></div></div>`).join('')}</div>`;
  if(st===6)h+=`<h3>Launch</h3><div style="margin-top:10px">${[['ten','Start with 10% of the list <span class="pill info">Recommended</span>','Calls 13 people first. You review the results, then continue.'],['all','Call everyone','128 people']].map(([id,t,s])=>`<button class="opt ${c.rollout===id?'on':''}" data-act="crollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div>`;
  const can=st===2?c.list:st===3?(c.countries.length&&c.consent):st===4?(c.tested||(S.tested&&S.tested.out)):true;
  h+=`<div class="foot-nav"><button class="btn" data-act="cstep" data-id="${Math.max(1,st-1)}" ${st===1?'disabled':''}>Back</button>${st<6?`<button class="btn pri" data-act="cstep" data-id="${st+1}" ${can?'':'disabled'}>Continue</button>`:`<button class="btn pri" data-act="launch">Launch campaign</button>`}</div></div></div>`;
@@ -719,7 +771,7 @@ function tickCampaign(){
  r.pct=Math.min(100,r.pct+5);
  if(r.pct>=60&&!r.pausedOnce){r.state='paused';r.pausedOnce=true;notify('warn','Campaign paused','5 calls in a row weren\u2019t answered. Your caller number may be flagged. Review.','campaigns')}
  else if(r.pct>=100){r.state='done';notify('ok','Campaign finished','128 called · 41 confirmed · 9 rescheduled · 14 no answer.','campaigns')}
- else later(tickCampaign,500);
+ else later(tickCampaign,500,'camp');
  if(S.view==='campaigns'||true)render();
 }
 
@@ -737,7 +789,7 @@ function sidebar(){
  ${it('rehearse','Rehearsal','',!S.hired)}
  ${it('golive','Go live','',!S.hired)}
  <div class="nav-h">Work</div>
- ${it('inbox','Live Chat inbox','',!S.hired||S.team!=='team')}
+ ${it('inbox','Live Chat inbox','',!S.hired||S.team!=='team'||!S.ch.chat)}
  ${it('campaigns','Campaigns','',!S.hired)}
  ${it('analytics','Agent analytics','',!S.hired)}
  <div class="foot">Prototype · sample data<br><button class="link" data-act="reset">Start over</button></div>`;
@@ -745,24 +797,38 @@ function sidebar(){
 function topbar(){
  const titles={home:'Home',teach:'What it knows',goals:'The job',shape:'Shape',rehearse:'Rehearsal',golive:'Go live',inbox:'Live Chat inbox',campaigns:'Campaigns',analytics:'Agent analytics'};
  const m=S.hired?meterParts():[];
- return `<span class="t">${titles[S.view]||''}</span>${S.hired&&!S.live?`<div class="meter" aria-label="Setup progress">${m.map(p=>`<span class="seg ${p.c}"><i></i>${p.n}</span>`).join('')}</div>`:'<span style="margin-left:auto"></span>'}
+ return `<span class="t">${titles[S.view]||''}</span>${S.hired&&!S.live?`<div class="meter" aria-label="Setup progress">${m.map(p=>`<span class="seg ${p.c}"><i></i>${p.n}</span>`).join('')}<span class="seg compact ${m.filter(p=>p.c==='ok').length===4?'ok':m.some(p=>p.c)?'warn':''}"><i></i>${m.filter(p=>p.c==='ok').length} of 4 ready</span></div>`:'<span style="margin-left:auto"></span>'}
  <button class="bell" data-act="bell" aria-label="Notifications">🔔${S.unread?`<b>${S.unread}</b>`:''}</button>
  ${S.bell?`<div class="pop"><h4>Notifications</h4>${S.notifs.map(n=>`<button class="it" data-act="notif" data-id="${n.id}"><span class="dot ${n.kind==='bad'?'r':n.kind==='warn'?'y':'g'}" style="margin-top:6px"></span><span><b>${esc(n.title)}</b><span class="s">${esc(n.body)}</span></span></button>`).join('')||'<div class="empty">Nothing needs you right now.</div>'}</div>`:''}`;
 }
+let lastView=null;
+function focusKey(){
+ const a=document.activeElement;
+ if(!a||a===document.body||!a.closest('#content,#side,#top'))return null;
+ if(a.id)return{id:a.id,s:a.selectionStart,e:a.selectionEnd};
+ const d=a.dataset;
+ return d&&d.act?{act:d.act,id2:d.id,i:d.i,k:d.k,v:d.v}:null;
+}
+function restoreFocus(k){
+ if(!k)return;
+ const e=k.id?document.getElementById(k.id):[...document.querySelectorAll('[data-act="'+k.act+'"]')].find(x=>x.dataset.id===k.id2&&x.dataset.i===k.i&&x.dataset.k===k.k&&x.dataset.v===k.v);
+ if(!e)return;
+ e.focus({preventScroll:true});
+ if(k.s!=null){try{e.setSelectionRange(k.s,k.e)}catch(_){}}
+}
 function render(){
- const act=document.activeElement;
- const keep=act&&act.id&&act.matches('input,textarea')?{id:act.id,s:act.selectionStart,e:act.selectionEnd}:null;
- const sc=$('#content').scrollTop;
+ const key=focusKey(),sc=$('#content').scrollTop,changed=lastView!==S.view;
  $('#side').innerHTML=sidebar();
  $('#top').innerHTML=topbar();
  $('#content').innerHTML=(V[S.view]||home)();
- $('#content').scrollTop=sc;
- if(keep){const e=document.getElementById(keep.id);if(e){e.focus();try{e.setSelectionRange(keep.s,keep.e)}catch(_){}}}
+ lastView=S.view;
+ if(changed){const h=$('#content h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+ else{$('#content').scrollTop=sc;restoreFocus(key)}
  const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;
  document.documentElement.style.setProperty('--brand',S.color);
 }
 function go(id,tab){
- if(S.view==='rehearse'&&id!=='rehearse'&&S.call){clearT();S.call=null}
+ if(S.view==='rehearse'&&id!=='rehearse'&&S.call){clearT('call');S.call=null}
  S.view=id;S.fix=null;S.add=null;S.bell=false;
  if(tab)S.rtab=tab;
  render();$('#content').scrollTop=0;
@@ -771,23 +837,32 @@ function go(id,tab){
 /* ---------- actions ---------- */
 const A={
  toggleCh(d){S.ch[d.id]=!S.ch[d.id]},
+ help(){S.help=!S.help},
+ hq(d){S.hq[d.k]=d.v==='1'},
+ happly(){const h=S.hq;if(!h.chat&&!h.in&&!h.out){toast('Pick at least one way customers reach you.');return}S.ch.chat=h.chat;S.ch.in=h.in;S.ch.out=h.out;S.help=false;toast('Done. You can still change these.')},
+ hello(d){const r=respond(d.q,true);S.hello={q:d.q,text:r.text,src:r.src,unknown:!!r.unknown}},
+ ctype(d){S.callType=d.id},
+ addword(){const w=(S.tmp.nw||'').trim();if(!w)return toast('Type the word first.');S.words.push({w,note:'Added by you',st:'new',say:''});S.tmp.nw=''},
  setTeam(d){S.team=d.id},
  nosite(){S.url='';toast('No problem. You\u2019ll describe your business instead.')},
  start(){
-  if(!summary())return;S.hired=true;S.live=false;S.name='';S.greeting='';
-  if(S.ch.chat&&S.ch.in&&S.ch.out)S.goals.confirm=true;
+  if(!summary())return;S.hired=true;S.live=false;
+  S.name=biz()+' Assistant';
+  S.greeting=S.url?`Hi! I\u2019m ${S.name}. Ask me about delivery, returns or our collection.`:`Hi! I\u2019m ${S.name}. How can I help you today?`;
+  if(S.ch.out)S.goals.confirm=true;if(!S.ch.chat)S.goals.leads=false;
+  if(!S.url)S.words=[];
   startReading();S.view='teach';
  },
  go(d){if(d.disabled)return;go(d.id,d.tab||null);return 'skip'},
  add(d){S.add=d.id||null;S.tmp={}},
  addpage(){const u=(S.tmp.page||'').trim();if(!u)return toast('Type a page address first.');S.sources.push({id:uid(),name:u,detail:'Reading…',st:'reading',kind:'page'});const id=S.sources[S.sources.length-1].id;S.add=null;S.tmp={};later(()=>{const s=S.sources.find(x=>x.id===id);if(s){s.st='ready';s.detail='1 page';render()}},1400)},
- addtext(){const t=(S.tmp.text||'').trim();if(!t)return toast('Paste some text first.');S.sources.push({id:uid(),name:(S.tmp.tname||'Pasted text').trim()||'Pasted text',detail:t.length+' characters',st:'ready',kind:'text'});S.add=null;S.tmp={};toast('Added. Your agent can use it now.')},
+ addtext(){const t=(S.tmp.text||'').trim();if(!t)return toast('Paste some text first.');S.sources.push({id:uid(),name:(S.tmp.tname||'Pasted text').trim()||'Pasted text',detail:t.length+' characters',st:'ready',kind:'text',text:t});S.add=null;S.tmp={};toast('Added. Your agent can use it now.')},
  connect(){S.sources.push({id:uid(),name:'Shopify catalog',detail:'48 products (simulated)',st:'ready',kind:'store'});toast('Prototype: store connection is simulated.')},
  fix(d){S.fix=S.fix===d.id?null:d.id;S.tmp={}},
  recheck(d){const s=S.sources.find(x=>x.id===d.id);s.st='reading';s.detail='Checking again…';S.fix=null;later(()=>{s.st='ready';s.detail='Store page · 2 stores';S.notifs=S.notifs.filter(n=>n.id!=='nf-stores');S.unread=Math.max(0,S.unread-1);render();toast('Read it. Store questions are now covered.')},1500)},
  copysteps(){const t='Please add these two lines to our robots.txt file so REVE Chat can read our site:\nUser-agent: REVEChatBot\nAllow: /';try{navigator.clipboard.writeText(t).then(()=>toast('Steps copied. Paste them into an email.'),()=>toast('Couldn\u2019t copy. Select and copy the two lines above.'))}catch(e){toast('Couldn\u2019t copy. Select and copy the two lines above.')}},
  fixtext(d){S.tmp.fixtext=d.id},
- savefix(d){const t=(S.tmp.ftext||'').trim();if(!t)return toast('Paste the text first.');const s=S.sources.find(x=>x.id===d.id);s.st='ready';s.detail='Added as text · '+t.length+' characters';S.fix=null;S.tmp={};S.notifs=S.notifs.filter(n=>n.id!=='nf-'+d.id);S.unread=Math.max(0,S.unread-1);toast('Fixed. Your agent can use it now.')},
+ savefix(d){const t=(S.tmp.ftext||'').trim();if(!t)return toast('Paste the text first.');const s=S.sources.find(x=>x.id===d.id);s.st='ready';s.text=t;s.detail='Added as text · '+t.length+' characters';S.fix=null;S.tmp={};S.notifs=S.notifs.filter(n=>n.id!=='nf-'+d.id);S.unread=Math.max(0,S.unread-1);toast('Fixed. Your agent can use it now.')},
  skip(d){const s=S.sources.find(x=>x.id===d.id);s.st='skipped';s.detail='Skipped. These questions go to your team';S.fix=null},
  unskip(d){const s=S.sources.find(x=>x.id===d.id);s.st='failed';s.detail=s.reason==='robots'?'Your site asks bots not to read this page':'This PDF is a scanned picture, so there is no text to read'},
  goal(d){
@@ -802,10 +877,10 @@ const A={
  stab(d){S.shapeTab=d.id;S.fix=null},
  play(d){const w=S.words[+d.i];S.playing=+d.i;speak(w.say?w.say.replace(/-/g,' ').toLowerCase():w.w);later(()=>{S.playing=null;render()},1400)},
  wfix(d){S.fix=S.fix==='w'+d.i?null:'w'+d.i;S.tmp.say=null},
- hear(d){const v=d.k==='rvsay'?(S.tmp.rvsay!=null?S.tmp.rvsay:'jum-DAH-nee'):(S.tmp.say!=null?S.tmp.say:'jum-DAH-nee');speak(v.replace(/-/g,' ').toLowerCase());toast('Playing "'+v+'" in the chosen voice.')},
- savesay(d){const i=+d.i,w=S.words[i];const v=(S.tmp.say!=null?S.tmp.say:(w.say||'jum-DAH-nee')).trim();if(!v)return toast('Write how it should sound first.');applySay(i,v);S.fix=null;S.tmp.say=null;toast('Saved. It applies to calls and the greeting.')},
+ hear(d){const v=d.k==='rvsay'?(S.tmp.rvsay!=null?S.tmp.rvsay:'may-ZOHN loo-mee-AIR'):(S.tmp.say!=null?S.tmp.say:'may-ZOHN loo-mee-AIR');speak(v.replace(/-/g,' ').toLowerCase());toast('Playing "'+v+'" in the chosen voice.')},
+ savesay(d){const i=+d.i,w=S.words[i];const v=(S.tmp.say!=null?S.tmp.say:(w.say||'may-ZOHN loo-mee-AIR')).trim();if(!v)return toast('Write how it should sound first.');applySay(i,v);S.fix=null;S.tmp.say=null;toast('Saved. It applies to calls and the greeting.')},
  addterm(){const w=(S.tmp.tw||'').trim(),m=(S.tmp.tm||'').trim();if(!w||!m)return toast('Add the word and what it means.');S.terms.push({w,m});taught('Heard',w+' means '+m,'Used when understanding customers',{t:'term',w});S.tmp.tw='';S.tmp.tm=''},
- rtab(d){if(S.call){clearT();S.call=null}S.rtab=d.id},
+ rtab(d){if(S.call){clearT('call');S.call=null}S.rtab=d.id},
  quick(d){sendChat(d.q)},
  good(d){S.chat[+d.i].good=true},
  openfixa(d){S.chat[+d.i].fixOpen=true;S.tmp.fixa=null},
@@ -825,19 +900,19 @@ const A={
  endcall(){endCall()},
  nop(){toast('Prototype: this control isn\u2019t wired.')},
  rvfixp(d){S.fix=S.fix==='rv'+d.i?null:'rv'+d.i;S.tmp.rvsay=null},
- rvsave(d){const v=(S.tmp.rvsay!=null?S.tmp.rvsay:'jum-DAH-nee').trim();if(!v)return;const i=S.words.findIndex(w=>w.w==='Jamdani');applySay(i,v);S.call.lines.forEach(l=>{if(l.flag==='Mispronounced')l.done=true});S.fix=null;S.tmp.rvsay=null;toast('Fixed. Call again to hear the difference.')},
- rvterm(d){const t=S.terms.find(x=>x.w==='bKash');if(t){t.off=false}else S.terms.push({w:'bKash',m:'a mobile payment service'});S.call.lines.forEach(l=>{if(l.flag==='Misheard')l.done=true});taught('Heard','bKash means a mobile payment service','Used when understanding callers',{t:'term',w:'bKash'});toast('Added. Call again to check.')},
+ rvsave(d){const v=(S.tmp.rvsay!=null?S.tmp.rvsay:'may-ZOHN loo-mee-AIR').trim();if(!v)return;const i=S.words.findIndex(w=>w.w==='Maison Lumière');applySay(i,v);S.call.lines.forEach(l=>{if(l.flag==='Mispronounced')l.done=true});S.fix=null;S.tmp.rvsay=null;toast('Fixed. Call again to hear the difference.')},
+ rvterm(d){const t=S.terms.find(x=>x.w==='Klarna');if(t){t.off=false}else S.terms.push({w:'Klarna',m:'a buy now, pay later service'});S.call.lines.forEach(l=>{if(l.flag==='Misheard')l.done=true});taught('Heard','Klarna means a buy now, pay later service','Used when understanding callers',{t:'term',w:'Klarna'});toast('Added. Call again to check.')},
  rvdismiss(d){S.call.lines[+d.i].done=true;S.call.lines[+d.i].flag=null},
  undo(d){
   const t=S.taught.find(x=>x.id===d.id);if(!t)return;
   if(t.undo.t==='over')delete S.over[t.undo.key];
-  if(t.undo.t==='word'){const w=S.words[t.undo.i];w.st='bad';w.say=''}
+  if(t.undo.t==='word'){const w=S.words[t.undo.i];w.st=t.undo.prev||'bad';w.say=t.undo.prevSay||''}
   if(t.undo.t==='term'){const x=S.terms.find(y=>y.w===t.undo.w);if(x){if(x.hear===''&&x.off!==undefined)x.off=true;else S.terms.splice(S.terms.indexOf(x),1)}}
   S.taught=S.taught.filter(x=>x.id!==d.id);
  },
  connch(d){S.connected[d.id]=true;toast('Connected (simulated).')},
  rollout(d){S.rollout=d.id},
- golive(){S.live=true;S.view='home';toast('Your agent is live. Starting small.');notify('ok','Your agent is live','Nakshi Assistant is answering real customers.','home')},
+ golive(){S.live=true;S.view='home';toast('Your agent is live. Starting small.');notify('ok','Your agent is live',S.name+' is answering real customers.','home')},
  widen(){S.rollout='all';toast('Widened to everyone.')},
  teachgap(d){const i=+d.i,a=(S.tmp['ga'+i]||'').trim();if(!a)return toast('Write the answer first.');const q=S.gaps[i];S.over['u:'+norm(q)]=a;taught('Answer',q,'Saved for similar questions',{t:'over',key:'u:'+norm(q)});S.gaps.splice(i,1);S.tmp={};toast('Taught. It will answer this next time.')},
  enableout(){S.ch.out=true;S.goals.confirm=true;toast('Outgoing calls added.')},
@@ -848,16 +923,16 @@ const A={
  consent(){S.camp.consent=!S.camp.consent},
  ctested(){S.camp.tested=true},
  crollout(d){S.camp.rollout=d.id},
- launch(){S.camp.run={pct:0,state:'running'};notify('info','Campaign started','Confirm tomorrow\u2019s appointments: calling 128 people.','campaigns');later(tickCampaign,500)},
- resume(){const r=S.camp.run;r.state='running';later(tickCampaign,500)},
+ launch(){S.camp.run={pct:0,state:'running'};notify('info','Campaign started','Confirm tomorrow\u2019s appointments: calling 128 people.','campaigns');later(tickCampaign,500,'camp')},
+ resume(){const r=S.camp.run;r.state='running';later(tickCampaign,500,'camp')},
  newcamp(){S.camp=fresh().camp},
  bell(){S.bell=!S.bell;if(S.bell)S.unread=0},
  notif(d){const n=S.notifs.find(x=>x.id===d.id);S.bell=false;if(n)go(n.view)},
  reset(){clearT();S=fresh();render()}
 };
 function applySay(i,v){
- const w=S.words[i];w.say=v;w.st='fixed';
- taught('Word',w.w+' → '+v,'Greeting, calls, outbound',{t:'word',i});
+ const w=S.words[i];const prev=w.st,prevSay=w.say;w.say=v;w.st='fixed';
+ taught('Word',w.w+' → '+v,'Greeting, calls, outbound',{t:'word',i,prev,prevSay});
 }
 
 /* ---------- events ---------- */
@@ -893,7 +968,7 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('submit',e=>{
- if(e.target.dataset.form==='chat'){e.preventDefault();const i=$('#chatIn');sendChat(i.value);render();const n=$('#chatIn');if(n)n.focus()}
+ if(e.target.dataset.form==='chat'){e.preventDefault();const i=$('#chatIn');S.tmp.chatIn='';sendChat(i.value);render();const n=$('#chatIn');if(n)n.focus()}
 });
 render();
 </script>
