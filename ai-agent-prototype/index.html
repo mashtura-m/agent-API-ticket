@@ -132,6 +132,16 @@ textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .opt{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--gray-20);border-radius:10px;background:#fff;cursor:pointer;width:100%;text-align:left}
 .opt+.opt{margin-top:8px}
+.ggh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gcard{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--gray-20);border-radius:14px;background:#fff;cursor:pointer;min-height:92px;transition:border-color .15s,box-shadow .15s}
+.gcard:hover{border-color:var(--blue-60);box-shadow:var(--shadow-sm)}
+.gcard.on{border-color:var(--primary);background:var(--blue-20);box-shadow:inset 0 0 0 1px var(--primary)}
+.gic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--off-60);color:var(--gray-100)}
+.gcard.on .gic{background:var(--primary);color:#fff}
+.gtx{flex:1;min-width:0;padding-right:22px}.gtx b{display:block;font-size:14px;line-height:20px}.gtx .s{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--muted)}
+.gck{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gray-40);display:grid;place-items:center;color:#fff}
+.gcard.on .gck{background:var(--primary);border-color:var(--primary)}
 .opt:hover{border-color:var(--blue-60)}
 .opt.on{border-color:var(--primary);background:var(--blue-20);box-shadow:inset 0 0 0 1px var(--primary)}
 .opt b{display:block;font-size:14px}.opt .s{color:var(--muted);font-size:12.5px;display:block;font-weight:400}
@@ -3446,7 +3456,7 @@ function fresh(){return{
  view:'home',hired:false,live:false,url:'maisonlumiere.com',
  ch:{chat:true,in:true,out:false},team:'team',
  sources:[],notifs:[],unread:0,fix:null,add:null,tmp:{},api:apiFresh(),
- goals:{answer:true,recommend:true,sales:true,leads:false,book:false,confirm:false,feedback:false},
+ goals:{answer:true,recommend:false,sales:false,leads:false,book:false,confirm:false,feedback:false},
  flags:[
   {id:'f1',type:'halluc',topic:'Returns',q:'How long do I have to return a dress?',said:'You can return any dress within 60 days, and returns are always free.',why:'Your returns page says 30 days, and free returns for orders over $75 only. Nothing in your content supports 60 days.',src:'returns page',impact:'Seen in 6 chats. 4 of those customers then added to cart.',fix:'You can return unworn items within 30 days. Returns are free for orders over $75.',n:23,conf:94,st:'open'},
   {id:'f2',type:'halluc',topic:'Shipping',q:'Do you ship to Canada?',said:'Yes, we ship to Canada in 2 to 3 days.',why:'Your shipping page lists Canada at 5 to 7 days. The 2 to 3 days figure does not appear anywhere.',src:'shipping page',impact:'Seen in 9 chats.',fix:'Yes, we ship to Canada. It takes 5 to 7 days and costs $12.',n:17,conf:91,st:'open'},
@@ -4050,10 +4060,10 @@ function fixPanel(s){
 V.goals=function(){
  S.visited.goals=true;
  const sk=skills();
- return `<div class="page">${stepper()}<h1>What is the job?</h1><p class="sub">Think of it as hiring. Pick up to 3 goals to start. You can add more later.</p>
+ return `<div class="page">${stepper()}<h1>What is the job?</h1><p class="sub">Think of it as hiring. Start with one goal and add more any time.</p>
  <div class="card" style="margin-top:16px">
  <div class="field" style="margin-top:0"><label for="jt">Job title</label><input id="jt" type="text" data-bind="jobTitle" value="${esc(S.jobTitle||'Support and sales associate')}"></div>
- <div class="field"><span class="lbl">Goals</span><div>${GOALS.filter(g=>g.need()).map(g=>`<button class="opt ${S.goals[g.id]?'on':''}" data-act="goal" data-id="${g.id}" role="checkbox" aria-checked="${!!S.goals[g.id]}"><span class="cb"></span><span><b>${g.t} ${g.tag?`<span class="pill new">${g.tag}</span>`:''}</b><span class="s">${g.s}</span></span></button>`).join('')}</div></div>
+ <div class="field"><span class="lbl">Goals <span class="muted" style="font-weight:400">${Object.values(S.goals).filter(Boolean).length} selected</span></span>${goalGroups()}</div>
  <div class="field"><span class="lbl">Skills it will need <span class="muted" style="font-weight:400">Based on your goals</span></span>
   <div class="list" style="margin-top:0">${sk.map(k=>`<div class="li"><span class="dot ${k.need&&!S.conn[k.need]?'y':'g'}"></span><div class="grow"><b>${k.n}</b>${k.note?`<span>${k.note}</span>`:''}</div>${k.need&&!S.conn[k.need]?`<button class="btn sm" data-act="conn" data-id="${k.need}">Connect</button>`:'<span class="pill ok">Ready</span>'}</div>`).join('')||'<div class="li muted">Pick a goal to see its skills.</div>'}</div>
   ${sk.some(k=>k.need&&!S.conn[k.need])?'<div class="demo" style="margin-top:6px">You can skip a connection. The goal then works in a limited way.</div>':''}</div>
@@ -4061,6 +4071,12 @@ V.goals=function(){
  <div class="field"><span class="lbl">Never</span>${chips('never','red')}${addBox('never')}</div>
  </div>${nextPrev('goals')}</div>`;
 };
+const GICON={answer:'chat',recommend:'sparkles',sales:'zap',leads:'user',book:'file',confirm:'phone',feedback:'thumbup'};
+const GGROUP=[['Support',['answer']],['Sales',['recommend','sales','leads']],['Bookings and calls',['book','confirm','feedback']]];
+function goalGroups(){
+ const ok=GOALS.filter(g=>g.need());
+ return GGROUP.map(([t,ids])=>{const l=ok.filter(g=>ids.includes(g.id));return l.length?`<div class="ggh">${t}</div><div class="ggrid">${l.map(g=>{const on=!!S.goals[g.id];return `<button class="gcard ${on?'on':''}" data-act="goal" data-id="${g.id}" role="checkbox" aria-checked="${on}"><span class="gic">${oic(GICON[g.id]||'check',18)}</span><span class="gtx"><b>${g.t}${g.tag?` <span class="pill new">${g.tag}</span>`:''}</b><span class="s">${(t=>t[0].toUpperCase()+t.slice(1))(g.s.replace('Success: ',''))}</span></span><span class="gck" aria-hidden="true">${on?oic('check',13):''}</span></button>`}).join('')}</div>`:''}).join('');
+}
 function chips(k,c){return `<div class="chips">${S[k].map((x,i)=>`<span class="chip ${c}">${esc(x)}<button data-act="rmchip" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></span>`).join('')}</div>`}
 function addBox(k){return `<div class="row" style="margin-top:8px"><input type="text" id="add-${k}" data-bind="tmp.chip_${k}" value="${esc(S.tmp['chip_'+k]||'')}" placeholder="Add another" style="max-width:300px"><button class="btn sm" data-act="addchip" data-k="${k}">Add</button></div>`}
 
@@ -4459,7 +4475,6 @@ const A={
  unskip(d){const s=S.sources.find(x=>x.id===d.id);s.st='failed';s.detail=s.reason==='robots'?'Your site asks bots not to read this page':'This PDF is a scanned picture, so there is no text to read'},
  goal(d){
   const on=S.goals[d.id];
-  if(!on&&activeGoals().length>=3)return toast('Pick up to 3 goals to start.');
   S.goals[d.id]=!on},
  conn(d){S.conn[d.id]=true;toast('Connected (simulated).')},
  rmchip(d){S[d.k].splice(+d.i,1)},
