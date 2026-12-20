@@ -132,6 +132,14 @@ textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .opt{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--gray-20);border-radius:10px;background:#fff;cursor:pointer;width:100%;text-align:left}
 .opt+.opt{margin-top:8px}
+.prog{margin:0 0 16px;padding:16px 18px}.pbar{height:8px;border-radius:99px;background:var(--off-80);margin-top:10px;overflow:hidden}.pbar span{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .3s}
+.psteps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pst{display:inline-flex;gap:8px;align-items:center;border:0;background:none;font:inherit;font-size:13px;color:var(--muted);padding:2px 6px 2px 0;cursor:pointer}.pst:disabled{cursor:default}
+.pst .pn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--off-80);color:var(--muted)}
+.pst.ok{color:var(--black)}.pst.ok .pn{background:var(--green-100,#18a326);color:#fff}.pst.cur{color:var(--black);font-weight:600}.pst.cur .pn{background:var(--primary);color:#fff}
+.conn .lg{background:#fff!important;border:1px solid var(--border)}.conn .lg svg{width:26px;height:26px}
+.fbtn{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:0;border-radius:10px;padding:8px 10px;margin-top:6px;cursor:pointer}.fbtn:hover{background:var(--off-40)}.fbtn.on{background:var(--blue-20);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.dbar{cursor:pointer}.dbar:hover rect{opacity:.85}
+.dr{display:none;gap:8px;align-items:center;flex-wrap:wrap}.dr.on{display:flex}
 .tgl{display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff}
 .tgl input{position:absolute;opacity:0;pointer-events:none}
 .tgl .trk{flex:none;width:42px;height:24px;border-radius:99px;background:var(--gray-40);position:relative;transition:background .15s}
@@ -274,6 +282,45 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .demo{font-size:11.5px;color:var(--muted)}
 h1:focus{outline:none}
 .hero-card{background:linear-gradient(135deg,var(--blue-20),#fff);border:1px solid var(--blue-40);border-radius:16px;padding:26px}
+
+/* ---- mobile ---- */
+#invem{border:1px solid var(--gray-40);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}#invem:focus{outline:none;border-color:var(--primary);box-shadow:var(--focus)}
+.tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+[data-sh]{display:block;min-width:0;max-width:100%;width:100%}.shh,.shf{min-width:0;max-width:100%}
+.content{overflow-x:hidden}.page,.card,.hero-card{min-width:0}
+img,svg,video{max-width:100%}input,select,textarea{max-width:100%}
+.li .grow,.conn .grow{min-width:0}.li b,.li span{overflow-wrap:anywhere}
+@media(max-width:820px){
+ html,body{overflow-x:hidden}
+ .content{padding:14px 12px 90px}
+ .page,.page.wide{max-width:100%}
+ h1{font-size:22px;line-height:28px}
+ .hero-card{padding:16px}
+ .btn,.fpill,.stile,.hcard,.opt,.tgl,.nav,.stepper button,.tabs button{min-height:44px}
+ .btn.sm{min-height:40px}
+ input[type=text],input[type=email],input[type=date],input[type=password],input:not([type]),select,textarea{font-size:16px;min-height:44px}
+ .top{gap:8px;flex-wrap:wrap}.top .meter{display:none}
+ .side{position:sticky;top:0;z-index:5;scrollbar-width:none;-webkit-overflow-scrolling:touch}.side::-webkit-scrollbar{display:none}
+ .nav{min-height:40px;padding:0 14px;border-radius:999px;flex:none}
+ .stepper{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.stepper button{flex:none;min-width:132px;scroll-snap-align:start}
+ .foot-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--border);padding:10px 14px;margin:0}
+ .foot-nav .btn{flex:1}
+ .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cgrid,.hcards,.ggrid{grid-template-columns:1fr!important}
+ .conn{flex-wrap:wrap}
+ .row.spread{flex-wrap:wrap;gap:8px}
+ .prog .psteps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pst{flex:none;min-height:40px}
+ .row{flex-wrap:wrap}
+ .grid.g2,.grid.g3,.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{min-width:0}
+ .grid[style*="auto-fit"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stagebox{padding:10px 6px;max-width:100%;overflow:hidden}
+ .dr.on{width:100%}.dr input{flex:1;min-width:130px}
+ .pop{left:8px;right:8px;width:auto}
+ .toast{bottom:76px;max-width:calc(100vw - 24px)}
+ svg{height:auto}
+ table{display:block;overflow-x:auto}
+}
+@media(max-width:420px){.statrow{grid-template-columns:1fr 1fr}.stile .n{font-size:20px}.big{font-size:24px}}
 </style>
 </head>
 <body>
@@ -3485,8 +3532,8 @@ const VOICES=[['Ava','Warm · Female'],['Noah','Calm · Male'],['Sofia','Bright 
 const SAMPLE_GAPS=['Do you do custom tailoring?','Is there a student discount?'];
 
 function fresh(){return{
- view:'home',hired:false,live:false,url:'maisonlumiere.com',
- ch:{chat:true,in:true,out:false},team:'team',
+ view:'home',hired:false,live:false,url:'',invites:[],ret:null,
+ ch:{chat:false,in:false,out:false},team:null,
  sources:[],notifs:[],unread:0,fix:null,add:null,tmp:{},api:apiFresh(),
  goals:{answer:true,recommend:false,sales:false,leads:false,book:false,confirm:false,feedback:false},
  flags:[
@@ -3532,7 +3579,7 @@ function mount(host,html){
  w.innerHTML=html;return r;
 }
 function wire(r){r.addEventListener('click',onClick);r.addEventListener('input',onInput);r.addEventListener('change',onChange);r.addEventListener('submit',onSubmit)}
-function paintShadows(){document.querySelectorAll('[data-sh]').forEach(h=>{const html=SHM[h.dataset.sh];if(html!=null)mount(h,'<style>.pg-turn,.rw-row,.rw-msg,.rw-bubble,.vt,.vt *,.vcall-div,.rw-home *,.rw-panel{animation:none!important}</style>'+html)})}
+function paintShadows(){document.querySelectorAll('[data-sh]').forEach(h=>{const html=SHM[h.dataset.sh];if(html!=null)mount(h,'<style>.pg-turn,.rw-row,.rw-msg,.rw-bubble,.vt,.vt *,.vcall-div,.rw-home *,.rw-panel{animation:none!important}.ob{min-width:0;max-width:100%;width:100%;box-sizing:border-box}.ob *{min-width:0}.g20{flex-wrap:wrap}.tonebar{flex-wrap:wrap}.swg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:8px}.ta,.inp,input,textarea{max-width:100%;box-sizing:border-box}@media(max-width:560px){.pad{padding:14px!important}.vgrid{grid-template-columns:1fr 1fr!important}}</style>'+html)})}
 function shHosts(){return[...document.querySelectorAll('[data-sh]')]}
 function $$(id){let e=document.getElementById(id);if(e)return e;for(const h of shHosts()){e=h.shadowRoot&&h.shadowRoot.getElementById(id);if(e)return e}return null}
 function shWrap(name,html,style){SHM[name]=html;return `<div class="shh" data-sh="${name}" style="display:block;${style||''}"></div>`}
@@ -3778,7 +3825,7 @@ function summary(){
  let s='';if(!a.length&&!S.ch.out)return null;
  if(a.length)s+='answers '+a.join(' and ');
  if(S.ch.out)s+=(a.length?' and ':'')+'makes outgoing calls';
- return 'one agent that '+s+(S.team==='team'?(S.ch.chat?', with Live Chat for your team.':', with a teammate to transfer calls to.'):', with no team backup.');
+ return 'one agent that '+s+(!S.team?'.':S.team==='team'?(S.ch.chat?', with Live Chat for your team.':', with a teammate to transfer calls to.'):', with no team backup.');
 }
 function activeGoals(){return GOALS.filter(g=>S.goals[g.id]&&g.need())}
 function skills(){
@@ -3940,9 +3987,23 @@ function home(){
 }
 V.home=home;
 
+function inviteBox(){
+ const iv=S.invites||[];
+ return `<div class="card" style="margin-top:12px;padding:14px 16px"><b>Invite a teammate</b><div class="small muted">They\u2019ll get an email to join REVE Chat and take over chats${S.ch.in||S.ch.out?' and calls':''}. You can also do this later.</div>
+ <div class="row" style="margin-top:10px;gap:8px"><input id="invem" type="email" data-bind="tmp.inv" value="${esc(S.tmp.inv||'')}" placeholder="teammate@yourshop.com" aria-label="Teammate email" style="flex:1;min-width:200px"><button class="btn pri" data-act="invite">Send invite</button></div>
+ ${iv.length?`<div class="list" style="margin-top:10px">${iv.map((e,i)=>`<div class="li"><span class="dot b"></span><div class="grow"><b>${esc(e)}</b><span>Invite sent</span></div><button class="btn sm ghost" data-act="uninvite" data-id="${i}">Remove</button></div>`).join('')}</div>`:''}</div>`;
+}
+function progressBar(){
+ const ids=stepsList().map(x=>x[0]);
+ const rh=S.tested&&(S.tested.chat||S.tested.in||S.tested.out);
+ const d={teach:S.hired&&ready()>0,goals:!!S.visited.goals,shape:!!S.visited.shape,rehearse:!!rh,golive:!!S.live};
+ const done=ids.filter(i=>d[i]).length,pct=Math.round(done/ids.length*100);
+ const cur=ids.find(i=>!d[i]);
+ return `<div class="prog card" role="group" aria-label="Setup progress"><div class="row spread"><b>${S.live?'Your agent is live':'Set up your AI agent'}</b><span class="small muted">${done} of ${ids.length} done \u00b7 ${pct}%</span></div><div class="pbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${Math.max(pct,S.hired?4:0)}%"></span></div><div class="psteps">${stepsList().map(([id,t],i)=>`<button type="button" class="pst ${d[id]?'ok':id===cur&&S.hired?'cur':''}" ${S.hired?`data-act="go" data-id="${id}"`:'disabled'}><span class="pn">${d[id]?'\u2713':i+1}</span>${t}</button>`).join('')}</div></div>`;
+}
 function hire(){
  const sm=summary();
- return `<div class="page"><div class="hero-card">
+ return `<div class="page">${progressBar()}<div class="hero-card">
   <h1>Hire your first AI agent</h1>${AU.user.ind?`<div class="row" style="gap:6px;margin-bottom:6px"><span class="tag">${esc(AU.user.ind)}</span><span class="tag">${esc(AU.user.sub||"")}</span></div>`:""}
   <p class="sub">Tell us how customers reach you. We\u2019ll set up the right agent. 14-day free trial, no card.</p>
   <div class="field"><label for="url">Your website</label>
@@ -3952,9 +4013,10 @@ function hire(){
    <div class="hcards">${[['chat','chat','Chat','Website, WhatsApp, Facebook and Instagram'],['in','phone','Answer calls','Customers call you. The agent picks up'],['out','zap','Make calls','Reminders, follow-ups, feedback and campaigns']].map(([k,ic,t,s])=>`<button type="button" class="hcard ${S.ch[k]?'on':''}" data-act="toggleCh" data-id="${k}" role="checkbox" aria-checked="${!!S.ch[k]}"><span class="gic">${oic(ic,22)}</span><b>${t}</b><span class="s">${s}</span><span class="gck">${S.ch[k]?oic('check',13):''}</span></button>`).join('')}</div></div>
   <div class="field"><span class="lbl">When the agent can\u2019t help, who steps in?</span>
    <div class="hcards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${[['team','user','My team <span class="pill info" style="margin-left:4px">Recommended</span>',S.ch.chat?'Adds Live Chat, a shared inbox where your team takes over':'Calls are transferred to a teammate\u2019s phone'],['none','bot','Nobody. AI agent only','It takes a message and emails you instead']].map(([k,ic,t,s])=>`<button type="button" class="hcard ${S.team===k?'on':''}" data-act="setTeam" data-id="${k}" role="radio" aria-checked="${S.team===k}" style="min-height:0"><span class="gic">${oic(ic,22)}</span><b>${t}</b><span class="s">${s}</span><span class="gck">${S.team===k?oic('check',13):''}</span></button>`).join('')}</div></div>
+  ${S.team==='team'?inviteBox():''}
   ${S.help?helpCard():''}
-  <div class="sum">${sm?'<b>You\u2019re setting up:</b> '+sm+' <span class="demo">Behind the scenes: '+productType()+'</span>':'<b>Pick at least one way customers reach you.</b>'}</div>
-  <div class="row spread" style="margin-top:16px"><button class="link" data-act="help">Not sure? Help me choose</button><button class="btn pri" data-act="start" ${sm?'':'disabled'}>Start setup · about 10 minutes</button></div>
+  <div class="sum">${sm?'<b>You\u2019re setting up:</b> '+sm+' <span class="demo">Behind the scenes: '+productType()+'</span>':'<b>Pick at least one way customers reach you, and who steps in when the agent can\u2019t help.</b>'}</div>
+  <div class="row spread" style="margin-top:16px"><button class="link" data-act="help">Not sure? Help me choose</button><button class="btn pri" data-act="start" ${sm&&S.team?'':'disabled'}>Start setup · about 10 minutes</button></div>
  </div></div>`;
 }
 function opt(id,on,t,s,act,radio){return `<button class="opt ${on?'on':''}" data-act="${act}" data-id="${id}" role="${radio?'radio':'checkbox'}" aria-checked="${on}"><span class="cb ${radio?'rb':''}"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`}
@@ -3967,11 +4029,11 @@ function stepper(){
 function nextPrev(id){
  const ids=stepsList().map(x=>x[0]),i=ids.indexOf(id);
  const p=ids[i-1],n=ids[i+1];
- return `<div class="foot-nav">${p?`<button class="btn" data-act="go" data-id="${p}">Back</button>`:'<span></span>'}${n?`<button class="btn pri" data-act="go" data-id="${n}">Continue</button>`:''}</div>`;
+ return `<div class="foot-nav">${p?`<button class="btn" data-act="go" data-id="${p}">Back</button>`:'<span></span>'}${S.ret&&id!=='golive'?`<button class="btn pri" data-act="go" data-id="golive">Continue to Go live</button>`:n?`<button class="btn pri" data-act="go" data-id="${n}">Continue</button>`:''}</div>`;
 }
 function resume(){
  const nx=!ready()?'teach':!S.visited.goals?'goals':!S.visited.shape?'shape':'rehearse';
- return `<div class="page"><h1>Welcome back</h1><p class="sub">Your agent isn\u2019t live yet. Nobody outside can reach it.</p>
+ return `<div class="page">${progressBar()}<h1>Welcome back</h1><p class="sub">Your agent isn\u2019t live yet. Nobody outside can reach it.</p>
  <div class="card" style="margin-top:18px"><h3>Where you left off</h3>${readyList()}
  <div class="row" style="margin-top:16px"><button class="btn pri" data-act="go" data-id="${nx}">Continue setup</button></div></div>
  ${failed().length?`<div class="banner bad">${failed().length} knowledge source${failed().length>1?'s':''} need attention. <button class="link" data-act="go" data-id="teach">Fix now</button></div>`:''}</div>`;
@@ -4268,10 +4330,12 @@ V.golive=function(){
   S.ch.out?{n:'Outgoing calls rehearsed',ok:!!t.out,sub:t.out?'':'Try a test call to your own phone',fix:'rehearse',tab:'out'}:null,
   {n:S.team==='team'?'Team is ready to take over':'Messages are emailed to you',ok:true,sub:S.team==='team'?'Live Chat inbox is on':''}
  ].filter(Boolean);
- const CONNS=[['meta','Meta','Facebook, Instagram and WhatsApp','#0866ff','M'],['shopify','Shopify','Orders, products and stock','#5a863e','S'],['woo','WooCommerce','Orders, products and stock','#7f54b3','W'],['phone','Phone number','Answer and make calls','#16a34a','\u260e'],['email','Email','Reply to customers by email','#e5484d','@']];
+ const LG={meta:'<svg viewBox="0 0 24 24" fill="none" stroke="#0866ff" stroke-width="2.6" stroke-linecap="round"><path d="M12 12c-1.6-2.6-3.2-5-5.2-5C4.6 7 3 9.3 3 12s1.600 5 3.800 5c2 0 3.600-2.400 5.200-5zm0 0c1.600 2.600 3.200 5 5.200 5 2.200 0 3.800-2.300 3.800-5s-1.600-5-3.800-5c-2 0-3.600 2.400-5.200 5z"/></svg>',shopify:'<svg viewBox="0 0 24 24"><path d="M5 7.500 6.500 21 18 19 19.500 7.500z" fill="#95bf47"/><path d="M8.500 7.500V7a3.500 3.500 0 0 1 7 0v.5" fill="none" stroke="#5e8e3e" stroke-width="1.800"/><path d="M13.600 11.200c-.5-.4-1.200-.5-1.900-.3-1.200.3-1.200 1.300-.1 1.700l1 .3c1.200.4 1.100 1.600-.1 1.900-.7.200-1.500 0-2.100-.5" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/></svg>',woo:'<svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-3 3.500V16H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#7f54b3"/><text x="12" y="13.200" font-size="7" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">Woo</text></svg>',phone:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>',email:'<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="m3 7 9 6.500L21 7"/></svg>'};
+ const CONNS=[['meta','Meta','Facebook, Instagram and WhatsApp'],['shopify','Shopify','Orders, products and stock'],['woo','WooCommerce','Orders, products and stock'],['phone','Phone number','Answer and make calls'],['email','Email','Reply to customers by email']];
  return `<div class="page">${stepper()}<h1>Ready to start work?</h1><p class="sub">Open items don\u2019t stop you. They just tell you what to expect.</p>
- <div class="card" style="margin-top:16px"><div class="list" style="margin-top:0">${items.map(i=>`<div class="li"><span class="dot ${i.ok?'g':'y'}"></span><div class="grow"><b>${i.n}</b>${i.sub?`<span>${i.sub}</span>`:''}</div>${i.ok?'<span class="pill ok">Done</span>':`<button class="btn sm" data-act="go" data-id="${i.fix}" data-tab="${i.tab||''}">${i.fix==='teach'?'Fix':'Try it'}</button>`}</div>`).join('')}</div>
- <div class="field"><span class="lbl">Connect your channels <span class="muted" style="font-weight:400">Optional. Connect what you use</span></span><div class="cgrid">${CONNS.map(([k,t,s,c,l])=>`<div class="conn"><span class="lg" style="background:${c}">${l}</span><div class="grow"><b>${t}</b><span class="s">${s}</span></div>${S.connected[k]?'<span class="pill ok">Connected</span>':`<button class="btn sm" data-act="connch" data-id="${k}">Connect</button>`}</div>`).join('')}</div></div>
+ ${f?`<div class="banner warn" style="margin-top:16px"><div><b>${f} source${f>1?'s':''} couldn\u2019t be read.</b> Questions about them go to your team.</div><button class="btn sm" data-act="go" data-id="teach">Fix</button></div>`:''}
+ <div class="card" style="margin-top:16px">
+ <div class="field"><span class="lbl">Connect your channels <span class="muted" style="font-weight:400">Optional. Connect what you use</span></span><div class="cgrid">${CONNS.map(([k,t,s])=>`<div class="conn"><span class="lg">${LG[k]}</span><div class="grow"><b>${t}</b><span class="s">${s}</span></div>${S.connected[k]?'<span class="pill ok">Connected</span>':`<button class="btn sm" data-act="connch" data-id="${k}">Connect</button>`}</div>`).join('')}</div></div>
  <div class="field"><span class="lbl">How do you want to start?</span><div>
   ${[['small','Start small <span class="pill info">Recommended</span>','Chat: only visitors on help and product pages. Calls: only outside office hours. Widen whenever you like.'],['draft','Draft mode','Agent suggests replies; your team approves each one'],['all','Everyone, everywhere','']].map(([id,t,s])=>`<button class="opt ${S.rollout===id?'on':''}" data-act="rollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div></div>
  <div class="row spread" style="margin-top:18px"><span class="muted small">You can switch it off in one click.</span><button class="btn pri" data-act="golive">Go live</button></div></div>${nextPrev('golive').replace(/<button class="btn pri"[^]*$/,'</div>')}</div>`;
@@ -4290,8 +4354,10 @@ function coach(){
 
 /* --- Analytics --- */
 /* ---------- Agent analytics + Eval agent + Fix the gaps ---------- */
-const PERIODS={'7':{x:1,c:'Last 7 days'},'30':{x:4.1,c:'Last 30 days'}};
-const sc=n=>Math.round(n*PERIODS[S.period||'7'].x);
+const PERIODS={'7':{x:1,c:'Last 7 days'},'30':{x:4.1,c:'Last 30 days'},'90':{x:12.3,c:'Last 90 days'}};
+const rdays=()=>{if(S.period!=='custom'||!S.from||!S.to)return 7;return Math.max(1,Math.round((new Date(S.to)-new Date(S.from))/864e5)+1)};
+const pX=()=>S.period==='custom'?rdays()/7:PERIODS[S.period||'7'].x;
+const sc=n=>Math.round(n*pX());
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],CARTS=[14,17,15,21,24,31,20];
 function spark(vals,color){const w=120,h=34,m=Math.max(...vals),p=vals.map((v,i)=>[i*(w/(vals.length-1)),h-3-(v/m)*(h-8)]);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${p.map(x=>x.join(',')).join(' ')}"/></svg>`}
@@ -4300,26 +4366,26 @@ function openFlags(){return S.flags.filter(f=>f.st==='open')}
 function goalCard(o){return `<div class="card" style="margin:0;display:flex;flex-direction:column;gap:2px;min-height:100%"><div class="row spread"><b>${o.t}</b>${o.pill||''}</div><div class="row spread" style="align-items:flex-end"><span class="big">${o.big}</span>${o.spark||''}</div><span class="small muted">${o.sub}</span>${o.body||''}<div class="demo" style="margin-top:auto;border-top:1px solid var(--border);padding-top:8px"><b>How it\u2019s counted:</b> ${o.how}</div></div>`}
 V.analytics=function(){
  if(!S.hired)return empty('Agent analytics','Hire an agent first. Goal results show up here once it works with customers.');
- const p=S.period||'7',n=sc(1284/4.1*1.0)||0,chats=Math.round(1284*(p==='7'?1/4.1:1));
- const carts=CARTS.reduce((a,b)=>a+b,0)*(p==='7'?1:4.1)|0,cv=carts*69,faq=Math.round(chats*.81),rec=Math.round(chats*.25),bought=Math.round(carts*.27);
+ const p=S.period||'7',X=pX(),chats=Math.round(1284*(X/4.1));
+ const carts=Math.round(CARTS.reduce((a,b)=>a+b,0)*X),cv=carts*69,faq=Math.round(chats*.81),rec=Math.round(chats*.25),bought=Math.round(carts*.27);
  const o=openFlags().length,cnt=t=>openFlags().filter(f=>f.type===t).length,halluc=cnt('halluc'),cf=cnt('conflict'),hu=cnt('human');
  const goalsOn=activeGoals().filter(g=>!['answer','recommend','sales'].includes(g.id));
  const other={leads:['34','leads captured'],book:['19','bookings made'],confirm:['41','appointments confirmed'],feedback:['27','ratings collected']};
  const sales=S.conn.shopify;
- return `<div class="page wide"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:12px"><div><h1>Agent analytics</h1><p class="sub">How well your agent does the jobs you gave it. Every conversation is checked by the Eval agent.</p></div><div class="fpills">${Object.keys(PERIODS).map(k=>`<button class="fpill ${p===k?'on':''}" data-act="period" data-id="${k}">${PERIODS[k].c}</button>`).join('')}</div></div>
+ return `<div class="page wide"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:12px"><div><h1>Agent analytics</h1><p class="sub">How well your agent does the jobs you gave it. Every conversation is checked by the Eval agent.</p></div><div class="col" style="align-items:flex-end;gap:8px"><div class="fpills">${Object.keys(PERIODS).map(k=>`<button class="fpill ${p===k?'on':''}" data-act="prange" data-id="${k}">${PERIODS[k].c}</button>`).join('')}<button class="fpill ${p==='custom'?'on':''}" data-act="prange" data-id="custom">Custom range</button></div>${p==='custom'?`<div class="dr on"><label class="small muted" for="dfrom">From</label><input id="dfrom" type="date" value="${S.from||''}" style="width:auto"><label class="small muted" for="dto">To</label><input id="dto" type="date" value="${S.to||''}" style="width:auto"><button class="btn sm pri" data-act="drange">Apply</button></div>${S.from&&S.to?`<span class="small muted">${rdays()} days selected</span>`:'<span class="small muted">Pick a start and end date</span>'}`:''}</div></div></div>
  <div class="demo" style="margin-top:4px">Sample data for the prototype.</div>
  ${o?`<div class="banner warn"><div><b>${o} items need you.</b> The Eval agent found ${cf} conflicting sources, ${halluc} answers that may be made up, ${o-cf-halluc-hu} questions it couldn\u2019t answer, and ${hu} questions your team answered that aren\u2019t in your knowledge base.</div><button class="btn sm" data-act="go" data-id="gaps">Fix the gaps</button></div>`:`<div class="banner ok"><div>Nothing needs fixing right now. The Eval agent keeps checking every conversation.</div></div>`}
  <div class="statrow"><div class="stat"><div class="l">Conversations</div><div class="n">${chats.toLocaleString('en-US')}</div><div class="d">+12% vs before</div></div><div class="stat"><div class="l">Handled without a person</div><div class="n">78%</div><div class="d">+4 points</div></div><div class="stat"><div class="l">Add-to-cart sessions</div><div class="n">${carts.toLocaleString('en-US')}</div><div class="d">+18%</div></div><div class="stat"><div class="l">Value in carts</div><div class="n">${money(cv)}</div><div class="d">+21%</div></div></div>
  <h3 style="margin-top:22px">Goals</h3>
  <div class="grid g3" style="margin-top:8px;align-items:stretch">
   ${goalCard({t:'Answer FAQs',pill:'<span class="pill ok">91% correct</span>',big:faq.toLocaleString('en-US'),spark:spark([71,74,78,77,83,88,91],'#18a326'),sub:'questions answered without a person',body:stackBar([['Correct',91,'#18a326'],['Needs a look',5,'#f4b24e'],['Missed',4,'#d92020']]),how:'The Eval agent reads each answer and checks it against your content. \u201cCorrect\u201d means it matched your content.'})}
-  ${goalCard({t:'Recommend products',pill:'<span class="pill">41% clicked</span>',big:rec.toLocaleString('en-US'),spark:spark([22,25,24,29,31,38,41],'#004fff'),sub:'chats where it suggested a product',body:`<div class="small" style="margin-top:10px"><b>Most recommended</b></div><div class="list" style="margin-top:4px;border-radius:8px">${[['Linen shirt, ivory','86'],['Chambray shirt','61'],['Wool scarf','44']].map(x=>`<div class="li" style="padding:7px 10px"><div class="grow">${x[0]}</div><span class="muted">${Math.round(x[1]*(p==='7'?1:4.1))}\u00d7</span></div>`).join('')}</div>`,how:'Counted when the agent shows a product and the customer clicks it, adds it, or asks about it.'})}
+  ${goalCard({t:'Recommend products',pill:'<span class="pill">41% clicked</span>',big:rec.toLocaleString('en-US'),spark:spark([22,25,24,29,31,38,41],'#004fff'),sub:'chats where it suggested a product',body:`<div class="small" style="margin-top:10px"><b>Most recommended</b></div><div class="list" style="margin-top:4px;border-radius:8px">${[['Linen shirt, ivory','86'],['Chambray shirt','61'],['Wool scarf','44']].map(x=>`<div class="li" style="padding:7px 10px"><div class="grow">${x[0]}</div><span class="muted">${Math.round(x[1]*X)}\u00d7</span></div>`).join('')}</div>`,how:'Counted when the agent shows a product and the customer clicks it, adds it, or asks about it.'})}
   ${goalCard({t:'Drive sales',pill:sales?'<span class="pill ok">Store connected</span>':'<span class="pill warn">Estimated</span>',big:carts.toLocaleString('en-US'),spark:spark(CARTS,'#6c69f9'),sub:`add-to-cart sessions \u00b7 about ${money(cv)} in carts`,body:`<div class="small" style="margin-top:10px">${Math.round(carts/chats*100)}% of chats ended with an add to cart. ${bought.toLocaleString('en-US')} of those carts were bought within 24 hours (${money(bought*69)}).</div>`,how:'A sale counts when the customer adds to cart during an AI session. Sessions that were handed to a person or where the cart was added before the chat don\u2019t count. Purchases are matched within 24 hours.'+(sales?'':' Connect your store for exact orders.')})}
  </div>
  <h3 style="margin-top:22px">Chat to cart</h3>
  <div class="grid g2" style="margin-top:8px;align-items:stretch">
-  <div class="card" style="margin:0"><h3>Funnel</h3><div class="small muted">Where customers drop off</div>${[['Chats',chats,100],['Product recommended',rec,rec/chats*100],['Clicked a product',Math.round(rec*.41),rec*.41/chats*100],['Added to cart',carts,carts/chats*100],['Bought within 24 hours',bought,bought/chats*100]].map(x=>`<div style="margin-top:12px"><div class="row spread small"><span>${x[0]}</span><b>${x[1].toLocaleString('en-US')}</b></div><div style="height:8px;background:var(--off-80);border-radius:99px;margin-top:4px"><div style="height:8px;border-radius:99px;background:var(--primary);width:${Math.max(3,x[2])}%"></div></div></div>`).join('')}</div>
-  <div class="card" style="margin:0"><h3>Add-to-cart sessions by day</h3><div class="small muted">Last 7 days</div><svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Add to cart sessions by day">${CARTS.map((v,i)=>{const h=v/31*104,x=14+i*43;return `<rect x="${x}" y="${120-h}" width="28" height="${h}" rx="5" fill="${i===5?'#004fff':'#c7ddff'}"/><text x="${x+14}" y="${114-h}" font-size="11" text-anchor="middle" fill="#4d657c">${v}</text><text x="${x+14}" y="140" font-size="11" text-anchor="middle" fill="#5b7186">${DAYS[i]}</text>`}).join('')}</svg></div>
+  <div class="card" style="margin:0"><h3>Funnel</h3><div class="small muted">Tap a step to see where customers drop off</div>${(()=>{const st=[['Chats',chats,'Customers who started a conversation','Opened the chat or called'],['Product recommended',rec,'Your agent suggested a product','Many chats are about orders or policies, not products'],['Clicked a product',Math.round(rec*.41),'Customer opened the product','Suggestions didn\u2019t match what they wanted'],['Added to cart',carts,'Customer added to cart in the session','Price, size or stock questions went unanswered'],['Bought within 24 hours',bought,'Matched purchases in your store','Cart left without paying']],sel=Math.min(S.fstage==null?3:S.fstage,4);return st.map((x,i)=>`<button type="button" class="fbtn ${sel===i?'on':''}" data-act="fstage" data-id="${i}" aria-pressed="${sel===i}"><div class="row spread small"><span>${x[0]}</span><b>${x[1].toLocaleString('en-US')}</b></div><div style="height:8px;background:var(--off-80);border-radius:99px;margin-top:4px"><div style="height:8px;border-radius:99px;background:var(--primary);width:${Math.max(3,Math.min(100,x[1]/chats*100))}%"></div></div></button>`).join('')+(()=>{const x=st[sel],pr=sel?st[sel-1][1]:null;return `<div class="note info" style="margin-top:10px;display:block"><b>${x[0]}</b>: ${x[2]}.<br>${pr?`<b>${Math.round(x[1]/pr*100)}%</b> of the step before. ${(pr-x[1]).toLocaleString('en-US')} dropped off here. Likely reason: ${x[3]}.`:'This is where every customer enters the funnel.'}<br><span class="muted">${Math.round(x[1]/chats*100)}% of all chats reach this step.</span>${sel===3?'<div style="margin-top:6px"><button class="btn sm" data-act="go" data-id="gaps">See questions that cost carts</button></div>':''}</div>`})()})()}</div>
+  <div class="card" style="margin:0"><h3>Add-to-cart sessions by day</h3><div class="small muted">Tap a day for details</div><svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Add to cart sessions by day">${CARTS.map((v,i)=>{const h=v/31*104,x=14+i*43;const sd=S.fday==null?5:S.fday;return `<g class="dbar" data-act="fday" data-id="${i}" role="button" tabindex="0" aria-label="${DAYS[i]}: ${v} sessions"><rect x="${x-6}" y="0" width="40" height="150" fill="transparent"/><rect x="${x}" y="${120-h}" width="28" height="${h}" rx="5" fill="${i===sd?'#004fff':'#c7ddff'}"/><text x="${x+14}" y="${114-h}" font-size="11" text-anchor="middle" fill="#4d657c">${v}</text><text x="${x+14}" y="140" font-size="11" text-anchor="middle" fill="#5b7186">${DAYS[i]}</text></g>`}).join('')}</svg>${(()=>{const d=S.fday==null?5:S.fday,v=CARTS[d];return `<div class="note info" style="display:block;margin-top:6px"><b>${DAYS[d]}</b>: ${v} add-to-cart sessions, about ${money(v*69)} in carts. ${v>=24?'Busier than the week\u2019s average.':'Around or below average.'}</div>`})()}</div>
  </div>
  <h3 style="margin-top:22px">Quality, checked by the Eval agent</h3>
  <div class="card" style="margin-top:8px"><div class="row spread"><div><b>Eval agent</b><div class="small muted">A second AI that reviews every conversation after it ends. It never talks to customers.</div></div><span class="pill ok">Checked 100% of chats</span></div>
@@ -4457,6 +4523,7 @@ function render(){
  document.documentElement.style.setProperty('--brand',S.color);
 }
 function go(id,tab){
+ if(id==='golive')S.ret=null;else if(S.view==='golive'&&stepsList().some(x=>x[0]===id))S.ret='golive';
  if(S.view==='rehearse'&&id!=='rehearse'&&S.call){clearT('call');S.call=null}
  S.view=id;S.fix=null;S.add=null;S.bell=false;
  if(tab)S.rtab=tab;
@@ -4467,6 +4534,12 @@ function go(id,tab){
 const A={
  toggleCh(d){S.ch[d.id]=!S.ch[d.id]},
  help(){S.help=!S.help},
+ invite(){const e=(S.tmp.inv||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast('Enter a valid email address.');return}if(!S.invites.includes(e))S.invites.push(e);S.tmp.inv='';toast('Invite sent to '+e+' (simulated).');render()},
+ uninvite(d){S.invites.splice(+d.id,1);render()},
+ fstage(d){S.fstage=+d.id;render()},
+ fday(d){S.fday=+d.id;render()},
+ prange(d){S.period=d.id;render()},
+ drange(){const f=$$('dfrom'),t=$$('dto');if(f&&t&&f.value&&t.value){if(t.value<f.value){toast('End date must be after the start date.');return}S.from=f.value;S.to=t.value;S.period='custom';render()}},
  ktab(d){S.kTab=d.id;S.fix=null},
  speaker(){S.sound=S.sound===false;if(S.sound===false){try{speechSynthesis.cancel()}catch(e){}}},
  period(d){S.period=d.id},
@@ -4487,7 +4560,7 @@ const A={
  setTeam(d){S.team=d.id},
  nosite(){S.url='';toast('No problem. You\u2019ll describe your business instead.')},
  start(){
-  if(!summary())return;S.hired=true;S.live=false;
+  if(!summary()||!S.team)return;S.hired=true;S.live=false;
   S.name=biz()+' Assistant';
   S.greeting=S.url?`Hi! I\u2019m ${S.name}. Ask me about delivery, returns or our collection.`:`Hi! I\u2019m ${S.name}. How can I help you today?`;
   if(S.ch.out)S.goals.confirm=true;if(!S.ch.chat)S.goals.leads=false;
@@ -4553,7 +4626,7 @@ const A={
  },
  connch(d){S.connected[d.id]=true;if(d.id==='shopify'||d.id==='woo')S.conn.shopify=true;toast('Connected (simulated).')},
  rollout(d){S.rollout=d.id},
- golive(){S.live=true;S.view='home';toast('Your agent is live. Starting small.');notify('ok','Your agent is live',S.name+' is answering real customers.','home')},
+ golive(){S.live=true;S.view='analytics';S.ret=null;toast('Your agent is live. Starting small.');notify('ok','Your agent is live',S.name+' is answering real customers.','home')},
  widen(){S.rollout='all';toast('Widened to everyone.')},
  teachgap(d){const i=+d.i,a=(S.tmp['ga'+i]||'').trim();if(!a)return toast('Write the answer first.');const q=S.gaps[i];S.over['u:'+norm(q)]=a;taught('Answer',q,'Saved for similar questions',{t:'over',key:'u:'+norm(q)});S.gaps.splice(i,1);S.tmp={};toast('Taught. It will answer this next time.')},
  enableout(){S.ch.out=true;S.goals.confirm=true;toast('Outgoing calls added.')},
