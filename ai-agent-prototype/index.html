@@ -3429,6 +3429,8 @@ const uid=(()=>{let n=0;return()=>'i'+(++n)})();
 /* ---------- sample data ---------- */
 const GOALS=[
  {id:'answer',t:'Answer customer questions',s:'Success: the customer gets an answer without waiting for a person',need:()=>true},
+ {id:'recommend',t:'Recommend products',s:'Success: the customer clicks or adds a product the agent suggested',need:()=>S.ch.chat},
+ {id:'sales',t:'Drive sales',s:'Success: the customer adds a product to the cart during the chat',need:()=>S.ch.chat},
  {id:'leads',t:'Turn visitors into leads',s:'Success: name and phone or email collected from interested visitors',need:()=>S.ch.chat},
  {id:'book',t:'Book appointments',s:'Success: a booking appears in your calendar',need:()=>true},
  {id:'confirm',t:'Confirm and remind',s:'Success: customer confirms, reschedules or cancels',need:()=>S.ch.out,tag:'Calls out'},
@@ -3444,7 +3446,14 @@ function fresh(){return{
  view:'home',hired:false,live:false,url:'maisonlumiere.com',
  ch:{chat:true,in:true,out:false},team:'team',
  sources:[],notifs:[],unread:0,fix:null,add:null,tmp:{},
- goals:{answer:true,leads:true,book:false,confirm:false,feedback:false},
+ goals:{answer:true,recommend:true,sales:true,leads:false,book:false,confirm:false,feedback:false},
+ flags:[
+  {id:'f1',type:'halluc',topic:'Returns',q:'How long do I have to return a dress?',said:'You can return any dress within 60 days, and returns are always free.',why:'Your returns page says 30 days, and free returns for orders over $75 only. Nothing in your content supports 60 days.',src:'returns page',impact:'Seen in 6 chats. 4 of those customers then added to cart.',fix:'You can return unworn items within 30 days. Returns are free for orders over $75.',n:23,conf:94,st:'open'},
+  {id:'f2',type:'halluc',topic:'Shipping',q:'Do you ship to Canada?',said:'Yes, we ship to Canada in 2 to 3 days.',why:'Your shipping page lists Canada at 5 to 7 days. The 2 to 3 days figure does not appear anywhere.',src:'shipping page',impact:'Seen in 9 chats.',fix:'Yes, we ship to Canada. It takes 5 to 7 days and costs $12.',n:17,conf:91,st:'open'},
+  {id:'f3',type:'miss',topic:'Discounts',q:'Is there a student discount?',said:'I\u2019m not sure about that one. I\u2019ve passed it to your team.',why:'No page or answer in your content mentions student discounts.',src:'promotions page',impact:'Asked 31 times. 12 of those customers left without adding to cart.',fix:'We don\u2019t have a student discount right now. Join our newsletter for early access to sales.',n:31,conf:88,st:'open'},
+  {id:'f4',type:'miss',topic:'Services',q:'Do you do custom tailoring?',said:'I\u2019m not sure about that one. I\u2019ve passed it to your team.',why:'Your content describes ready-to-wear only. No answer about alterations or tailoring.',src:'about page',impact:'Asked 14 times.',fix:'We offer free hemming on dresses and trousers in our SoHo store. Ask us at checkout.',n:14,conf:82,st:'open'},
+  {id:'f5',type:'miss',topic:'Products',q:'Is the linen shirt true to size?',said:'Sorry, I don\u2019t have size advice for that item.',why:'The product page has a size chart but no fit notes.',src:'product page',impact:'Asked 11 times. 5 customers left the product page.',fix:'The linen shirt fits true to size. If you are between sizes, we suggest sizing up for a relaxed fit.',n:11,conf:79,st:'open'}
+ ],period:'7',gapf:'all',gapEdit:null,
  conn:{shopify:false,calendar:false},
  handover:['Customer asks for a person','Customer sounds upset','Refund or payment issue'],
  never:['Promise discounts','Give medical or legal advice'],
@@ -4178,13 +4187,61 @@ function coach(){
 }
 
 /* --- Analytics --- */
+/* ---------- Agent analytics + Eval agent + Fix the gaps ---------- */
+const PERIODS={'7':{x:1,c:'Last 7 days'},'30':{x:4.1,c:'Last 30 days'}};
+const sc=n=>Math.round(n*PERIODS[S.period||'7'].x);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],CARTS=[14,17,15,21,24,31,20];
+function spark(vals,color){const w=120,h=34,m=Math.max(...vals),p=vals.map((v,i)=>[i*(w/(vals.length-1)),h-3-(v/m)*(h-8)]);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${p.map(x=>x.join(',')).join(' ')}"/></svg>`}
+function stackBar(parts){const t=parts.reduce((a,p)=>a+p[1],0);return `<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--off-80);margin-top:10px">${parts.map(p=>`<span title="${p[0]}" style="width:${p[1]/t*100}%;background:${p[2]}"></span>`).join('')}</div><div class="small muted" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">${parts.map(p=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p[2]};margin-right:5px"></i>${p[0]} ${p[1]}%</span>`).join('')}</div>`}
+function openFlags(){return S.flags.filter(f=>f.st==='open')}
+function goalCard(o){return `<div class="card" style="margin:0;display:flex;flex-direction:column;gap:2px"><div class="row spread"><b>${o.t}</b>${o.pill||''}</div><div class="row spread" style="align-items:flex-end"><span class="big">${o.big}</span>${o.spark||''}</div><span class="small muted">${o.sub}</span>${o.body||''}<div class="demo" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px"><b>How it\u2019s counted:</b> ${o.how}</div></div>`}
 V.analytics=function(){
  if(!S.hired)return empty('Agent analytics','Hire an agent first. Goal results show up here once it works with customers.');
- const goals=activeGoals();
- const num={answer:['212','questions answered without a person'],leads:['34','leads captured'],book:['19','bookings made'],confirm:['41','appointments confirmed'],feedback:['27','ratings collected']};
- return `<div class="page"><h1>Agent analytics</h1><p class="sub">Each goal from "The job" is measured by its success line.</p><div class="demo" style="margin-top:6px">Sample data for the prototype.</div>
- <div class="grid g3" style="margin-top:16px">${goals.map(g=>`<div class="card kpi" style="margin:0"><span class="muted small">${g.t}</span><span class="big">${num[g.id][0]}</span><span class="small muted">${num[g.id][1]}</span><span class="small" style="margin-top:6px">${g.s}</span></div>`).join('')||'<div class="card">No goals set yet.</div>'}</div></div>`;
+ const p=S.period||'7',n=sc(1284/4.1*1.0)||0,chats=Math.round(1284*(p==='7'?1/4.1:1));
+ const carts=CARTS.reduce((a,b)=>a+b,0)*(p==='7'?1:4.1)|0,cv=carts*69,faq=Math.round(chats*.81),rec=Math.round(chats*.25),bought=Math.round(carts*.27);
+ const o=openFlags().length,halluc=openFlags().filter(f=>f.type==='halluc').length;
+ const goalsOn=activeGoals().filter(g=>!['answer','recommend','sales'].includes(g.id));
+ const other={leads:['34','leads captured'],book:['19','bookings made'],confirm:['41','appointments confirmed'],feedback:['27','ratings collected']};
+ const sales=S.conn.shopify;
+ return `<div class="page wide"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div><h1>Agent analytics</h1><p class="sub">How well your agent does the jobs you gave it. Every conversation is checked by the Eval agent.</p></div><div class="tabs" style="margin:0;border:0">${Object.keys(PERIODS).map(k=>`<button class="${p===k?'on':''}" data-act="period" data-id="${k}">${PERIODS[k].c}</button>`).join('')}</div></div>
+ <div class="demo" style="margin-top:4px">Sample data for the prototype.</div>
+ ${o?`<div class="banner warn"><div><b>${o} answers need you.</b> The Eval agent found ${halluc} that may be made up and ${o-halluc} it couldn\u2019t answer. Fix them so the agent stops repeating them.</div><button class="btn sm" data-act="go" data-id="gaps">Fix the gaps</button></div>`:`<div class="banner ok"><div>Nothing needs fixing right now. The Eval agent keeps checking every conversation.</div></div>`}
+ <div class="grid g3" style="margin-top:16px;align-items:stretch">
+  ${goalCard({t:'Answer FAQs',pill:'<span class="pill ok">91% correct</span>',big:faq.toLocaleString('en-US'),spark:spark([71,74,78,77,83,88,91],'#18a326'),sub:'questions answered without a person',body:stackBar([['Correct',91,'#18a326'],['Needs a look',5,'#f4b24e'],['Missed',4,'#d92020']]),how:'The Eval agent reads each answer and checks it against your content. \u201cCorrect\u201d means it matched your content.'})}
+  ${goalCard({t:'Recommend products',pill:'<span class="pill">41% clicked</span>',big:rec.toLocaleString('en-US'),spark:spark([22,25,24,29,31,38,41],'#004fff'),sub:'chats where it suggested a product',body:`<div class="small" style="margin-top:10px"><b>Most recommended</b></div><div class="list" style="margin-top:4px;border-radius:8px">${[['Linen shirt, ivory','86'],['Chambray shirt','61'],['Wool scarf','44']].map(x=>`<div class="li" style="padding:7px 10px"><div class="grow">${x[0]}</div><span class="muted">${Math.round(x[1]*(p==='7'?1:4.1))}\u00d7</span></div>`).join('')}</div>`,how:'Counted when the agent shows a product and the customer clicks it, adds it, or asks about it.'})}
+  ${goalCard({t:'Drive sales',pill:sales?'<span class="pill ok">Store connected</span>':'<span class="pill warn">Estimated</span>',big:carts.toLocaleString('en-US'),spark:spark(CARTS,'#6c69f9'),sub:`add-to-cart sessions \u00b7 about ${money(cv)} in carts`,body:`<div class="small" style="margin-top:10px">${Math.round(carts/chats*100)}% of chats ended with an add to cart. ${bought.toLocaleString('en-US')} of those carts were bought within 24 hours (${money(bought*69)}).</div>`,how:'A sale counts when the customer adds to cart during an AI session. Sessions that were handed to a person or where the cart was added before the chat don\u2019t count. Purchases are matched within 24 hours.'+(sales?'':' Connect your store for exact orders.')})}
+ </div>
+ <div class="grid g2" style="margin-top:16px;align-items:start">
+  <div class="card" style="margin:0"><h3>Chat to cart</h3><div class="small muted">Where customers drop off</div>${[['Chats',chats,100],['Product recommended',rec,rec/chats*100],['Clicked a product',Math.round(rec*.41),rec*.41/chats*100],['Added to cart',carts,carts/chats*100],['Bought within 24 hours',bought,bought/chats*100]].map(x=>`<div style="margin-top:12px"><div class="row spread small"><span>${x[0]}</span><b>${x[1].toLocaleString('en-US')}</b></div><div style="height:8px;background:var(--off-80);border-radius:99px;margin-top:4px"><div style="height:8px;border-radius:99px;background:var(--primary);width:${Math.max(3,x[2])}%"></div></div></div>`).join('')}</div>
+  <div class="card" style="margin:0"><h3>Add-to-cart sessions by day</h3><div class="small muted">Last 7 days</div><svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Add to cart sessions by day">${CARTS.map((v,i)=>{const h=v/31*104,x=14+i*43;return `<rect x="${x}" y="${120-h}" width="28" height="${h}" rx="5" fill="${i===5?'#004fff':'#c7ddff'}"/><text x="${x+14}" y="${114-h}" font-size="11" text-anchor="middle" fill="#4d657c">${v}</text><text x="${x+14}" y="140" font-size="11" text-anchor="middle" fill="#5b7186">${DAYS[i]}</text>`}).join('')}</svg></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="row spread"><div><h3>Eval agent</h3><div class="small muted">A second AI that reviews every conversation after it ends. It never talks to customers.</div></div><span class="pill ok">Checked 100% of chats</span></div>
+  <div class="grid g3" style="margin-top:12px">${[['Grounded','96%','Answers backed by your content','ok'],['Hallucinations',halluc+' open','Answers that may be made up','bad'],['Missed',(o-halluc)+' open','Questions it couldn\u2019t answer','warn']].map(x=>`<div class="card kpi" style="margin:0;box-shadow:none"><span class="muted small">${x[0]}</span><span class="big">${x[1]}</span><span class="small muted">${x[2]}</span></div>`).join('')}</div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;font-size:13px">How the Eval agent decides</summary><ol class="small" style="margin:8px 0 0 18px;line-height:22px"><li>Splits each answer into claims, such as \u201cfree returns for 60 days\u201d.</li><li>Looks for each claim in your content. No match means <b>made up</b>.</li><li>Checks if the customer\u2019s question got an answer. If not, it is <b>missed</b>.</li><li>Checks your rules: hand-over, no promised discounts, tone.</li><li>Rates its own confidence. Low confidence goes to you for a look instead of a flag.</li></ol></details></div>
+ ${goalsOn.length?`<h3 style="margin-top:20px">Other jobs</h3><div class="grid g3" style="margin-top:8px">${goalsOn.map(g=>`<div class="card kpi" style="margin:0"><span class="muted small">${g.t}</span><span class="big">${other[g.id][0]}</span><span class="small muted">${other[g.id][1]}</span></div>`).join('')}</div>`:''}</div>`;
 };
+const GAP_FILTERS=[['all','All'],['halluc','May be made up'],['miss','Missed'],['done','Fixed']];
+V.gaps=function(){
+ if(!S.hired)return empty('Fix the gaps','Hire an agent first.');
+ const f=S.gapf||'all',all=S.flags,list=all.filter(x=>f==='all'?x.st==='open':f==='done'?x.st==='fixed':x.st==='open'&&x.type===f);
+ const cnt=k=>k==='all'?openFlags().length:k==='done'?all.filter(x=>x.st==='fixed').length:openFlags().filter(x=>x.type===k).length;
+ return `<div class="page wide"><h1>Fix the gaps</h1><p class="sub">The Eval agent flags answers that were made up and questions your agent couldn\u2019t answer. Fix them once and it handles them from then on.</p><div class="demo" style="margin-top:4px">Sample data for the prototype.</div>
+ <div class="tabs">${GAP_FILTERS.map(([k,t])=>`<button class="${f===k?'on':''}" data-act="gapf" data-id="${k}">${t} <span class="tag">${cnt(k)}</span></button>`).join('')}</div>
+ <div style="margin-top:14px;display:grid;gap:12px">${list.map(x=>gapCard(x)).join('')||`<div class="card" style="margin:0"><b>${f==='done'?'Nothing fixed yet.':'All clear.'}</b><div class="small muted">${f==='done'?'Fixes you approve will appear here.':'The Eval agent has nothing to flag right now.'}</div></div>`}</div></div>`;
+};
+function gapCard(x){
+ const h=x.type==='halluc',ed=S.gapEdit===x.id;
+ return `<div class="card" style="margin:0;border-left:4px solid ${x.st==='fixed'?'var(--green-90)':h?'var(--red-90)':'var(--yellow-100)'}"><div class="row spread" style="flex-wrap:wrap;gap:8px"><div class="row" style="gap:8px;flex-wrap:wrap">${x.st==='fixed'?'<span class="pill ok">Fixed</span>':h?'<span class="pill bad">May be made up</span>':'<span class="pill warn">Missed</span>'}<span class="tag">${x.topic}</span><span class="small muted">Asked ${x.n}\u00d7 \u00b7 Eval confidence ${x.conf}%</span></div></div>
+ <div style="margin-top:10px"><div class="small muted">Customer asked</div><b>\u201c${esc(x.q)}\u201d</b></div>
+ <div style="margin-top:8px;padding:9px 11px;border-radius:10px;background:${h?'var(--red-10)':'var(--off-40)'}"><div class="small muted">${h?'Agent said':'Agent said'}</div>${esc(x.said)}</div>
+ <div class="small" style="margin-top:8px"><b>Why it was flagged:</b> ${esc(x.why)}</div>
+ <div class="small muted" style="margin-top:4px">${esc(x.impact)}</div>
+ ${x.st==='fixed'?`<div class="banner ok" style="margin-top:10px"><div>Saved: \u201c${esc(x.fix)}\u201d. Eval re-checked the next ${x.n>9?'20':'10'} similar questions: all passed.</div></div>`
+ :ed?`<div class="fixbox" style="margin-top:10px"><b>What should the agent say?</b><textarea id="gapfix" data-bind="tmp.gapfix">${esc(S.tmp.gapfix!=null?S.tmp.gapfix:x.fix)}</textarea><div class="acts"><button class="hl" data-act="gapsave" data-id="${x.id}">Save answer</button><button data-act="gapedit" data-id="">Cancel</button></div></div>`
+ :`<div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--blue-20);border:1px solid var(--blue-40)"><div class="small" style="color:var(--blue-100)"><b>Suggested answer</b> (drafted from your ${esc(x.src)})</div>${esc(x.fix)}</div>
+ <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn pri sm" data-act="gapok" data-id="${x.id}">Use this answer</button><button class="btn sm" data-act="gapedit" data-id="${x.id}">Edit</button><button class="btn sm" data-act="go" data-id="teach">Add a source</button><button class="btn sm ghost" data-act="gapskip" data-id="${x.id}">Not a problem</button></div>`}</div>`;
+}
 function empty(t,s){return `<div class="page"><h1>${t}</h1><p class="sub">${s}</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="go" data-id="home">Go to Home</button></div></div>`}
 V.inbox=function(){
  return `<div class="page"><h1>Live Chat inbox</h1><p class="sub">${S.team==='team'?'Where your team takes over when the agent hands a chat over.':'Off. Messages are emailed to you.'}</p>
@@ -4249,6 +4306,7 @@ function sidebar(){
  ${it('inbox','Live Chat inbox','',!S.hired||S.team!=='team'||!S.ch.chat)}
  ${it('campaigns','Campaigns','',!S.hired)}
  ${it('analytics','Agent analytics','',!S.hired)}
+ ${it('gaps','Fix the gaps',openFlags().length&&S.hired?`<span class="badge" title="${openFlags().length} to fix"></span>`:'',!S.hired)}
  <div class="foot">Prototype · sample data<br><button class="link" data-act="reset">Start over</button></div>`;
 }
 function topbar(){
@@ -4301,6 +4359,12 @@ function go(id,tab){
 const A={
  toggleCh(d){S.ch[d.id]=!S.ch[d.id]},
  help(){S.help=!S.help},
+ period(d){S.period=d.id},
+ gapf(d){S.gapf=d.id;S.gapEdit=null},
+ gapedit(d){S.gapEdit=d.id||null;S.tmp.gapfix=null},
+ gapok(d){const x=S.flags.find(f=>f.id===d.id);x.st='fixed';taught(x.type==='halluc'?'Answer':'Answer',x.q,'Saved from the Eval agent\u2019s flag',null);toast('Saved. The agent will use this answer from now on.')},
+ gapsave(d){const x=S.flags.find(f=>f.id===d.id),v=(S.tmp.gapfix!=null?S.tmp.gapfix:x.fix).trim();if(!v)return;x.fix=v;x.st='fixed';S.gapEdit=null;S.tmp.gapfix=null;taught('Answer',x.q,'Edited from the Eval agent\u2019s flag',null);toast('Saved. The agent will use this answer from now on.')},
+ gapskip(d){S.flags.find(f=>f.id===d.id).st='ignored';toast('Okay. The Eval agent won\u2019t flag this one again.')},
  rview(d){S.rview=d.id},
  wtab(d){S.wtab=d.id||'chat'},
  askagain(d){let i=+d.i;while(i>0&&S.chat[i].who!=='u')i--;const q=S.chat[i];if(q){sendChat(q.text);toast('Asked again. It answers from what you have taught it, so the answer stays the same until you fix it.')}},
