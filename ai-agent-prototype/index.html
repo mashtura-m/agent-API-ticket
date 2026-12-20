@@ -132,6 +132,34 @@ textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .opt{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--gray-20);border-radius:10px;background:#fff;cursor:pointer;width:100%;text-align:left}
 .opt+.opt{margin-top:8px}
+.tgl{display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.tgl input{position:absolute;opacity:0;pointer-events:none}
+.tgl .trk{flex:none;width:42px;height:24px;border-radius:99px;background:var(--gray-40);position:relative;transition:background .15s}
+.tgl .trk::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.tgl input:checked+.trk{background:var(--primary)}.tgl input:checked+.trk::after{transform:translateX(18px)}
+.tgl input:focus-visible+.trk{box-shadow:var(--focus)}
+.tgl b{display:block;font-size:14px}.tgl .s{display:block;font-size:12.5px;color:var(--muted)}
+.fpills{display:flex;flex-wrap:wrap;gap:8px}
+.fpill{border:1px solid var(--gray-20);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:500;color:var(--black);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.fpill:hover{border-color:var(--blue-60)}.fpill.on{background:var(--primary);border-color:var(--primary);color:#fff}.fpill.on .tag{background:rgba(255,255,255,.25);color:#fff}
+.stile{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:#fff;cursor:pointer;font:inherit}
+.stile:hover{border-color:var(--blue-60)}.stile.on{border-color:var(--primary);background:var(--blue-20);box-shadow:inset 0 0 0 1px var(--primary)}
+.stile .n{font:700 24px/30px var(--font)}.stile .l{font-size:12.5px;color:var(--muted)}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.stat .l{font-size:12.5px;color:var(--muted)}.stat .n{font:700 26px/34px var(--font);margin-top:2px}.stat .d{font-size:12px;color:var(--green-100);font-weight:600}
+.conn{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.conn .lg{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.conn .grow{flex:1;min-width:0}.conn b{display:block}.conn .s{display:block;font-size:12.5px;color:var(--muted)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hcard{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border:1px solid var(--gray-20);border-radius:16px;background:#fff;cursor:pointer;font:inherit;min-height:132px;transition:border-color .15s,box-shadow .15s}
+.hcard:hover{border-color:var(--blue-60);box-shadow:var(--shadow-sm)}
+.hcard.on{border-color:var(--primary);background:var(--blue-20);box-shadow:inset 0 0 0 1px var(--primary)}
+.hcard .gic{width:42px;height:42px;border-radius:12px;margin-bottom:4px}
+.hcard.on .gic{background:var(--primary);color:#fff}
+.hcard b{font-size:15px}.hcard .s{font-size:12.5px;line-height:18px;color:var(--muted)}
+.hcard .gck{top:14px;right:14px}.hcard.on .gck{background:var(--primary);border-color:var(--primary)}
 .ggh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .gcard{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--gray-20);border-radius:14px;background:#fff;cursor:pointer;min-height:92px;transition:border-color .15s,box-shadow .15s}
@@ -3418,7 +3446,9 @@ button.vorb{cursor:pointer}button.vorb:focus-visible{box-shadow:0 0 0 3px color-
 
 </script>
 <script>
-const OI={"play":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","plus":"<path d=\"M5 12h14M12 5v14\"/>","pencil":"<path d=\"M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z\"/>","sparkles":"<path d=\"M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z\"/><path d=\"M20 3v4M22 5h-4M4 17v2M5 18H3\"/>","code":"<path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","plug":"<path d=\"M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\"/>","volume":"<path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/>","more": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "send": "<path d=\"m22 2-7 20-4-9-9-4z\"/><path d=\"M22 2 11 13\"/>", "thumbup": "<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z\"/>", "thumbdown": "<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88z\"/>", "rotate": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "chat": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "key": "<path d=\"m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6\"/><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "bot": "<path d=\"M12 8V4H8\"/><rect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"2\"/><path d=\"M2 14h2M20 14h2M15 13v2M9 13v2\"/>", "eye": "<path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": "<path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"/><path d=\"M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"/><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"/><path d=\"m2 2 20 20\"/>", "alertc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 13H8M16 17H8M16 13h-2\"/>"};
+const INDUSTRIES={'Retail & e-commerce':['Fashion & apparel','Beauty & cosmetics','Home & furniture','Electronics','Food & grocery','Other retail'],'Health & wellness':['Clinic or doctor','Dental','Salon & spa','Fitness & gym','Pharmacy','Mental health'],'Food & hospitality':['Restaurant & cafe','Hotel & lodging','Travel & tours','Events & venues'],'Financial services':['Banking','Insurance','Lending','Accounting'],'Education':['School or college','Online courses','Tutoring','Training'],'Real estate':['Agency & brokerage','Property management','Construction'],'Professional services':['Legal','Consulting','Marketing agency','IT services'],'Software & technology':['SaaS','Hardware','Telecom'],'Other':['Other']};
+const IND_TONE={'Health & wellness':'Empathetic','Financial services':'Professional','Professional services':'Professional','Retail & e-commerce':'Friendly','Food & hospitality':'Friendly'};
+const OI={"volumeoff":"<path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"m22 9-6 6M16 9l6 6\"/>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","plus":"<path d=\"M5 12h14M12 5v14\"/>","pencil":"<path d=\"M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z\"/>","sparkles":"<path d=\"M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z\"/><path d=\"M20 3v4M22 5h-4M4 17v2M5 18H3\"/>","code":"<path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","plug":"<path d=\"M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\"/>","volume":"<path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/>","more": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "send": "<path d=\"m22 2-7 20-4-9-9-4z\"/><path d=\"M22 2 11 13\"/>", "thumbup": "<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z\"/>", "thumbdown": "<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88z\"/>", "rotate": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "chat": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "key": "<path d=\"m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6\"/><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "bot": "<path d=\"M12 8V4H8\"/><rect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"2\"/><path d=\"M2 14h2M20 14h2M15 13v2M9 13v2\"/>", "eye": "<path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": "<path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"/><path d=\"M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"/><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"/><path d=\"m2 2 20 20\"/>", "alertc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 13H8M16 17H8M16 13h-2\"/>"};
 const HA_LOGO="<svg  width=\"109\" height=\"24\" role=\"img\" aria-label=\"REVE Chat\" viewBox=\"0 0 90.6667 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"REVEChatLogo 2\" clip-path=\"url(#clip0_4428_20349)\">\n<path id=\"Vector\" d=\"M8.85671 19.8453C7.14478 17.9545 5.21811 15.7001 3.57776 13.7972C4.23987 13.4063 4.97355 13.0154 5.52232 12.6215C5.75516 12.3934 5.95408 12.1321 6.11285 11.8458C6.27987 11.5489 6.36338 11.1186 6.36338 10.5792C6.36338 10.0884 6.23811 9.68232 5.98162 9.33689C5.7311 8.99752 5.42689 8.70663 5.00934 8.53694C4.64548 8.40968 4.26969 8.31877 3.86408 8.30059C3.2139 8.24847 2.61741 8.29029 1.9732 8.30665C1.89029 12.0943 1.96545 15.0759 1.9732 18.6635V19.6271H0.452148L0.476008 7.04613L2.96338 6.99765C4.03706 6.97886 5.07496 7.18491 6.00548 7.51276C6.6139 7.79153 7.10303 8.17939 7.46092 8.67026C7.81882 9.18538 7.98583 9.78534 7.98583 10.4762C7.98583 11.3731 7.71145 12.1246 7.16268 12.7064C6.71113 13.2397 6.19039 13.6336 5.64759 14.0093V14.0578C7.0524 15.7257 8.51677 17.3408 10.0378 18.8999L8.85671 19.8453ZM12.4655 19.1605V6.64009H20.2318V7.9491C18.1143 7.94062 15.9132 7.94728 13.9806 7.9491L13.9388 12.0458C16.2234 12.0731 18.2753 12.0397 20.2497 12.0216V13.3548L14.0044 13.3063L14.0223 17.8575H20.3988V19.1605H12.4655ZM28.5469 19.3968H27.3181C25.4034 14.8214 23.2143 10.6338 21.6872 6.36132L23.2679 6.38617L28.0399 17.3188H28.0578C29.9307 13.3494 31.2371 9.80413 32.8953 6.34375L34.3985 6.36981L28.5469 19.3968ZM36.4802 19.1605C36.4689 15.0032 36.6222 10.8035 36.4802 6.64009H38.1027H44.2286V7.9491C42.0574 7.93274 40.0651 7.9491 37.9774 7.9491L37.9357 12.0458C40.0651 12.1009 42.1529 12.0216 44.2465 12.0216V13.3548L37.9774 13.3063V17.8575H44.3539V19.1605H36.4802Z\" fill=\"white\"/>\n<path id=\"Vector_2\" d=\"M61.8511 18.5483L61.7676 19.4028H61.4515C59.9304 19.4028 58.6002 19.2089 57.443 18.8271C56.2799 18.4392 55.3076 17.8817 54.568 17.1544C54.043 16.6393 53.6195 16.0394 53.3273 15.3303C53.029 14.6213 52.8799 13.8274 52.8799 12.8881C52.8799 12.0699 53.029 11.3185 53.3273 10.6337C53.6195 9.97309 54.0192 9.36707 54.5083 8.8762C55.2002 8.16715 56.1725 7.59143 57.3774 7.16116C58.5585 6.73088 59.823 6.51877 61.2188 6.51877H61.6423L61.6602 7.07631L61.7258 7.8702H61.4276C60.6283 7.8702 59.823 7.95504 58.9999 8.12473C58.1767 8.30048 57.4848 8.555 56.8704 8.90044C56.089 9.34889 55.4985 9.92461 55.075 10.6337C54.6515 11.3427 54.4427 12.0942 54.4427 12.9062C54.4427 13.7668 54.6336 14.5183 55.0153 15.2212C55.3911 15.9121 55.9816 16.5121 56.7869 16.9848C57.4609 17.3666 58.2185 17.6453 59.0237 17.8211C59.8361 17.9921 60.6636 18.0774 61.4932 18.0756H61.9346C61.8929 18.118 61.875 18.2695 61.8511 18.5483ZM70.7567 19.2331L70.7806 12.8032C70.7567 12.0699 70.6315 11.5548 70.375 11.2336C70.1244 10.9367 69.683 10.7609 69.0687 10.7609C68.7108 10.7609 68.2694 10.87 67.7206 11.0882C67.1718 11.3003 66.5992 11.5972 65.9908 11.9669L66.0325 19.1907H64.5532V5.42188H66.0325L65.9908 10.7852C66.8736 10.2943 67.5894 9.92461 68.162 9.73675C68.7346 9.54282 69.1939 9.45798 69.5995 9.45798C70.3988 9.45798 71.0311 9.7125 71.5202 10.2034C72.0034 10.7003 72.236 11.4094 72.236 12.2881C72.1919 14.6152 72.1746 16.9242 72.2539 19.2089H70.7567V19.2331ZM75.0634 17.8817C74.7651 17.4938 74.5981 17.0029 74.5981 16.4272C74.5981 15.8454 74.789 15.3303 75.1469 14.8819C75.5048 14.4516 76.0118 14.088 76.6441 13.8274C77.9266 13.3553 79.3104 13.185 80.5511 13.0577C80.4676 12.0942 80.0441 11.4518 79.2866 11.1488C78.7795 10.9367 78.0816 10.8276 77.2167 10.8276C76.7037 10.8221 76.1729 10.8712 75.7195 10.9124L75.8448 9.67008C76.4103 9.60645 77.0139 9.60645 77.5329 9.60342C78.1862 9.60105 78.8373 9.68043 79.4715 9.83977C80.0441 9.99127 80.5273 10.2519 80.909 10.5912C81.2908 10.9191 81.4995 11.3669 81.6904 11.773C81.7978 12.0275 81.8574 12.3305 81.8992 12.6699C82.0364 14.8152 81.9409 17.0514 81.9409 19.2573C81.8813 19.2573 81.583 19.2755 81.076 19.3179C80.569 19.3604 79.895 19.3846 79.0957 19.3846C78.5887 19.3846 78.0816 19.3422 77.5746 19.2331C77.0676 19.124 76.6262 18.9967 76.2444 18.8271C76.0536 18.6756 75.3557 18.2695 75.0634 17.8817ZM80.569 14.1971C79.5038 14.2731 78.4498 14.4661 77.4255 14.7728C76.6322 15.0812 76.2623 15.603 76.0953 16.3363C76.0953 16.7666 76.2027 17.0878 76.4353 17.3484C77.002 17.9041 77.6939 18.0453 78.3739 18.1847C79.1136 18.2859 79.8294 18.2804 80.5511 18.2453V14.1971H80.569ZM90.2143 19.2331C89.0511 19.3313 87.4644 19.1731 86.5876 18.4816C85.9315 17.9483 85.6153 17.1302 85.6153 16.0151L85.6392 10.8276H84.0764V9.7125H85.6988V7.48235H87.0529V9.7125H90.3873V10.8094H87.0708L87.0529 15.7606C87.0529 16.5727 87.2616 17.1726 87.6851 17.5423C88.6634 18.0986 89.3494 18.0756 90.3873 18.0756L90.2143 19.2331Z\" fill=\"white\"/>\n<path id=\"Vector_3\" d=\"M71.8081 7.26621C71.1519 6.9632 70.4361 6.8117 69.6786 6.8117L68.5811 3.4907L77.1288 2.12109L77.254 4.024C76.3653 4.15732 75.2916 4.34519 74.3432 4.77547C73.0965 5.35725 72.2316 6.21174 71.8081 7.26621Z\" fill=\"#F6921E\"/>\n<path id=\"Vector_4\" d=\"M83.8003 1.19269L78.8374 2.73805L78.6466 0.210938L66.3887 2.16233L68.5181 8.63463C68.8671 8.55888 69.2459 8.52979 69.5739 8.50737C70.6059 8.50737 71.5125 8.87098 72.1687 9.5376L72.3595 9.74971L73.2066 9.41034L73.1827 9.10733C73.0992 7.51955 74.0715 6.66506 75.4434 6.19237L76.0339 8.67705L77.549 8.63463C78.3543 8.63463 79.0939 8.71947 79.7262 8.89522C80.442 9.08309 81.0564 9.41034 81.5634 9.85879C81.7901 10.0776 81.8974 10.2436 82.0883 10.4769H82.9115L82.8936 9.79213C82.8697 9.31944 82.8518 8.87098 82.9771 8.74372C83.0367 8.67705 83.2276 8.63463 83.4602 8.63463L84.6831 8.67705L83.8003 1.19269ZM72.3595 8.57403C71.2381 7.86498 70.2539 7.61046 69.1087 7.67106L67.5041 2.82289L77.889 1.17451L78.1395 4.77428C76.2427 4.9682 72.5683 5.45908 72.3595 8.57403ZM83.4841 7.78014C82.9771 7.78014 82.6192 7.88316 82.3866 8.14375C82.1301 8.39828 82.0704 8.74372 82.0466 9.14975C81.4799 8.63463 80.7581 8.27102 79.9588 8.05891C79.1719 7.85229 78.3618 7.75043 77.549 7.7559H76.6841L76.3083 5.88936C77.2985 5.67361 78.0739 5.59907 79.0283 5.52574L78.9031 3.5986L83.0785 2.26535L83.7346 7.7559L83.4841 7.78014Z\" fill=\"white\"/>\n<path id=\"Vector_5\" d=\"M81.583 7.84232C81.1416 7.60598 80.6764 7.41205 80.1693 7.28479C79.3879 7.07268 78.5051 6.96359 77.5746 6.96359H77.3658L77.2764 6.62422L78.7139 6.44848L79.9367 6.34545L79.7936 4.21832L82.4062 3.40625L82.8297 7.03026C82.4897 7.09086 82.1139 7.2666 81.7978 7.5878C81.7143 7.6484 81.6486 7.7393 81.583 7.84232Z\" fill=\"#A6A8AB\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_4428_20349\">\n<rect width=\"90.6667\" height=\"20\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>";
 const G_LOGO="<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#4285F4\" d=\"M22.6 12.2c0-.8-.1-1.4-.2-2.1H12v4h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-7.9z\"/><path fill=\"#34A853\" d=\"M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.1v2.8C3.9 20.5 7.7 23 12 23z\"/><path fill=\"#FBBC05\" d=\"M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.1C1.4 8.6 1 10.2 1 12s.4 3.4 1.1 4.9l3.7-2.8z\"/><path fill=\"#EA4335\" d=\"M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7.1l3.7 2.8c.9-2.7 3.3-4.5 6.2-4.5z\"/></svg>";
 </script>
@@ -3432,7 +3462,9 @@ const TG={};
 const later=(fn,ms,g='misc')=>{const id=setTimeout(fn,ms);(TG[g]=TG[g]||[]).push(id);return id};
 const clearT=g=>{(g?[g]:Object.keys(TG)).forEach(k=>{(TG[k]||[]).splice(0).forEach(clearTimeout)})};
 const laterR=(fn,ms)=>later(fn,ms,'read'),laterC=(fn,ms)=>later(fn,ms,'call');
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,pitch){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;if(pitch)u.pitch=pitch;speechSynthesis.speak(u)}catch(e){}}
+let AC=null;
+function beep(seq){if(S.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d+.06})}catch(e){}}
 function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800)}
 const uid=(()=>{let n=0;return()=>'i'+(++n)})();
 
@@ -3478,7 +3510,7 @@ function fresh(){return{
   {w:'Dr. Nguyen',note:'Person name',st:'ok',say:''},
   {w:'Pashmina',note:'Product name',st:'new',say:''}],
  terms:[{w:'SKU',m:'the item code on the tag'},{w:'Klarna',m:'a buy now, pay later service',hear:'',off:true}],
- shapeTab:'say',playing:null,
+ shapeTab:'know',playing:null,
  taught:[],gaps:SAMPLE_GAPS.slice(),over:{},
  visited:{},scen:{},rtab:'chat',chat:[],call:null,callMode:'full',
  camp:{step:1,goal:'confirm',script:'',list:false,countries:['United States'],consent:false,tested:false,rollout:'ten',run:null,dd:false},
@@ -3649,9 +3681,12 @@ const AU={
     <p class="t14 muted" style="margin-top:6px">Wrong address? ${lnk('Change email','AU.changeEmail()')}</p>
     <div class="note info" style="margin-top:20px;padding:8px 12px">${oic('info',15)}<span>Prototype: the code is 123456.</span></div>`)}
   const err=this.seen['biz.biz']&&!u.biz.trim()?'Enter your business name.':'';
+  const errI=this.seen['biz.ind']&&!u.ind?'Choose your industry.':'',errS=this.seen['biz.ind']&&u.ind&&!u.sub?'Choose a sub-industry.':'';
   return this.shell(`<h1 class="ha-h1" style="text-align:left">Tell us about your business</h1><p class="ha-sub" style="text-align:left">You're signed in as <b class="black">${esc(u.email)}</b>. Enter your business name to personalize your workspace.</p>
    <form onsubmit="event.preventDefault();AU.bizSave()" novalidate class="col g16">
     ${this.haField('Business name',this.inp('biz2',u.biz,"AU.user.biz=this.value;if(AU.seen['biz.biz'])AU.paint()",{ph:'e.g. Maison Lumi\u00e8re',bad:err,ac:'organization',onblur:"AU.sn('biz','biz')"}),err,{for:'biz2',hint:'Use the business or brand name your customers recognize.'})}
+    ${this.haField('Industry',`<select class="inp ${errI?'bad':''}" id="ind2" onchange="AU.user.ind=this.value;AU.user.sub='';AU.paint();AU.focusId('ind2')"><option value="">Choose your industry</option>${Object.keys(INDUSTRIES).map(k=>`<option ${u.ind===k?'selected':''}>${k}</option>`).join('')}</select>`,errI,{for:'ind2'})}
+    ${this.haField('Sub-industry',`<select class="inp ${errS?'bad':''}" id="sub2" ${u.ind?'':'disabled'} onchange="AU.user.sub=this.value"><option value="">${u.ind?'Choose what fits best':'Choose an industry first'}</option>${(INDUSTRIES[u.ind]||[]).map(k=>`<option ${u.sub===k?'selected':''}>${k}</option>`).join('')}</select>`,errS,{for:'sub2',hint:'We use this to suggest the right tone and goals.'})}
     <button class="btn p lg ha-full" type="submit">Choose how to engage my customers</button></form>`);
  },
  sn(f,k){const key=f+'.'+k;if(this.seen[key])return;this.seen[key]=true;const bad=f==='su'?this.errs()[k]:f==='si'?(k==='email'?!EMAIL_RE.test(this.si.email.trim()):!this.si.pw):!(this.user.biz||'').trim();if(bad)this.paint()},
@@ -3721,12 +3756,13 @@ const AU={
  },
  bizSave(){
   if(!(this.user.biz||'').trim()){this.seen['biz.biz']=true;this.paint();this.focusId('biz2');return}
+  if(!this.user.ind||!this.user.sub){this.seen['biz.ind']=true;this.paint();this.focusId(this.user.ind?'sub2':'ind2');return}
   this.user.biz=this.user.biz.trim();
   this.finish((this.viaGoogle?'Signed in with Google':'Email verified')+'. Welcome to REVE Chat, '+(this.user.name||'there').split(' ')[0]+'.');
  },
  finish(msg){
   clearInterval(this.tm);clearTimeout(AD.timer);AD.on=false;
-  AU.done=true;if(S.words[0])S.words[0].w=BN();
+  AU.done=true;if(S.words[0])S.words[0].w=BN();if(IND_TONE[AU.user.ind])S.tone=IND_TONE[AU.user.ind];
   render();toast(msg);
  }
 };
@@ -3867,13 +3903,14 @@ function startCall(kind,mode){
  runScript(script);
 }
 function runScript(script){
- const c=S.call;c.phase='live';c.state='Connecting';render();
+ const c=S.call;c.phase='live';c.state='Connecting';beep([[440,.18],[554,.18],[659,.24]]);render();
  let t=900;
  script.forEach((l,i)=>{
   laterC(()=>{
    if(!S.call)return;
    const [who,text,flag]=l;
    c.state=who==='a'?'Speaking':'Listening';c.cap=text;c.capWho=who;
+   if(S.sound!==false)speak(clean(text),who==='u'?1.35:1);
    const line={who,text,flag:flag?flag.flag:null,done:false};c.lines.push(line);
    if(c.mode==='widget')S.chat.push({who,text:text.replace(/\u0001|\u0002/g,''),spoken:true,src:who==='a'?'Said aloud and shown here':'',key:'call'});
    render();
@@ -3886,7 +3923,7 @@ function runScript(script){
 }
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function endCall(){
- const c=S.call;if(!c)return;clearT('call');
+ const c=S.call;if(!c)return;clearT('call');try{speechSynthesis.cancel()}catch(e){}beep([[523,.14],[392,.2]]);
  c.phase='review';c.state='Ended';
  S.tested=S.tested||{};
  if(c.kind==='out'){S.tested.out=true;S.scen.confirm=true}else{S.tested.in=true;S.scen.call=true;if(S.callType==='angry'||S.callType==='person')S.scen.handover=true;if(S.callType==='unknown'){S.scen.unknown=true;if(!S.gaps.includes('Do you sell wedding dresses?'))S.gaps.unshift('Do you sell wedding dresses?')}}
@@ -3906,22 +3943,15 @@ V.home=home;
 function hire(){
  const sm=summary();
  return `<div class="page"><div class="hero-card">
-  <h1>Hire your first AI agent</h1>
+  <h1>Hire your first AI agent</h1>${AU.user.ind?`<div class="row" style="gap:6px;margin-bottom:6px"><span class="tag">${esc(AU.user.ind)}</span><span class="tag">${esc(AU.user.sub||"")}</span></div>`:""}
   <p class="sub">Tell us how customers reach you. We\u2019ll set up the right agent. 14-day free trial, no card.</p>
   <div class="field"><label for="url">Your website</label>
    <div class="row"><input id="url" type="text" data-bind="url" value="${esc(S.url)}" placeholder="yourshop.com" style="flex:1;min-width:200px"><button class="btn" data-act="nosite">I don\u2019t have one</button></div>
    <span class="demo">Prototype: we use sample data for this site. We start reading it as soon as you press Start.</span></div>
   <div class="field"><span class="lbl">Where should your agent talk to customers? <span class="muted" style="font-weight:400">Pick any</span></span>
-   <div>
-    ${opt('chat',S.ch.chat,'Chat on my website and messaging apps','Website, WhatsApp, Facebook, Instagram','toggleCh')}
-    ${opt('in',S.ch.in,'Answer phone calls','Customers call you. The agent picks up','toggleCh')}
-    ${opt('out',S.ch.out,'Make phone calls','Reminders, follow-ups, feedback, campaigns','toggleCh')}
-   </div></div>
+   <div class="hcards">${[['chat','chat','Chat','Website, WhatsApp, Facebook and Instagram'],['in','phone','Answer calls','Customers call you. The agent picks up'],['out','zap','Make calls','Reminders, follow-ups, feedback and campaigns']].map(([k,ic,t,s])=>`<button type="button" class="hcard ${S.ch[k]?'on':''}" data-act="toggleCh" data-id="${k}" role="checkbox" aria-checked="${!!S.ch[k]}"><span class="gic">${oic(ic,22)}</span><b>${t}</b><span class="s">${s}</span><span class="gck">${S.ch[k]?oic('check',13):''}</span></button>`).join('')}</div></div>
   <div class="field"><span class="lbl">When the agent can\u2019t help, who steps in?</span>
-   <div>
-    ${opt('team',S.team==='team','My team <span class="pill info" style="margin-left:4px">Recommended</span>',(S.ch.chat?'Adds Live Chat, a shared inbox where your team takes over':'Calls are transferred to a teammate\u2019s phone'),'setTeam',true)}
-    ${opt('none',S.team==='none','Nobody. AI agent only','It takes a message and emails you instead','setTeam',true)}
-   </div></div>
+   <div class="hcards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${[['team','user','My team <span class="pill info" style="margin-left:4px">Recommended</span>',S.ch.chat?'Adds Live Chat, a shared inbox where your team takes over':'Calls are transferred to a teammate\u2019s phone'],['none','bot','Nobody. AI agent only','It takes a message and emails you instead']].map(([k,ic,t,s])=>`<button type="button" class="hcard ${S.team===k?'on':''}" data-act="setTeam" data-id="${k}" role="radio" aria-checked="${S.team===k}" style="min-height:0"><span class="gic">${oic(ic,22)}</span><b>${t}</b><span class="s">${s}</span><span class="gck">${S.team===k?oic('check',13):''}</span></button>`).join('')}</div></div>
   ${S.help?helpCard():''}
   <div class="sum">${sm?'<b>You\u2019re setting up:</b> '+sm+' <span class="demo">Behind the scenes: '+productType()+'</span>':'<b>Pick at least one way customers reach you.</b>'}</div>
   <div class="row spread" style="margin-top:16px"><button class="link" data-act="help">Not sure? Help me choose</button><button class="btn pri" data-act="start" ${sm?'':'disabled'}>Start setup · about 10 minutes</button></div>
@@ -3929,7 +3959,7 @@ function hire(){
 }
 function opt(id,on,t,s,act,radio){return `<button class="opt ${on?'on':''}" data-act="${act}" data-id="${id}" role="${radio?'radio':'checkbox'}" aria-checked="${on}"><span class="cb ${radio?'rb':''}"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`}
 
-function stepsList(){return[['teach','What it knows'],['goals','The job'],['shape','Shape'],['rehearse','Rehearse'],['golive','Go live']]}
+function stepsList(){return[['teach','What it knows'],['goals','The job'],['shape','Brand'],['rehearse','Rehearse'],['golive','Go live']]}
 function stepper(){
  const done={teach:ready()>0,goals:!!S.visited.goals,shape:!!S.visited.shape,rehearse:!!(S.tested&&(S.tested.chat||S.tested.in||S.tested.out)),golive:S.live};
  return `<div class="stepper">${stepsList().map(([id,t],i)=>`<button class="${S.view===id?'on':''}" data-act="go" data-id="${id}"><b>${i+1}. ${t} ${done[id]?'<span class="tick">✓</span>':''}</b>${id==='teach'?(failed().length?'<span style="color:var(--red-100)">'+failed().length+' need attention</span>':ready()?'Ready to answer':'Reading…'):''}</button>`).join('')}</div>`;
@@ -3973,6 +4003,10 @@ function helloCard(){
 V.teach=function(){
  const f=failed(),n=S.sources.length;
  let html=`<div class="page">${stepper()}<h1>What should your agent know?</h1><p class="sub">It only answers from what you give it here.</p>`;
+ const kt=S.kTab||'src';
+ html+=`<div class="fpills" style="margin-top:14px" role="tablist">${[['src','Sources',n],['words','Words',null],['api','Connect API','Optional']].map(([k,t,c])=>`<button class="fpill ${kt===k?'on':''}" role="tab" aria-selected="${kt===k}" data-act="ktab" data-id="${k}">${t}${c!=null?` <span class="tag">${c}</span>`:''}</button>`).join('')}</div>`;
+ if(kt==='words')return html+`<p class="small muted" style="margin-top:12px">Teach your agent the words your business uses, in writing and out loud.</p>`+wordsCard()+nextPrev('teach')+'</div>';
+ if(kt==='api')return html+`<p class="small muted" style="margin-top:12px">Optional. Let your agent look things up live from your own system, like order status or stock.</p>`+apiCard()+nextPrev('teach')+'</div>';
  if(S.hired&&n===0)html+=`<div class="banner info">You have no website, so tell us about your business another way: paste text or upload a file below.</div>`;
  else if(f.length)html+=`<div class="banner warn"><span class="dot y" style="margin-top:6px"></span><div><b>${f.length} source${f.length>1?'s':''} need attention.</b> Your agent already knows ${ready()} source${ready()===1?'':'s'}, so you can keep going. We\u2019ll remind you on Home and in the bell, and email you in an hour if it\u2019s still open.</div></div>`;
  else if(ready()>0&&ready()===n)html+=`<div class="banner ok">Everything was read. Your agent knows ${n} sources.</div>`;
@@ -3981,7 +4015,6 @@ V.teach=function(){
  html+=`<div class="sep"></div><div class="row"><button class="btn sm" data-act="add" data-id="page">Add website page</button><label class="btn sm" for="file">Upload files (.pdf .docx .txt .csv)</label><input id="file" type="file" multiple accept=".pdf,.docx,.txt,.csv" hidden><button class="btn sm" data-act="add" data-id="text">Paste text</button><button class="btn sm" data-act="connect">Connect store</button></div>`;
  if(S.add==='page')html+=`<div class="card" style="margin-top:12px"><label class="lbl" for="addp">Page address</label><div class="row" style="margin-top:6px"><input id="addp" type="text" data-bind="tmp.page" value="${esc(S.tmp.page||'')}" placeholder="${esc(S.url||'yourshop.com')}/faq" style="flex:1;min-width:200px"><button class="btn pri" data-act="addpage">Add</button><button class="btn" data-act="add" data-id="">Cancel</button></div></div>`;
  if(S.add==='text')html+=`<div class="card" style="margin-top:12px"><label class="lbl" for="addt">Paste text, or describe your business</label><div class="muted small">Prices, delivery, hours, FAQs. Anything customers ask about.</div><input id="addtn" type="text" data-bind="tmp.tname" value="${esc(S.tmp.tname||'')}" placeholder="Name this (for example: Delivery rates)" style="margin-top:8px"><textarea id="addt" data-bind="tmp.text" style="margin-top:8px" placeholder="Paste here">${esc(S.tmp.text||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="addtext">Add text</button><button class="btn" data-act="add" data-id="">Cancel</button></div></div>`;
- html+=apiCard();
  html+=nextPrev('teach').replace('data-act="go" data-id="goals"',`data-act="go" data-id="goals" ${ready()?'':'disabled'}`);
  return html+'</div>';
 };
@@ -4014,9 +4047,9 @@ function parseCurl(s){
 }
 function apiCard(){
  const a=S.api;
- if(!a.open)return `<div class="card" style="margin-top:16px"><div class="row spread" style="align-items:flex-start;gap:10px;flex-wrap:wrap"><div class="grow" style="min-width:220px"><div class="row" style="gap:8px"><b>Connect your own system</b><span class="tag">Optional</span></div><div class="small muted" style="margin-top:4px">Let your agent look things up live, like order status or stock, from your website\u2019s API. Skip this if you don\u2019t have one.</div></div><button class="btn sm" data-act="apiopen">Add a connection</button></div></div>`;
+ if(!a.open&&S.kTab!=='api')return `<div class="card" style="margin-top:16px"><div class="row spread" style="align-items:flex-start;gap:10px;flex-wrap:wrap"><div class="grow" style="min-width:220px"><div class="row" style="gap:8px"><b>Connect your own system</b><span class="tag">Optional</span></div><div class="small muted" style="margin-top:4px">Let your agent look things up live, like order status or stock, from your website\u2019s API. Skip this if you don\u2019t have one.</div></div><button class="btn sm" data-act="apiopen">Add a connection</button></div></div>`;
  const step=a.step;
- const head=`<div class="row spread" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:8px"><b>Connect your own system</b><span class="tag">Optional</span></div><button class="btn sm ghost" data-act="apiclose">Close</button></div>`;
+ const head=`<div class="row spread" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:8px"><b>Add a connection</b><span class="tag">Optional</span></div></div>`;
  if(step==='paste')return `<div class="card" style="margin-top:16px">${head}<div class="small muted" style="margin-top:4px">Paste a curl command from your API docs or developer. We\u2019ll turn it into a simple form.</div><label class="lbl" for="apicurl" style="margin-top:12px;display:block">curl command</label><textarea id="apicurl" data-bind="api.curl" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;min-height:110px" placeholder="curl -X GET &quot;https://api.yourshop.com/orders?order_id=123&quot; -H &quot;Authorization: Bearer ...&quot;">${esc(a.curl)}</textarea><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="apiread">Read it</button><button class="btn ghost" data-act="apiexample">Use an example</button></div></div>`;
  const pr=(p,i)=>{
   const ai=p.mode==='ai';
@@ -4046,14 +4079,8 @@ function srcRow(s){
  return h;
 }
 function fixPanel(s){
- const textOpt=`<div class="fixopt"><div class="grow"><b>Paste or upload the text</b><span class="s">A .txt file or a box to paste into. Fastest</span></div><button class="btn sm pri" data-act="fixtext" data-id="${s.id}">Add text</button></div>`;
- const skip=`<div class="fixopt"><div class="grow"><b>Skip this ${s.kind==='file'?'file':'page'}</b><span class="s">Your agent will pass these questions to your team</span></div><button class="btn sm" data-act="skip" data-id="${s.id}">Skip</button></div>`;
- if(s.reason==='robots')return `<h4>Fix "${esc(s.name)}"</h4><div class="small" style="margin-bottom:8px">Your website tells bots not to read this page. To allow our reader, add these two lines to your site\u2019s robots.txt file:</div><div class="code">User-agent: REVEChatBot\nAllow: /</div>
-  <div class="fixopt"><div class="grow"><b>I\u2019ve allowed it. Check again</b><span class="s">We\u2019ll read the page again</span></div><button class="btn sm pri" data-act="recheck" data-id="${s.id}">Check again</button></div>
-  <div class="fixopt"><div class="grow"><b>Send these steps to my developer</b><span class="s">Copies the steps so you can paste them into an email</span></div><button class="btn sm" data-act="copysteps">Copy steps</button></div>${textOpt}${skip}`;
- return `<h4>Fix "${esc(s.name)}"</h4><div class="small" style="margin-bottom:8px">We couldn\u2019t find text inside this file. Pick the quickest way:</div>${textOpt}
-  <div class="fixopt"><div class="grow"><b>Upload a different version</b><span class="s">PDF with selectable text, Word, Excel, CSV</span></div><label class="btn sm" for="filefix">Upload</label><input id="filefix" data-fixid="${s.id}" type="file" accept=".pdf,.docx,.txt,.csv" hidden></div>${skip}`
-  +(S.tmp.fixtext===s.id?`<div style="margin-top:10px"><label class="lbl" for="ft">Paste the text from this file</label><textarea id="ft" data-bind="tmp.ftext" placeholder="For example: New York $6, rest of US $9, express $12">${esc(S.tmp.ftext||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="savefix" data-id="${s.id}">Save text</button></div></div>`:'');
+ if(s.reason==='robots')return `<h4>This page is blocked</h4><div class="small" style="margin-bottom:10px">Your website asks automatic readers to stay out of this page. If it\u2019s your site and you\u2019re happy for your agent to learn from it, turn this on.</div><label class="tgl"><input type="checkbox" role="switch" data-act="allowbot" data-id="${s.id}"><span class="trk"></span><span><b>Allow REVE Chat to read this page</b><span class="s">You can turn it off any time.</span></span></label>`;
+ return `<h4>No text found in this file</h4><div class="small" style="margin-bottom:10px">It looks like a picture of a document. Upload a version where you can select the text.</div><div class="row"><label class="btn pri sm" for="filefix">Upload again</label><input id="filefix" data-fixid="${s.id}" type="file" accept=".pdf,.docx,.txt,.csv" hidden></div>`;
 }
 
 /* --- Goals --- */
@@ -4086,13 +4113,13 @@ V.shape=function(){
  if(!S.name)S.name=biz()+' Assistant';
  if(!S.greeting)S.greeting=`Hi! I\u2019m ${S.name}. Ask me about delivery, returns or our collection.`;
  let h=`<div class="page wide">${stepper()}<h1>Make your AI agent reflect your brand</h1><p class="sub">Use the suggested name and communication style, or customize them. You can change these settings after testing.</p><div class="grid g2" style="margin-top:16px;align-items:start"><div>${shWrap('shf',shapeForm())}</div><div>${previewWidget()}`;
- if(hasVoice())h+=wordsCard();
  h+=`</div></div>${nextPrev('shape')}</div>`;
  return h;
 };
 function wordsCard(){
- let h=`<div class="card"><h3>Words</h3><div class="tabs"><button class="${S.shapeTab==='say'?'on':''}" data-act="stab" data-id="say">Say it right</button><button class="${S.shapeTab==='know'?'on':''}" data-act="stab" data-id="know">Understand these words</button></div>`;
- if(S.shapeTab==='say'){
+ let h=`<div class="card"><h3>Words</h3><div class="tabs"><button class="${S.shapeTab!=='say'?'on':''}" data-act="stab" data-id="know">Text</button><button class="${S.shapeTab==='say'?'on':''}" data-act="stab" data-id="say">Voice</button></div>`;
+ if(S.shapeTab==='say'&&!hasVoice()){h+=`<div class="banner info"><span>Voice training is for agents that answer or make calls. Add calls on Home to use it.</span></div>`}
+ else if(S.shapeTab==='say'){
   const bad=S.words.filter(w=>w.st==='bad'||w.st==='new').length;
   h+=`<div class="banner info"><span>${S.words.length?'We found <b>'+S.words.length+' words</b> on your website that a voice may get wrong. Press Play to hear each one.':'No words found yet. Add names a caller might hear.'} <span class="pill new">Prototype: detection simulated</span></span></div><div class="list">`;
   S.words.forEach((w,i)=>{
@@ -4102,7 +4129,7 @@ function wordsCard(){
   });
   h+=`</div><div class="row" style="margin-top:10px"><input type="text" id="nw" data-bind="tmp.nw" value="${esc(S.tmp.nw||'')}" placeholder="Add a word or name" aria-label="Add a word or name" style="flex:1;min-width:150px"><button class="btn sm" data-act="addword">Add</button></div>`;
  }else{
-  h+=`<div class="banner info"><span>Teach it meanings, short forms and how customers might be misheard.</span></div><div class="list">`;
+  h+=`<div class="banner info"><span>Words and short forms your customers use. Your agent understands them in chats and on calls.</span></div><div class="list">`;
   S.terms.filter(t=>!t.off).forEach((t,i)=>h+=`<div class="li"><div class="grow"><b>${esc(t.w)}</b><span>means: ${esc(t.m)}${t.hear?'. Customers may say "'+esc(t.hear)+'"':''}</span></div><span class="tag">Meaning</span></div>`);
   h+=`</div><div class="row" style="margin-top:10px"><input type="text" id="tw" data-bind="tmp.tw" value="${esc(S.tmp.tw||'')}" placeholder="Word" style="max-width:130px"><input type="text" id="tm" data-bind="tmp.tm" value="${esc(S.tmp.tm||'')}" placeholder="Means…" style="flex:1;min-width:140px"><button class="btn sm" data-act="addterm">Add</button></div>`;
  }
@@ -4176,11 +4203,11 @@ function liveCallHTML(c){
  return rwCallShell(rwCallHead(esc(BN())+' · on a call')+`<div class="rw-call rw-callv rw-call86"><div class="rw-call-space"><div class="vorb vorb-${st}" data-state="${st}" aria-hidden="true"><i class="vorb-b vorb-b1"></i><i class="vorb-b vorb-b2"></i><i class="vorb-b vorb-b3"></i><i class="vorb-halo"></i><i class="vorb-halo vorb-halo2"></i><span class="vorb-core">${agav(64)}</span></div><div class="rw-call-state">${label} · <span id="secs">${fmt(c.secs)}</span></div></div>
  <div class="rw-captions" aria-live="polite">${caps}</div>
  <div class="rw-field rw-call-typed"><span class="rw-input" style="color:var(--rw-muted,#667085)">Type your reply…</span><span class="rw-send">${oic('send',16)}</span></div>
- <div class="rw-ctrls rw-ctrls-3">${ctrl('mic','Mute','nop')}${ctrl('volume','Speaker','nop')}${ctrl('phone','End','endcall','rw-ctrl-end')}</div></div>`);
+ <div class="rw-ctrls rw-ctrls-3">${ctrl('mic','Mute','nop')}${ctrl(S.sound===false?'volumeoff':'volume',S.sound===false?'Sound off':'Sound on','speaker',S.sound===false?'rw-ctrl-on':'')}${ctrl('phone','End','endcall','rw-ctrl-end')}</div></div>`);
 }
 function callIdleHTML(kind){
  const chips=[['normal','Normal caller'],['angry','Angry customer'],['person','Asks for a person'],['unknown','Not covered']].map(([k,t])=>`<button type="button" class="rw-chip" data-act="ctype" data-id="${k}" aria-pressed="${S.callType===k}" style="font:inherit;cursor:pointer;${S.callType===k?'border-color:var(--rw-accent);color:var(--rw-accent);font-weight:600':''}">${t}</button>`).join('');
- return `<div class="rw rw-panel rw-wash" style="--rw-accent:${S.color};height:560px"><header class="rw-head rw-h-blend"><span class="rw-avatar">${agav(30)}</span><div class="rw-head-title"><strong>${esc(S.name)}</strong><span class="rw-head-sub"><i class="rw-dot rw-dot-listening"></i>${esc(BN())} · answers calls</span></div></header><div class="rw-home"><div class="rw-home-av">${agav(56)}</div><span class="rw-badge">${kind==='in'?'Incoming call test':'Outgoing call test'}</span><h1>Hear your agent on a call</h1><p class="rw-sub">You can interrupt it any time, just like a real caller. Pick who is calling.</p><div class="rw-home-chips"><div class="rw-chip-row" style="flex-wrap:wrap;justify-content:center">${chips}</div></div><div class="rw-home-actions"><button class="rw-btn rw-btn-accent" data-act="startcall" data-id="in" style="border:0;cursor:pointer">${oic('phone',16)}Start a test call</button></div></div><div class="rw-pw">Powered by <b>REVE Chat</b></div></div>`;
+ return `<div class="rw rw-panel rw-wash" style="--rw-accent:${S.color};height:560px"><header class="rw-head rw-h-blend"><span class="rw-avatar">${agav(30)}</span><div class="rw-head-title"><strong>${esc(S.name)}</strong><span class="rw-head-sub"><i class="rw-dot rw-dot-listening"></i>${esc(BN())} · answers calls</span></div></header><div class="rw-home"><div class="rw-home-av">${agav(56)}</div><span class="rw-badge">${kind==='in'?'Incoming call test':'Outgoing call test'}</span><h1>Hear your agent on a call</h1><p class="rw-sub">Turn your volume up: you\u2019ll hear your agent speak. Pick who is calling.</p><div class="rw-home-chips"><div class="rw-chip-row" style="flex-wrap:wrap;justify-content:center">${chips}</div></div><div class="rw-home-actions"><button class="rw-btn rw-btn-accent" data-act="startcall" data-id="in" style="border:0;cursor:pointer">${oic('phone',16)}Start a test call</button></div></div><div class="rw-pw">Powered by <b>REVE Chat</b></div></div>`;
 }
 function ringHTML(mode){
  const acc=mode==='accept';
@@ -4241,10 +4268,10 @@ V.golive=function(){
   S.ch.out?{n:'Outgoing calls rehearsed',ok:!!t.out,sub:t.out?'':'Try a test call to your own phone',fix:'rehearse',tab:'out'}:null,
   {n:S.team==='team'?'Team is ready to take over':'Messages are emailed to you',ok:true,sub:S.team==='team'?'Live Chat inbox is on':''}
  ].filter(Boolean);
- const conns=[S.ch.chat?['web','Add the chat snippet to your website']:null,S.ch.in||S.ch.out?['phone','Connect a phone number']:null].filter(Boolean);
+ const CONNS=[['meta','Meta','Facebook, Instagram and WhatsApp','#0866ff','M'],['shopify','Shopify','Orders, products and stock','#5a863e','S'],['woo','WooCommerce','Orders, products and stock','#7f54b3','W'],['phone','Phone number','Answer and make calls','#16a34a','\u260e'],['email','Email','Reply to customers by email','#e5484d','@']];
  return `<div class="page">${stepper()}<h1>Ready to start work?</h1><p class="sub">Open items don\u2019t stop you. They just tell you what to expect.</p>
  <div class="card" style="margin-top:16px"><div class="list" style="margin-top:0">${items.map(i=>`<div class="li"><span class="dot ${i.ok?'g':'y'}"></span><div class="grow"><b>${i.n}</b>${i.sub?`<span>${i.sub}</span>`:''}</div>${i.ok?'<span class="pill ok">Done</span>':`<button class="btn sm" data-act="go" data-id="${i.fix}" data-tab="${i.tab||''}">${i.fix==='teach'?'Fix':'Try it'}</button>`}</div>`).join('')}</div>
- <div class="field"><span class="lbl">Connect your channels</span><div class="list" style="margin-top:0">${conns.map(([k,t])=>`<div class="li"><span class="dot ${S.connected[k]?'g':''}"></span><div class="grow"><b>${t}</b></div>${S.connected[k]?'<span class="pill ok">Connected</span>':`<button class="btn sm" data-act="connch" data-id="${k}">Connect</button>`}</div>`).join('')}</div></div>
+ <div class="field"><span class="lbl">Connect your channels <span class="muted" style="font-weight:400">Optional. Connect what you use</span></span><div class="cgrid">${CONNS.map(([k,t,s,c,l])=>`<div class="conn"><span class="lg" style="background:${c}">${l}</span><div class="grow"><b>${t}</b><span class="s">${s}</span></div>${S.connected[k]?'<span class="pill ok">Connected</span>':`<button class="btn sm" data-act="connch" data-id="${k}">Connect</button>`}</div>`).join('')}</div></div>
  <div class="field"><span class="lbl">How do you want to start?</span><div>
   ${[['small','Start small <span class="pill info">Recommended</span>','Chat: only visitors on help and product pages. Calls: only outside office hours. Widen whenever you like.'],['draft','Draft mode','Agent suggests replies; your team approves each one'],['all','Everyone, everywhere','']].map(([id,t,s])=>`<button class="opt ${S.rollout===id?'on':''}" data-act="rollout" data-id="${id}"><span class="cb rb"></span><span><b>${t}</b><span class="s">${s}</span></span></button>`).join('')}</div></div>
  <div class="row spread" style="margin-top:18px"><span class="muted small">You can switch it off in one click.</span><button class="btn pri" data-act="golive">Go live</button></div></div>${nextPrev('golive').replace(/<button class="btn pri"[^]*$/,'</div>')}</div>`;
@@ -4270,7 +4297,7 @@ const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],CARTS=[14,17,15,21,24,31,
 function spark(vals,color){const w=120,h=34,m=Math.max(...vals),p=vals.map((v,i)=>[i*(w/(vals.length-1)),h-3-(v/m)*(h-8)]);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${p.map(x=>x.join(',')).join(' ')}"/></svg>`}
 function stackBar(parts){const t=parts.reduce((a,p)=>a+p[1],0);return `<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--off-80);margin-top:10px">${parts.map(p=>`<span title="${p[0]}" style="width:${p[1]/t*100}%;background:${p[2]}"></span>`).join('')}</div><div class="small muted" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">${parts.map(p=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p[2]};margin-right:5px"></i>${p[0]} ${p[1]}%</span>`).join('')}</div>`}
 function openFlags(){return S.flags.filter(f=>f.st==='open')}
-function goalCard(o){return `<div class="card" style="margin:0;display:flex;flex-direction:column;gap:2px"><div class="row spread"><b>${o.t}</b>${o.pill||''}</div><div class="row spread" style="align-items:flex-end"><span class="big">${o.big}</span>${o.spark||''}</div><span class="small muted">${o.sub}</span>${o.body||''}<div class="demo" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px"><b>How it\u2019s counted:</b> ${o.how}</div></div>`}
+function goalCard(o){return `<div class="card" style="margin:0;display:flex;flex-direction:column;gap:2px;min-height:100%"><div class="row spread"><b>${o.t}</b>${o.pill||''}</div><div class="row spread" style="align-items:flex-end"><span class="big">${o.big}</span>${o.spark||''}</div><span class="small muted">${o.sub}</span>${o.body||''}<div class="demo" style="margin-top:auto;border-top:1px solid var(--border);padding-top:8px"><b>How it\u2019s counted:</b> ${o.how}</div></div>`}
 V.analytics=function(){
  if(!S.hired)return empty('Agent analytics','Hire an agent first. Goal results show up here once it works with customers.');
  const p=S.period||'7',n=sc(1284/4.1*1.0)||0,chats=Math.round(1284*(p==='7'?1/4.1:1));
@@ -4279,22 +4306,26 @@ V.analytics=function(){
  const goalsOn=activeGoals().filter(g=>!['answer','recommend','sales'].includes(g.id));
  const other={leads:['34','leads captured'],book:['19','bookings made'],confirm:['41','appointments confirmed'],feedback:['27','ratings collected']};
  const sales=S.conn.shopify;
- return `<div class="page wide"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:10px"><div><h1>Agent analytics</h1><p class="sub">How well your agent does the jobs you gave it. Every conversation is checked by the Eval agent.</p></div><div class="tabs" style="margin:0;border:0">${Object.keys(PERIODS).map(k=>`<button class="${p===k?'on':''}" data-act="period" data-id="${k}">${PERIODS[k].c}</button>`).join('')}</div></div>
+ return `<div class="page wide"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:12px"><div><h1>Agent analytics</h1><p class="sub">How well your agent does the jobs you gave it. Every conversation is checked by the Eval agent.</p></div><div class="fpills">${Object.keys(PERIODS).map(k=>`<button class="fpill ${p===k?'on':''}" data-act="period" data-id="${k}">${PERIODS[k].c}</button>`).join('')}</div></div>
  <div class="demo" style="margin-top:4px">Sample data for the prototype.</div>
  ${o?`<div class="banner warn"><div><b>${o} items need you.</b> The Eval agent found ${cf} conflicting sources, ${halluc} answers that may be made up, ${o-cf-halluc-hu} questions it couldn\u2019t answer, and ${hu} questions your team answered that aren\u2019t in your knowledge base.</div><button class="btn sm" data-act="go" data-id="gaps">Fix the gaps</button></div>`:`<div class="banner ok"><div>Nothing needs fixing right now. The Eval agent keeps checking every conversation.</div></div>`}
- <div class="grid g3" style="margin-top:16px;align-items:stretch">
+ <div class="statrow"><div class="stat"><div class="l">Conversations</div><div class="n">${chats.toLocaleString('en-US')}</div><div class="d">+12% vs before</div></div><div class="stat"><div class="l">Handled without a person</div><div class="n">78%</div><div class="d">+4 points</div></div><div class="stat"><div class="l">Add-to-cart sessions</div><div class="n">${carts.toLocaleString('en-US')}</div><div class="d">+18%</div></div><div class="stat"><div class="l">Value in carts</div><div class="n">${money(cv)}</div><div class="d">+21%</div></div></div>
+ <h3 style="margin-top:22px">Goals</h3>
+ <div class="grid g3" style="margin-top:8px;align-items:stretch">
   ${goalCard({t:'Answer FAQs',pill:'<span class="pill ok">91% correct</span>',big:faq.toLocaleString('en-US'),spark:spark([71,74,78,77,83,88,91],'#18a326'),sub:'questions answered without a person',body:stackBar([['Correct',91,'#18a326'],['Needs a look',5,'#f4b24e'],['Missed',4,'#d92020']]),how:'The Eval agent reads each answer and checks it against your content. \u201cCorrect\u201d means it matched your content.'})}
   ${goalCard({t:'Recommend products',pill:'<span class="pill">41% clicked</span>',big:rec.toLocaleString('en-US'),spark:spark([22,25,24,29,31,38,41],'#004fff'),sub:'chats where it suggested a product',body:`<div class="small" style="margin-top:10px"><b>Most recommended</b></div><div class="list" style="margin-top:4px;border-radius:8px">${[['Linen shirt, ivory','86'],['Chambray shirt','61'],['Wool scarf','44']].map(x=>`<div class="li" style="padding:7px 10px"><div class="grow">${x[0]}</div><span class="muted">${Math.round(x[1]*(p==='7'?1:4.1))}\u00d7</span></div>`).join('')}</div>`,how:'Counted when the agent shows a product and the customer clicks it, adds it, or asks about it.'})}
   ${goalCard({t:'Drive sales',pill:sales?'<span class="pill ok">Store connected</span>':'<span class="pill warn">Estimated</span>',big:carts.toLocaleString('en-US'),spark:spark(CARTS,'#6c69f9'),sub:`add-to-cart sessions \u00b7 about ${money(cv)} in carts`,body:`<div class="small" style="margin-top:10px">${Math.round(carts/chats*100)}% of chats ended with an add to cart. ${bought.toLocaleString('en-US')} of those carts were bought within 24 hours (${money(bought*69)}).</div>`,how:'A sale counts when the customer adds to cart during an AI session. Sessions that were handed to a person or where the cart was added before the chat don\u2019t count. Purchases are matched within 24 hours.'+(sales?'':' Connect your store for exact orders.')})}
  </div>
- <div class="grid g2" style="margin-top:16px;align-items:start">
-  <div class="card" style="margin:0"><h3>Chat to cart</h3><div class="small muted">Where customers drop off</div>${[['Chats',chats,100],['Product recommended',rec,rec/chats*100],['Clicked a product',Math.round(rec*.41),rec*.41/chats*100],['Added to cart',carts,carts/chats*100],['Bought within 24 hours',bought,bought/chats*100]].map(x=>`<div style="margin-top:12px"><div class="row spread small"><span>${x[0]}</span><b>${x[1].toLocaleString('en-US')}</b></div><div style="height:8px;background:var(--off-80);border-radius:99px;margin-top:4px"><div style="height:8px;border-radius:99px;background:var(--primary);width:${Math.max(3,x[2])}%"></div></div></div>`).join('')}</div>
+ <h3 style="margin-top:22px">Chat to cart</h3>
+ <div class="grid g2" style="margin-top:8px;align-items:stretch">
+  <div class="card" style="margin:0"><h3>Funnel</h3><div class="small muted">Where customers drop off</div>${[['Chats',chats,100],['Product recommended',rec,rec/chats*100],['Clicked a product',Math.round(rec*.41),rec*.41/chats*100],['Added to cart',carts,carts/chats*100],['Bought within 24 hours',bought,bought/chats*100]].map(x=>`<div style="margin-top:12px"><div class="row spread small"><span>${x[0]}</span><b>${x[1].toLocaleString('en-US')}</b></div><div style="height:8px;background:var(--off-80);border-radius:99px;margin-top:4px"><div style="height:8px;border-radius:99px;background:var(--primary);width:${Math.max(3,x[2])}%"></div></div></div>`).join('')}</div>
   <div class="card" style="margin:0"><h3>Add-to-cart sessions by day</h3><div class="small muted">Last 7 days</div><svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Add to cart sessions by day">${CARTS.map((v,i)=>{const h=v/31*104,x=14+i*43;return `<rect x="${x}" y="${120-h}" width="28" height="${h}" rx="5" fill="${i===5?'#004fff':'#c7ddff'}"/><text x="${x+14}" y="${114-h}" font-size="11" text-anchor="middle" fill="#4d657c">${v}</text><text x="${x+14}" y="140" font-size="11" text-anchor="middle" fill="#5b7186">${DAYS[i]}</text>`}).join('')}</svg></div>
  </div>
- <div class="card" style="margin-top:16px"><div class="row spread"><div><h3>Eval agent</h3><div class="small muted">A second AI that reviews every conversation after it ends. It never talks to customers.</div></div><span class="pill ok">Checked 100% of chats</span></div>
+ <h3 style="margin-top:22px">Quality, checked by the Eval agent</h3>
+ <div class="card" style="margin-top:8px"><div class="row spread"><div><b>Eval agent</b><div class="small muted">A second AI that reviews every conversation after it ends. It never talks to customers.</div></div><span class="pill ok">Checked 100% of chats</span></div>
   <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[['Grounded','96%','Answers backed by your content'],['Conflicts',cf+' open','Sources that disagree'],['Hallucinations',halluc+' open','Answers that may be made up'],['Missed',cnt('miss')+' open','Questions it couldn\u2019t answer'],['Team answers',hu+' open','Worth adding to your knowledge base']].map(x=>`<div class="card kpi" style="margin:0;box-shadow:none"><span class="muted small">${x[0]}</span><span class="big">${x[1]}</span><span class="small muted">${x[2]}</span></div>`).join('')}</div>
   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;font-size:13px">How the Eval agent decides</summary><ol class="small" style="margin:8px 0 0 18px;line-height:22px"><li>Splits each answer into claims, such as \u201cfree returns for 60 days\u201d.</li><li>Looks for each claim in your content. No match means <b>made up</b>.</li><li>Compares your sources with each other. Two that disagree are a <b>conflict</b>, and the agent may pick either.</li><li>Checks if the customer\u2019s question got an answer. If not, it is <b>missed</b>.</li><li>Watches chats your team takes over. An answer they give again and again is suggested for your knowledge base.</li><li>Checks your rules: hand-over, no promised discounts, tone.</li><li>Rates its own confidence. Low confidence goes to you for a look instead of a flag.</li></ol></details></div>
- ${goalsOn.length?`<h3 style="margin-top:20px">Other jobs</h3><div class="grid g3" style="margin-top:8px">${goalsOn.map(g=>`<div class="card kpi" style="margin:0"><span class="muted small">${g.t}</span><span class="big">${other[g.id][0]}</span><span class="small muted">${other[g.id][1]}</span></div>`).join('')}</div>`:''}</div>`;
+ ${goalsOn.length?`<h3 style="margin-top:22px">Other jobs</h3><div class="grid g3" style="margin-top:8px">${goalsOn.map(g=>`<div class="card kpi" style="margin:0"><span class="muted small">${g.t}</span><span class="big">${other[g.id][0]}</span><span class="small muted">${other[g.id][1]}</span></div>`).join('')}</div>`:''}</div>`;
 };
 const GAP_FILTERS=[['all','All'],['conflict','Conflicting sources'],['halluc','May be made up'],['miss','Missed'],['human','Answered by your team'],['done','Fixed']];
 V.gaps=function(){
@@ -4302,8 +4333,8 @@ V.gaps=function(){
  const f=S.gapf||'all',all=S.flags,list=all.filter(x=>f==='all'?x.st==='open':f==='done'?x.st==='fixed':x.st==='open'&&x.type===f);
  const cnt=k=>k==='all'?openFlags().length:k==='done'?all.filter(x=>x.st==='fixed').length:openFlags().filter(x=>x.type===k).length;
  return `<div class="page wide"><h1>Fix the gaps</h1><p class="sub">The Eval agent flags answers that were made up and questions your agent couldn\u2019t answer. Fix them once and it handles them from then on.</p><div class="demo" style="margin-top:4px">Sample data for the prototype.</div>
- <div class="tabs">${GAP_FILTERS.map(([k,t])=>`<button class="${f===k?'on':''}" data-act="gapf" data-id="${k}">${t} <span class="tag">${cnt(k)}</span></button>`).join('')}</div>
- <div style="margin-top:14px;display:grid;gap:12px">${list.map(x=>gapCard(x)).join('')||`<div class="card" style="margin:0"><b>${f==='done'?'Nothing fixed yet.':'All clear.'}</b><div class="small muted">${f==='done'?'Fixes you approve will appear here.':'The Eval agent has nothing to flag right now.'}</div></div>`}</div></div>`;
+ <div class="statrow" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))" role="tablist">${GAP_FILTERS.map(([k,t])=>`<button class="stile ${f===k?'on':''}" role="tab" aria-selected="${f===k}" data-act="gapf" data-id="${k}"><span class="n">${cnt(k)}</span><span class="l">${k==='all'?'Open':t}</span></button>`).join('')}</div>
+ <div style="margin-top:16px;display:grid;gap:14px">${list.map(x=>gapCard(x)).join('')||`<div class="card" style="margin:0"><b>${f==='done'?'Nothing fixed yet.':'All clear.'}</b><div class="small muted">${f==='done'?'Fixes you approve will appear here.':'The Eval agent has nothing to flag right now.'}</div></div>`}</div></div>`;
 };
 const GAP_BADGE={halluc:['bad','May be made up'],miss:['warn','Missed'],conflict:['bad','Sources disagree'],human:['info','Answered by your team']};
 function gapCard(x){
@@ -4376,7 +4407,7 @@ function sidebar(){
  <div class="nav-h">AI Agent</div>
  ${it('teach','What it knows',f?'<span class="badge" title="Needs attention"></span>':'',!S.hired)}
  ${it('goals','The job','',!S.hired)}
- ${it('shape','Shape','',!S.hired)}
+ ${it('shape','Brand','',!S.hired)}
  ${it('rehearse','Rehearsal','',!S.hired)}
  ${it('golive','Go live','',!S.hired)}
  <div class="nav-h">Work</div>
@@ -4387,7 +4418,7 @@ function sidebar(){
  <div class="foot">Prototype · sample data<br><button class="link" data-act="reset">Start over</button></div>`;
 }
 function topbar(){
- const titles={home:'Home',teach:'What it knows',goals:'The job',shape:'Shape',rehearse:'Rehearsal',golive:'Go live',inbox:'Live Chat inbox',campaigns:'Campaigns',analytics:'Agent analytics'};
+ const titles={home:'Home',teach:'What it knows',goals:'The job',shape:'Brand',rehearse:'Rehearsal',golive:'Go live',inbox:'Live Chat inbox',campaigns:'Campaigns',analytics:'Agent analytics'};
  const m=S.hired?meterParts():[];
  return `<span class="t">${titles[S.view]||''}</span>${S.hired&&!S.live?`<div class="meter" aria-label="Setup progress">${m.map(p=>`<span class="seg ${p.c}"><i></i>${p.n}</span>`).join('')}<span class="seg compact ${m.filter(p=>p.c==='ok').length===4?'ok':m.some(p=>p.c)?'warn':''}"><i></i>${m.filter(p=>p.c==='ok').length} of 4 ready</span></div>`:'<span style="margin-left:auto"></span>'}
  <button class="bell" data-act="bell" aria-label="Notifications">🔔${S.unread?`<b>${S.unread}</b>`:''}</button>
@@ -4436,6 +4467,8 @@ function go(id,tab){
 const A={
  toggleCh(d){S.ch[d.id]=!S.ch[d.id]},
  help(){S.help=!S.help},
+ ktab(d){S.kTab=d.id;S.fix=null},
+ speaker(){S.sound=S.sound===false;if(S.sound===false){try{speechSynthesis.cancel()}catch(e){}}},
  period(d){S.period=d.id},
  gapf(d){S.gapf=d.id;S.gapEdit=null},
  gapedit(d){S.gapEdit=d.id||null;S.tmp.gapfix=null},
@@ -4467,6 +4500,7 @@ const A={
  addtext(){const t=(S.tmp.text||'').trim();if(!t)return toast('Paste some text first.');S.sources.push({id:uid(),name:(S.tmp.tname||'Pasted text').trim()||'Pasted text',detail:t.length+' characters',st:'ready',kind:'text',text:t});S.add=null;S.tmp={};toast('Added. Your agent can use it now.')},
  connect(){S.sources.push({id:uid(),name:'Shopify catalog',detail:'48 products (simulated)',st:'ready',kind:'store'});toast('Prototype: store connection is simulated.')},
  fix(d){S.fix=S.fix===d.id?null:d.id;S.tmp={}},
+ allowbot(d){A.recheck(d);toast('Thanks. We\u2019ll read this page now.')},
  recheck(d){const s=S.sources.find(x=>x.id===d.id);s.st='reading';s.detail='Checking again…';S.fix=null;later(()=>{s.st='ready';s.detail='Store page · 2 stores';S.notifs=S.notifs.filter(n=>n.id!=='nf-stores');S.unread=Math.max(0,S.unread-1);render();toast('Read it. Store questions are now covered.')},1500)},
  copysteps(){const t='Please add these two lines to our robots.txt file so REVE Chat can read our site:\nUser-agent: REVEChatBot\nAllow: /';try{navigator.clipboard.writeText(t).then(()=>toast('Steps copied. Paste them into an email.'),()=>toast('Couldn\u2019t copy. Select and copy the two lines above.'))}catch(e){toast('Couldn\u2019t copy. Select and copy the two lines above.')}},
  fixtext(d){S.tmp.fixtext=d.id},
@@ -4517,7 +4551,7 @@ const A={
   if(t.undo.t==='term'){const x=S.terms.find(y=>y.w===t.undo.w);if(x){if(x.hear===''&&x.off!==undefined)x.off=true;else S.terms.splice(S.terms.indexOf(x),1)}}
   S.taught=S.taught.filter(x=>x.id!==d.id);
  },
- connch(d){S.connected[d.id]=true;toast('Connected (simulated).')},
+ connch(d){S.connected[d.id]=true;if(d.id==='shopify'||d.id==='woo')S.conn.shopify=true;toast('Connected (simulated).')},
  rollout(d){S.rollout=d.id},
  golive(){S.live=true;S.view='home';toast('Your agent is live. Starting small.');notify('ok','Your agent is live',S.name+' is answering real customers.','home')},
  widen(){S.rollout='all';toast('Widened to everyone.')},
@@ -4549,7 +4583,7 @@ A.apisave=()=>{const a=S.api;if(!a.name.trim()){toast('Give this connection a na
  const n=a.params.filter(p=>p.mode==='ai').length;
  S.sources=S.sources.filter(s=>s.kind!=='api');
  S.sources.push({id:uid(),name:a.name.trim(),detail:'Live lookup \u00b7 '+(n?n+' field'+(n>1?'s':'')+' filled by the AI':'no input needed')+' \u00b7 '+a.method+' '+new URL(a.url).host,st:'ready',kind:'api'});
- a.saved={name:a.name.trim()};a.open=false;a.step='paste';toast('Connected. Your agent can now look this up live.')};
+ a.saved={name:a.name.trim()};a.open=false;a.step='paste';S.kTab='src';toast('Connected. Your agent can now look this up live.')};
 function applySay(i,v){
  const w=S.words[i];const prev=w.st,prevSay=w.say;w.say=v;w.st='fixed';
  taught('Word',w.w+' → '+v,'Greeting, calls, outbound',{t:'word',i,prev,prevSay});
