@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent onboarding journey</title>
+<meta name="claude:search" content="A proposed end-to-end user journey for setting up an AI agent (chat, voice, or both) in a customer-support platform. Shows the consolidated Home choice, knowledge-failure recovery, pronunciation fixing, job goals, channel-specific test panels, outbound campaigns and staged go-live as annotated wireframes, with competitor research. Styled like the REVE Chat dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: REVE Chat design tokens copied from the prototype (blue primary, off-white surfaces, Inter).
+   Layout: sticky section nav, then one section per journey stage; each has an annotated wireframe + the reasoning beside it. Single theme on purpose: it must match the product. */
+:root{
+  --blue-20:#f2f7ff;--blue-30:#e1edff;--blue-40:#c7ddff;--blue-60:#77a1ff;--blue-80:#266aff;--blue-90:#004fff;--blue-100:#0047e5;
+  --gray-20:#d3d8dd;--gray-40:#b2bbc5;--gray-60:#909fac;--gray-80:#6f8294;--gray-100:#4d657c;--black:#253748;--white:#fff;
+  --off-20:#fafbfb;--off-40:#f5f7f8;--off-60:#eff2f4;--off-80:#ebeef1;--off-100:#e6eaed;
+  --green-10:#e8f6e9;--green-20:#d1edd4;--green-90:#18a326;--green-100:#088114;
+  --red-10:#fbe8e8;--red-20:#f7d2d2;--red-90:#d92020;--red-100:#b10606;
+  --yellow-10:#fdf6eb;--yellow-20:#fdf0dc;--yellow-100:#f4b24e;--amber-text:#8a5a12;
+  --purple-10:#f2f1fe;--purple-20:#e2e1fe;--purple-100:#6c69f9;
+  --teal-10:#e0f5f5;--teal-90:#0b6b73;
+  --primary:var(--blue-90);--border:var(--off-100);--muted:var(--gray-80);
+  --shadow-sm:0 3px 12px rgba(67,77,101,.14);--shadow-md:0 7px 25px rgba(67,77,101,.14);
+  --focus:0 0 0 3px rgba(119,161,255,.5);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--off-40);color:var(--black);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--primary)}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus)}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.25}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;height:52px}
+.nav b{font-size:14px;margin-right:12px;white-space:nowrap}
+.nav a{font-size:13px;font-weight:500;color:var(--gray-100);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--blue-20);color:var(--primary)}
+
+/* header */
+.hero{background:var(--white);border-bottom:1px solid var(--border);padding:44px 0 36px}
+.hero p.lead{max-width:760px;margin-top:12px;font-size:17px;color:var(--gray-100)}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+section.block{padding:52px 0 8px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--primary);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.sec-head p{margin-top:6px;color:var(--gray-100);max-width:780px}
+
+/* pills & chips */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--off-80);color:var(--gray-100);white-space:nowrap}
+.pill.ok{background:var(--green-10);color:var(--green-100)}
+.pill.warn{background:var(--yellow-20);color:var(--amber-text)}
+.pill.bad{background:var(--red-10);color:var(--red-100)}
+.pill.info{background:var(--blue-30);color:var(--blue-100)}
+.pill.new{background:var(--purple-20);color:#4b49c9}
+
+/* generic cards */
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card h3{margin-bottom:6px}
+.card p,.card li{font-size:14px;color:var(--gray-100)}
+.card ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--white);border:1px solid var(--border);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--off-20);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-80);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+
+/* journey strip */
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.strip a{display:block;padding:14px 12px;border-right:1px solid var(--border);text-decoration:none;color:inherit}
+.strip a:last-child{border-right:0}
+.strip a:hover{background:var(--blue-20)}
+.strip .n{font-size:12px;font-weight:700;color:var(--primary)}
+.strip .t{font-weight:600;font-size:14px;margin:2px 0}
+.strip .d{font-size:12px;color:var(--muted);line-height:1.4}
+.strip .m{font-size:11.5px;margin-top:8px;color:var(--gray-100);font-weight:600}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip a{border-bottom:1px solid var(--border)}}
+
+/* screen mock + notes */
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+@media(max-width:980px){.stage{grid-template-columns:1fr}}
+.win{background:var(--white);border:1px solid var(--gray-20);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--off-40);border-bottom:1px solid var(--border);font-size:12px;color:var(--gray-80);font-weight:500}
+.win-bar i{width:8px;height:8px;border-radius:50%;background:var(--gray-20);display:inline-block}
+.win-body{padding:22px}
+.notes{display:grid;gap:12px}
+.note{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:24px 1fr;gap:10px}
+.note .k{width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.note b{display:block;font-size:14px;margin-bottom:2px}
+.note span{font-size:13.5px;color:var(--gray-100)}
+.pin{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;font-weight:700;margin-left:6px;vertical-align:middle}
+
+/* mock UI atoms */
+.m-title{font-size:20px;font-weight:700}
+.m-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.q{margin-top:18px}
+.q>.ql{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--gray-20);border-radius:10px;background:#fff;font-size:13px}
+.opt+.opt{margin-top:8px}
+.opt.on{border-color:var(--primary);background:var(--blue-20);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt b{display:block;font-size:13.5px}
+.opt span.s{color:var(--muted);font-size:12.5px}
+.cb{flex:none;width:16px;height:16px;border:1.5px solid var(--gray-40);border-radius:4px;margin-top:2px;background:#fff;position:relative}
+.opt.on .cb{background:var(--primary);border-color:var(--primary)}
+.opt.on .cb::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rb{border-radius:50%}
+.opt.on .rb::after{left:3px;top:3px;width:6px;height:6px;border:0;background:#fff;border-radius:50%;transform:none}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--font);padding:8px 14px;border-radius:8px;border:1px solid var(--gray-20);background:#fff;color:var(--black);cursor:default;white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.ghost{border-color:transparent;color:var(--primary);background:transparent}
+.btn.red{color:var(--red-100);border-color:var(--red-20)}
+.input{border:1px solid var(--gray-20);border-radius:8px;padding:8px 11px;font-size:13px;background:#fff;color:var(--black);min-height:36px;display:flex;align-items:center}
+.input.f{border-color:var(--primary);box-shadow:var(--focus)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.sum{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--blue-20);border:1px solid var(--blue-40);font-size:13px}
+.sum b{color:var(--blue-100)}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:10px;font-size:13px;margin-top:14px}
+.banner.warn{background:var(--yellow-10);border:1px solid var(--yellow-20);color:var(--amber-text)}
+.banner.ok{background:var(--green-10);border:1px solid var(--green-20);color:var(--green-100)}
+.banner.bad{background:var(--red-10);border:1px solid var(--red-20);color:var(--red-100)}
+.banner.info{background:var(--blue-20);border:1px solid var(--blue-40);color:var(--blue-100)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--gray-40)}
+.dot.g{background:var(--green-90)}.dot.r{background:var(--red-90)}.dot.y{background:var(--yellow-100)}.dot.b{background:var(--primary)}
+.list{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 13px;font-size:13px;border-bottom:1px solid var(--border);background:#fff}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1;min-width:0}
+.li .grow b{display:block;font-size:13px;overflow-wrap:anywhere}
+.li .grow span{font-size:12px;color:var(--muted)}
+.li.bad{background:var(--red-10)}
+.drawer{margin-top:12px;border:1px solid var(--blue-40);background:var(--blue-20);border-radius:12px;padding:14px}
+.drawer h4{font-size:13.5px;margin-bottom:8px}
+.fixopt{display:flex;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--blue-40);border-radius:9px;font-size:12.5px;align-items:center}
+.fixopt+.fixopt{margin-top:7px}
+.fixopt .grow{flex:1}
+.fixopt b{display:block;font-size:13px}
+.fixopt span.s{color:var(--muted)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-top:16px}
+.tabs span{padding:8px 12px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs span.on{color:var(--primary);border-color:var(--primary);font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--off-80);color:var(--gray-100)}
+.sep{height:1px;background:var(--border);margin:16px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--off-60);padding:1px 6px;border-radius:5px;font-size:12px}
+
+/* test devices */
+.dev-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(max-width:1060px){.dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.dev-grid{grid-template-columns:1fr}}
+.dev-cap{margin-bottom:10px}
+.dev-cap h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dev-cap p{font-size:13px;color:var(--gray-100);margin-top:3px}
+.phone{border:1px solid var(--gray-20);border-radius:18px;background:#fff;box-shadow:var(--shadow-md);overflow:hidden;display:flex;flex-direction:column;height:470px}
+.ph-head{padding:10px 12px;color:#fff;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.ph-head.blue{background:var(--primary)}
+.ph-body{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:12px;background:var(--off-20);overflow:hidden}
+.bub{max-width:86%;padding:8px 10px;border-radius:12px;line-height:1.4}
+.bub.a{background:#fff;border:1px solid var(--border);align-self:flex-start}
+.bub.u{background:var(--blue-30);align-self:flex-end}
+.src{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts span{font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--gray-20);border-radius:999px;background:#fff}
+.acts span.hl{border-color:var(--primary);color:var(--primary);background:var(--blue-20)}
+.fixbox{border:1px solid var(--primary);background:#fff;border-radius:10px;padding:9px;font-size:11.5px}
+.fixbox .ta{margin:5px 0;border:1px solid var(--gray-20);border-radius:6px;padding:6px;min-height:44px;color:var(--black)}
+.ph-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;font-size:12px;color:var(--gray-60);align-items:center;background:#fff}
+.ph-foot .input{flex:1;min-height:30px;padding:4px 9px;font-size:12px;color:var(--gray-60)}
+.callbg{flex:1;background:linear-gradient(180deg,#0f1e33,#1c3a66);color:#fff;display:flex;flex-direction:column;align-items:center;padding:16px 12px 12px;gap:10px}
+.callbg .state{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.orb{width:96px;height:96px;border-radius:50%;margin:10px 0 4px;background:radial-gradient(circle at 35% 30%,#bcd3ff,#4a82ff 45%,#004fff 75%);box-shadow:0 0 0 10px rgba(74,130,255,.18),0 0 0 22px rgba(74,130,255,.09)}
+.orb.listen{background:radial-gradient(circle at 35% 30%,#d9f3dc,#46b551 50%,#088114 80%);box-shadow:0 0 0 8px rgba(70,181,81,.2),0 0 0 18px rgba(70,181,81,.1)}
+.cap{font-size:13px;text-align:center;line-height:1.4;min-height:54px;max-width:210px}
+.cap em{font-style:normal;background:rgba(255,200,90,.28);border-bottom:2px solid var(--yellow-100);padding:0 2px;border-radius:2px}
+.ctl{display:flex;gap:10px;margin-top:auto}
+.ctl span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:10.5px;font-weight:600}
+.ctl span.end{background:var(--red-90)}
+.tl{padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.4;position:relative}
+.tl.a{background:#fff;border:1px solid var(--border)}
+.tl.u{background:var(--blue-30);align-self:flex-end;max-width:88%}
+.tl .flag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--red-100);background:var(--red-10);border-radius:5px;padding:0 5px;margin-left:4px}
+.strip-call{background:var(--green-10);color:var(--green-100);border:1px solid var(--green-20);border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:600;display:flex;justify-content:space-between}
+
+/* flow row */
+.flow{display:flex;gap:0;flex-wrap:wrap;margin-top:6px}
+.flow>div{flex:1 1 140px;background:#fff;border:1px solid var(--border);padding:12px;position:relative;font-size:12.5px}
+.flow>div+div{margin-left:-1px}
+.flow>div:first-child{border-radius:12px 0 0 12px}.flow>div:last-child{border-radius:0 12px 12px 0}
+.flow b{display:block;font-size:13px;margin-bottom:2px}
+.flow span{color:var(--muted)}
+.flow .gate{background:var(--yellow-10)}
+
+.principles{counter-reset:p}
+.principles .card{position:relative;padding-top:40px}
+.principles .card::before{counter-increment:p;content:counter(p);position:absolute;top:14px;left:20px;font-weight:700;font-size:12px;color:#fff;background:var(--primary);width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.src-list{font-size:13px;color:var(--gray-100);display:grid;gap:6px;margin-top:10px;padding-left:18px}
+footer{padding:48px 0 64px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <b>AI agent journey</b>
+    <a href="#why">Why change</a>
+    <a href="#research">Research</a>
+    <a href="#map">Journey map</a>
+    <a href="#hire">1 Hire</a>
+    <a href="#teach">2 Teach</a>
+    <a href="#goals">3 Goals</a>
+    <a href="#voice">4 Voice</a>
+    <a href="#rehearse">5 Rehearse</a>
+    <a href="#outbound">Outbound</a>
+    <a href="#live">6 Go live</a>
+    <a href="#coach">7 Coach</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#variants">Variants</a>
+    <a href="#open">Open points</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="row" style="margin-bottom:12px"><span class="pill info">User journey proposal</span><span class="pill">No prototype yet</span></div>
+    <h1>Hire your AI agent: one journey for chat, voice and both</h1>
+    <p class="lead">Today the user picks a product (Live Chat, Voice Agent or All-in-One) before they know what any of them mean. This proposal replaces that with a hiring story: say what the agent should do and where, teach it, give it goals, rehearse, go live carefully, then coach it. Same REVE Chat look, new path.</p>
+    <div class="meta">
+      <span class="pill">Built on prototype V11.8.18</span>
+      <span class="pill">Competitors reviewed: Intercom Fin, Zendesk, HubSpot, SleekFlow, Retell, ElevenLabs, Salesforce</span>
+      <span class="pill warn">Wireframes are illustrative, not final UI</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- WHY -->
+<section class="block" id="why">
+  <div class="sec-head"><div><h2>Your feedback, and what we do about each point</h2><p>I read the prototype's own help docs to see how it works today. Where a fix already exists in part, I say so.</p></div></div>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Your feedback</th><th>What the prototype does today</th><th>Proposed change</th><th>Section</th></tr></thead>
+    <tbody>
+      <tr><td>One entry on Home instead of three products</td><td>Three tiles: Live Chat &amp; AI Agent, Voice Agent, All-in-One.</td><td>Two plain questions (where, and who backs it up). The product type is worked out for the user.</td><td><a href="#hire">1 Hire</a></td></tr>
+      <tr><td>Website training fails and nobody is told</td><td>Blocked crawls are handled inside Step 1 (robots.txt, firewall, login page, other ways to continue). From the docs I read, I found nothing that follows the user after they move on, and no upload for a <span class="mono">.txt</span> on the failed source itself.</td><td>Every source gets a visible status. Failures never block, stay on Home and in the notification bell, and offer: retry, add a <span class="mono">.txt</span>/paste, or skip.</td><td><a href="#teach">2 Teach</a></td></tr>
+      <tr><td>Voice: fix pronunciation, use context words</td><td>A pronunciation fix exists inside the voice step (Listen to greeting, then Fix pronunciation).</td><td>Find risky words automatically, let the user hear and fix each one, add a separate "words it should understand" list, and let any test call route back to the fix.</td><td><a href="#voice">4 Voice</a></td></tr>
+      <tr><td>Better chat panel; ChatGPT-style voice; edit and improve while testing</td><td>Playground with Text testing and Voice testing, test-call card, orb, live transcript.</td><td>A different rehearsal panel per channel, with one rule: every answer and every spoken line can be fixed where it appears.</td><td><a href="#rehearse">5 Rehearse</a></td></tr>
+      <tr><td>Outgoing and campaign calls, with the user kept informed</td><td>Calling jobs with a 4-step builder, queue and history.</td><td>Outbound becomes a goal of the agent, with a compliance gate, a test call to yourself, a dry run, and notifications for start, pause and finish.</td><td><a href="#outbound">Outbound</a></td></tr>
+      <tr><td>Goals and skills: "hire an AI agent for sales and support"</td><td>The user sets a name, style and greeting. There is no job description.</td><td>A job description step: goals, skills (abilities that need a connection), when to hand over, and what it must never do.</td><td><a href="#goals">3 Goals</a></td></tr>
+      <tr><td>Very friendly for a complete beginner</td><td>Terms such as Knowledge, Configuration, Guardrails, Playground.</td><td>Plain-word names, one decision per screen, a visible "ready" meter, and safe defaults.</td><td><a href="#map">Map</a>, <a href="#variants">Variants</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="block" id="research">
+  <div class="sec-head"><div><h2>What leading platforms do well</h2><p>Patterns worth borrowing. Treat vendor claims with care: most sources are the vendors' own pages.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><h3>Intercom Fin</h3><p>Organizes the product as <b>Analyze, Train, Test, Deploy</b>. Instructions to the agent are written in plain language, with AI help while writing. Deployment is staged: show Fin to one audience first, then widen.</p><p class="small muted" style="margin-top:8px">Borrow: the Test then staged Deploy loop, plain-language guidance.</p></div>
+    <div class="card"><h3>Fin Voice</h3><p>Runs simulations as real audio calls, so you hear a change before callers do. A misheard name or a long silence shows up in testing.</p><p class="small muted" style="margin-top:8px">Borrow: test voice as sound, not only as a transcript.</p></div>
+    <div class="card"><h3>Retell</h3><p>Pronunciation dictionary on the agent: a word plus a phonetic spelling, testable with the agent's voice. An entry may not apply if the voice model lacks support. Campaigns respect do-not-call lists, calling windows and opt-outs.</p><p class="small muted" style="margin-top:8px">Borrow: hear-it-then-fix, compliance built into campaigns.</p></div>
+    <div class="card"><h3>HubSpot and SleekFlow</h3><p>Content sources show a status. Errors have named causes (page not found, crawler blocked, unsupported file) and fixes: allow-list the crawler, re-export the file, retry each failed source individually.</p><p class="small muted" style="margin-top:8px">Borrow: per-source status, cause, and one fix.</p></div>
+    <div class="card"><h3>ElevenLabs and Salesforce</h3><p>Simulated conversations with a stand-in customer, repeatable over time, with mocked tool responses. Salesforce frames it as conversation-level tests with personas.</p><p class="small muted" style="margin-top:8px">Borrow: "try a tricky customer" scenarios.</p></div>
+    <div class="card"><h3>Zendesk</h3><p>Two ways to test voice: place a real call to the connected line, or talk to the agent in a browser widget. Checks: right request recognized, right procedure followed, actions done, natural reply.</p><p class="small muted" style="margin-top:8px">Borrow: browser call first, real phone later.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Limits of this research</h3>
+    <p>This session could not open fin.ai or intercom.com pages directly, so Fin findings come from search summaries, not full articles. Fin has a page titled "Knowledge: Sync alerts"; I could not read it, so I only know it exists. The ChatGPT-style voice screen is based on common patterns in modern voice assistants, not on a source I checked. I did not verify Sierra, Decagon or Tidio. Worth a second pass with your team before build.</p>
+    <ul class="src-list">
+      <li><a href="https://www.intercom.com/help/en/articles/10742658-navigating-fin-from-setup-to-deploy">Intercom: Navigating Fin from setup to deploy</a></li>
+      <li><a href="https://www.intercom.com/help/en/articles/7837527-test-fin-ai-agent-before-rolling-it-out-to-customers">Intercom: Test Fin before rolling it out</a></li>
+      <li><a href="https://fin.ai/updates/voice-audio-simulations">Fin Voice: Audio simulations</a> · <a href="https://fin.ai/updates/knowledge-sync-alerts">Knowledge: Sync alerts</a> (title only)</li>
+      <li><a href="https://docs.retellai.com/build/add-pronunciation.md">Retell: Add pronunciation</a></li>
+      <li><a href="https://knowledge.hubspot.com/customer-agent/troubleshoot-customer-agent-content-source-errors">HubSpot: Content source errors</a> · <a href="https://help.sleekflow.io/en_US/agentflow/understand-ai-knowledge-source-statuses-and-fix-issues">SleekFlow: Knowledge source statuses</a></li>
+      <li><a href="https://elevenlabs.io/docs/agents-platform/customization/agent-testing">ElevenLabs: Agent testing</a> · <a href="https://support.zendesk.com/hc/en-us/articles/11179645912986-Testing-a-voice-AI-agent">Zendesk: Testing a voice AI agent</a> · <a href="https://www.salesforce.com/in/blog/agentforce-testing-center/">Salesforce: Agentforce Testing Center</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="block" id="principles">
+  <div class="sec-head"><div><h2>Eight rules for a user who knows nothing about AI</h2><p>Every screen below follows these.</p></div></div>
+  <div class="grid g4 principles">
+    <div class="card"><h3>Describe a job, not settings</h3><p>"What should it do for you?" beats "choose a model type".</p></div>
+    <div class="card"><h3>Start the slow thing first</h3><p>Begin reading the website as soon as we have the address. The user answers other questions while it runs.</p></div>
+    <div class="card"><h3>Show it working in 2 minutes</h3><p>A first real answer from their own site, before the setup is finished.</p></div>
+    <div class="card"><h3>A failure never blocks</h3><p>Say what happened, why, one fix, and a way around. Then keep going.</p></div>
+    <div class="card"><h3>Fix it where you find it</h3><p>A wrong answer or a mispronounced word is corrected inside the test, not in a settings page.</p></div>
+    <div class="card"><h3>Plain words</h3><p>"What it knows", "Rules", "Rehearsal". No "knowledge base", "guardrails" or "playground".</p></div>
+    <div class="card"><h3>Safe by default</h3><p>Nothing is public until go-live, and go-live starts small.</p></div>
+    <div class="card"><h3>One agent, many channels</h3><p>Chat, incoming calls and outgoing calls are options on one agent, not three products.</p></div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="block" id="map">
+  <div class="sec-head"><div><h2>The whole journey on one page</h2><p>Seven stages. The first five happen in one sitting, about 10 minutes of the user's time. Stages 6 and 7 continue after.</p></div></div>
+  <div class="strip">
+    <a href="#hire"><div class="n">1</div><div class="t">Hire</div><div class="d">Where, and who backs it up</div><div class="m">About 1 min</div></a>
+    <a href="#teach"><div class="n">2</div><div class="t">Teach</div><div class="d">Website, files, text. Runs in background</div><div class="m">About 2 min</div></a>
+    <a href="#goals"><div class="n">3</div><div class="t">Give goals</div><div class="d">Job description, skills, limits</div><div class="m">About 2 min</div></a>
+    <a href="#voice"><div class="n">4</div><div class="t">Shape</div><div class="d">Name, tone, voice, words</div><div class="m">About 2 min</div></a>
+    <a href="#rehearse"><div class="n">5</div><div class="t">Rehearse</div><div class="d">Test per channel and fix on the spot</div><div class="m">About 5 min</div></a>
+    <a href="#live"><div class="n">6</div><div class="t">Go live</div><div class="d">Start small, then widen</div><div class="m">Days</div></a>
+    <a href="#coach"><div class="n">7</div><div class="t">Coach</div><div class="d">Weekly review loop</div><div class="m">Ongoing</div></a>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>What changes in order</h3>
+      <ul>
+        <li><b>Goals come before personality.</b> The greeting and tone depend on the job, so the user writes the job first.</li>
+        <li><b>Training starts at step 2 and continues in the background.</b> A small "Ready to answer" meter replaces the Preparing wait screen.</li>
+        <li><b>A first hello appears as soon as enough is learned</b>, not after everything is.</li>
+        <li><b>Rehearsal is the heart of setup.</b> It is where the user improves the agent.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>A persistent "Ready" meter</h3>
+      <p>A thin bar in the page header, visible on every screen. It answers "am I done?" without a checklist page.</p>
+      <div class="list" style="margin-top:12px">
+        <div class="li"><span class="dot g"></span><div class="grow"><b>Knows your business</b><span>5 of 7 sources ready</span></div><span class="pill warn">2 need attention</span></div>
+        <div class="li"><span class="dot g"></span><div class="grow"><b>Has a job</b><span>2 goals set</span></div><span class="pill ok">Done</span></div>
+        <div class="li"><span class="dot y"></span><div class="grow"><b>Rehearsed</b><span>Chat tested. Calls not tested yet</span></div><span class="pill warn">Half done</span></div>
+        <div class="li"><span class="dot"></span><div class="grow"><b>Live</b><span>Nobody outside can reach it yet</span></div><span class="pill">Not yet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 HIRE -->
+<section class="block" id="hire">
+  <div class="sec-head"><span class="num">1</span><div><h2>Hire: one Home, two questions</h2><p>Replaces the three product tiles. The user never has to choose "Voice Agent" or "All-in-One". They say where customers reach them and whether their team backs the agent up. We pick the product.</p></div></div>
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Home</div>
+      <div class="win-body">
+        <div class="m-title">Hire your first AI agent</div>
+        <div class="m-sub">Tell us how customers reach you. We'll set up the right agent. 14-day free trial, no card.</div>
+
+        <div class="q"><div class="ql">Your website <span class="pin">1</span></div>
+          <div class="row"><div class="input f" style="flex:1;min-width:180px">maisonlumiere.com</div><span class="btn sm">I don't have one</span></div>
+          <div class="small muted" style="margin-top:5px">We start reading it right away while you answer the rest.</div></div>
+
+        <div class="q"><div class="ql">Where should your agent talk to customers? <span class="muted small" style="font-weight:400;margin-left:6px">Pick any</span><span class="pin">2</span></div>
+          <div class="opt on"><span class="cb"></span><div><b>Chat on my website and messaging apps</b><span class="s">Website, WhatsApp, Facebook, Instagram</span></div></div>
+          <div class="opt on"><span class="cb"></span><div><b>Answer phone calls</b><span class="s">Customers call you. The agent picks up</span></div></div>
+          <div class="opt"><span class="cb"></span><div><b>Make phone calls</b><span class="s">Reminders, follow-ups, feedback, campaigns</span></div></div>
+        </div>
+
+        <div class="q"><div class="ql">When the agent can't help, who steps in? <span class="pin">3</span></div>
+          <div class="opt on"><span class="cb rb"></span><div><b>My team <span class="pill info" style="margin-left:4px">Recommended</span></b><span class="s">Adds Live Chat, a shared inbox where your team takes over</span></div></div>
+          <div class="opt"><span class="cb rb"></span><div><b>Nobody. AI agent only</b><span class="s">It takes a message and emails you instead</span></div></div>
+        </div>
+
+        <div class="sum" id="summary"><b>You're setting up:</b> one agent that answers chats and incoming calls, with Live Chat for your team. <span class="pin">4</span></div>
+        <div class="row spread" style="margin-top:14px"><span class="btn ghost">Not sure? Help me choose</span><span class="btn pri">Start setup · about 10 minutes</span></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>Website first, in the same screen</b><span>Reading starts now and finishes while the user answers questions. This turns waiting time into useful time.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Channels as checkboxes</b><span>Chat only gives a text agent. Calls only gives a voice agent. Chat plus calls gives All-in-One. The user never sees those names.</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>"Live chat + AI" vs "AI only" becomes a handover question</b><span>It is about people, not technology. If chat is off, the question reads "when the agent can't help on a call, who steps in?" and offers a transfer number.</span></div></div>
+      <div class="note"><span class="k">4</span><div><b>A sentence in plain English</b><span>The summary rewrites itself as the user clicks, so they confirm what they will get.</span></div></div>
+      <div class="note"><span class="k">+</span><div><b>"Help me choose"</b><span>Three questions (do customers call you? do you miss calls? do you chase customers by phone?) fill in the boxes for a non-technical owner.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 TEACH -->
+<section class="block" id="teach">
+  <div class="sec-head"><span class="num">2</span><div><h2>Teach: every source has a status, and failure has a way out</h2><p>Replaces the single "Read my site" step. The website is one source among several, and each source can succeed, fail or need attention without stopping the user.</p></div></div>
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Setup · What your agent should know</div>
+      <div class="win-body">
+        <div class="row spread"><div><div class="m-title">What should your agent know?</div><div class="m-sub">It only answers from what you give it here.</div></div><span class="pill ok">Can answer basics now</span></div>
+
+        <div class="banner warn"><span class="dot y"></span><div><b>2 sources need attention.</b> Your agent already knows 5 sources, so you can keep going. We'll remind you on Home and by email.<span class="pin">1</span></div></div>
+
+        <div class="list">
+          <div class="li"><span class="dot g"></span><div class="grow"><b>maisonlumiere.com/products</b><span>48 products</span></div><span class="pill ok">Ready</span></div>
+          <div class="li"><span class="dot g"></span><div class="grow"><b>maisonlumiere.com/policies</b><span>Returns, delivery, payment · 3 pages</span></div><span class="pill ok">Ready</span></div>
+          <div class="li"><span class="dot b"></span><div class="grow"><b>maisonlumiere.com/help</b><span>Reading page 14 of 22</span></div><span class="pill info">Reading</span></div>
+          <div class="li bad"><span class="dot r"></span><div class="grow"><b>maisonlumiere.com/stores</b><span>Your site asks bots not to read this page</span></div><span class="pill bad">Failed</span><span class="btn sm pri">Fix</span></div>
+          <div class="li bad"><span class="dot r"></span><div class="grow"><b>delivery-rates.pdf</b><span>This PDF is a scanned image, so there is no text to read</span></div><span class="pill bad">Failed</span><span class="btn sm pri">Fix</span></div>
+        </div>
+
+        <div class="drawer"><h4>Fix "delivery-rates.pdf" <span class="pin">2</span></h4>
+          <div class="small" style="margin-bottom:9px">We could not find text inside this file. Pick the quickest way:</div>
+          <div class="fixopt"><div class="grow"><b>Paste or upload the text</b><span class="s">A <span class="mono">.txt</span> file or a box to paste into. Fastest</span></div><span class="btn sm pri">Add text</span></div>
+          <div class="fixopt"><div class="grow"><b>Upload a different version</b><span class="s">PDF with selectable text, Word, Excel, CSV</span></div><span class="btn sm">Upload</span></div>
+          <div class="fixopt"><div class="grow"><b>Skip this file</b><span class="s">Your agent will pass these questions to your team</span></div><span class="btn sm">Skip</span></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="row"><span class="btn sm">Add website page</span><span class="btn sm">Upload files (.pdf .docx .txt .csv)</span><span class="btn sm">Paste text <span class="pin" style="margin-left:2px">3</span></span><span class="btn sm">Connect store</span><span class="btn sm">Describe my business</span></div>
+        <div class="row spread" style="margin-top:16px"><span class="small muted">Saved automatically</span><span class="btn pri">Continue</span></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>Warn, never block</b><span>The user can continue as long as one source is ready. The banner states the consequence ("these questions go to your team") rather than an error code.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Each failure: what, why, fixes in order of effort</b><span>The fixes are ordered quickest first. The text option sits first so a user without a developer is never stuck. "Email these steps to my developer" appears on blocked-crawler failures.</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>Text is always an escape hatch</b><span>"Paste text" and ".txt" are on the screen at all times, not hidden behind a failure.</span></div></div>
+      <div class="note"><span class="k">+</span><div><b>The failure follows the user</b><span>A red dot appears on "What it knows" in the side menu, a task appears on Home, and an email goes out after 1 hour if nothing is fixed. See <a href="#alerts">Alerts</a>.</span></div></div>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Failure reasons, in plain words</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>What went wrong</th><th>What the user reads</th><th>Fix offered, in order</th></tr></thead>
+      <tbody>
+        <tr><td>Crawl blocked by robots.txt</td><td>Your site asks bots not to read this page.</td><td>Copy 2 lines to add (or email developer) → Check again · Paste the text · Skip</td></tr>
+        <tr><td>Firewall (for example Cloudflare)</td><td>Your site's security stopped us.</td><td>Allow REVEChatBot (or email developer) → Check again · Connect store instead · Paste text</td></tr>
+        <tr><td>Page not found, or address does not open</td><td>We couldn't open this address. Check for a typo.</td><td>Edit address · Try again · Remove</td></tr>
+        <tr><td>Only a login page</td><td>This page needs a password, so we can't read it.</td><td>Upload what's behind it · Paste text · Skip</td></tr>
+        <tr><td>Scanned or image-only file</td><td>This file is a picture, so there's no text to read.</td><td>Paste text · Upload a text version · Skip</td></tr>
+        <tr><td>Unsupported or too large file</td><td>We can't read this file type / it is over 10 MB.</td><td>Convert (shows how) · Split · Skip</td></tr>
+        <tr><td>Our side broke</td><td>Something went wrong on our side. We'll try again automatically.</td><td>Automatic retry 3 times, then Retry button · Contact support (pre-filled with the source)</td></tr>
+        <tr><td>Source worked before, fails on re-sync</td><td>We couldn't update this source. Your agent is using the old copy.</td><td>Retry · Edit · Remove. Agent keeps the last good version</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 GOALS -->
+<section class="block" id="goals">
+  <div class="sec-head"><span class="num">3</span><div><h2>Give goals: write the agent's job description</h2><p>New step. It answers "what is this agent here to achieve?" and replaces a blank configuration page with cards the user ticks. Goals and skills decide the test scenarios later, so testing is meaningful.</p></div></div>
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Setup · The job</div>
+      <div class="win-body">
+        <div class="m-title">What is the job?</div>
+        <div class="m-sub">Think of it as hiring. Pick up to 3 goals to start. You can add more later.</div>
+
+        <div class="q"><div class="ql">Job title <span class="pin">1</span></div><div class="input">Support and sales associate</div></div>
+
+        <div class="q"><div class="ql">Goals <span class="pin">2</span></div>
+          <div class="opt on"><span class="cb"></span><div><b>Answer customer questions</b><span class="s">Success: the customer gets an answer without waiting for a person</span></div></div>
+          <div class="opt on"><span class="cb"></span><div><b>Turn visitors into leads</b><span class="s">Success: name and phone or email collected from interested visitors</span></div></div>
+          <div class="opt"><span class="cb"></span><div><b>Book appointments</b><span class="s">Success: a booking appears in your calendar</span></div></div>
+          <div class="opt"><span class="cb"></span><div><b>Confirm and remind <span class="pill new">Calls out</span></b><span class="s">Success: customer confirms, reschedules or cancels</span></div></div>
+          <div class="opt"><span class="cb"></span><div><b>Collect feedback after a purchase</b><span class="s">Success: a rating and one comment</span></div></div>
+        </div>
+
+        <div class="q"><div class="ql">Skills it will need <span class="muted small" style="font-weight:400;margin-left:6px">Based on your goals</span><span class="pin">3</span></div>
+          <div class="list" style="margin-top:0">
+            <div class="li"><span class="dot g"></span><div class="grow"><b>Answer from what it knows</b></div><span class="pill ok">Ready</span></div>
+            <div class="li"><span class="dot g"></span><div class="grow"><b>Save a lead</b><span>Saved to your REVE Chat contacts</span></div><span class="pill ok">Ready</span></div>
+            <div class="li"><span class="dot y"></span><div class="grow"><b>Look up an order</b><span>Needs your Shopify store</span></div><span class="btn sm">Connect</span></div>
+          </div>
+        </div>
+
+        <div class="q"><div class="ql">Hand over to a person when <span class="pin">4</span></div>
+          <div class="row"><span class="pill info">Customer asks for a person</span><span class="pill info">Customer sounds upset</span><span class="pill info">Refund or payment issue</span><span class="btn sm">+ Add</span></div></div>
+        <div class="q"><div class="ql">Never <span class="pin">4</span></div>
+          <div class="row"><span class="pill bad">Promise discounts</span><span class="pill bad">Give medical or legal advice</span><span class="btn sm">+ Add</span></div></div>
+        <div class="row spread" style="margin-top:18px"><span class="btn">Back</span><span class="btn pri">Continue</span></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>A job title</b><span>Used for the agent's default name and introduction ("Hi, I'm Maison Lumière's support and sales assistant"). Prefilled from the industry.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Goals are outcomes, not features</b><span>Each card says what success looks like. That same sentence becomes what Rehearse measures and what the Agent analytics dashboard reports (for example bookings made, leads captured, questions answered without a person). Outbound goals appear only if the user chose outgoing calls.</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>Skills appear on their own</b><span>The user doesn't pick tools. A goal shows the abilities it needs, and only the ones missing a connection ask for action. Skipping one is allowed; the goal shows "limited".</span></div></div>
+      <div class="note"><span class="k">4</span><div><b>Hand-over and limits as chips</b><span>Pre-filled by industry (healthcare gets "no medical advice"). These replace most of the "Configuration" page for a beginner. An Advanced link stays for experts.</span></div></div>
+      <div class="note"><span class="k">+</span><div><b>Goal presets by business</b><span>A clinic sees Book appointments first. A shop sees Answer questions and Recover abandoned carts. Preset comes from the industry we detected in step 2.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 VOICE -->
+<section class="block" id="voice">
+  <div class="sec-head"><span class="num">4</span><div><h2>Shape: name, tone, voice and the words it must get right</h2><p>For chat-only agents this is a short step (name, tone, greeting, colour). For voice it adds a voice picker and a words panel. Two different problems live here: how the agent <b>says</b> a word, and what it <b>understands</b> when a customer says one.</p></div></div>
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Setup · Voice and words</div>
+      <div class="win-body">
+        <div class="m-title">How should it sound?</div>
+        <div class="row" style="margin-top:12px">
+          <div class="opt on" style="flex:1;min-width:150px"><span class="cb rb"></span><div><b>Ava</b><span class="s">Warm · Female</span></div></div>
+          <div class="opt" style="flex:1;min-width:150px;margin:0"><span class="cb rb"></span><div><b>Noah</b><span class="s">Calm · Male</span></div></div>
+          <span class="btn sm">Play sample</span>
+        </div>
+
+        <div class="tabs"><span class="on">Say it right</span><span>Understand these words</span></div>
+
+        <div class="banner info"><span class="dot b"></span><div>We found <b>4 words</b> in your website that a voice may get wrong. Press play to hear each one.<span class="pin">1</span></div></div>
+        <div class="list">
+          <div class="li"><span class="btn sm">Play</span><div class="grow"><b>Maison Lumière</b><span>Your business name</span></div><span class="pill ok">Sounds right</span></div>
+          <div class="li bad"><span class="btn sm">Play</span><div class="grow"><b>Maison Lumière</b><span>Heard as "MAY-son LOO-mee-er". Product name</span></div><span class="btn sm pri">Fix <span class="pin" style="margin:0 0 0 4px">2</span></span></div>
+          <div class="li"><span class="btn sm">Play</span><div class="grow"><b>Dr. Nguyen</b><span>Person name</span></div><span class="pill ok">Sounds right</span></div>
+          <div class="li"><span class="btn sm">Play</span><div class="grow"><b>Pashmina</b><span>Product name</span></div><span class="pill">Not checked</span></div>
+        </div>
+
+        <div class="drawer"><h4>Fix "Maison Lumière"</h4>
+          <div class="row"><div class="input f" style="flex:1;min-width:160px">may-ZOHN loo-mee-AIR</div><span class="btn sm pri">Hear it</span></div>
+          <div class="small muted" style="margin:6px 0 8px">Write it the way it sounds. Capitals mark the stressed part.</div>
+          <div class="row"><span class="btn sm">Or say it yourself</span><span class="btn sm">Apply to calls and greeting</span><span class="pill ok" style="margin-left:auto">Saved</span></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="small"><b>The other tab, "Understand these words"</b>, <span class="pin" style="margin-left:0">3</span> is a small table:</div>
+        <div class="list">
+          <div class="li"><div class="grow"><b>SKU</b><span>means: the item code on the tag</span></div><span class="tag">Meaning</span></div>
+          <div class="li"><div class="grow"><b>Pashmina</b><span>means: a fine wool scarf. Customers may say "pash mina" or "pushmina"</span></div><span class="tag">Meaning</span><span class="tag">Mishearing</span></div>
+          <div class="li"><div class="grow"><b>Klarna</b><span>means: a buy now, pay later service</span></div><span class="tag">Meaning</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>We find the risky words for the user</b><span>Business name, product names, people and unusual spellings are pulled from the knowledge. A beginner doesn't know which words to worry about, and there is nothing to type until we ask.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Hear it, then fix it</b><span>Spell it as it sounds, with a "Hear it" button that uses the real chosen voice. A record-yourself option turns the user's voice into the spelling. The fix applies everywhere (greeting, calls, outbound).</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>Context words are a second list</b><span>"Say it right" is about the mouth. "Understand these words" is about the ears and brain: meanings, abbreviations, brand slang, and how customers might be misheard. Feeds the agent's understanding and speech recognition.</span></div></div>
+      <div class="note"><span class="k">+</span><div><b>The same fix is reachable from Rehearse</b><span>A flag on a call line ("mispronounced a word") opens this exact drawer. The user can't be lost between screens.</span></div></div>
+      <div class="note"><span class="k">!</span><div><b>Decision: build on today's pronunciation feature</b><span>No new engine. We keep the current pronunciation fix and improve around it: auto-found risky words, a Hear-it preview with the chosen voice, the separate "Understand these words" tab, and entry from test calls. "Hear it" always plays the real result, so an unsupported entry is caught at once.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 REHEARSE -->
+<section class="block" id="rehearse">
+  <div class="sec-head"><span class="num">5</span><div><h2>Rehearse: a different test panel per channel, one rule everywhere</h2><p>"Playground" becomes "Rehearsal". The panel changes with what the agent does, and in every panel the user can fix what they just saw or heard without leaving. Beside each panel, a "What you've taught" list records the fixes, with Undo.</p></div></div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="grid g3">
+      <div><h3>Rule 1: Every line is fixable</h3><p>Under each answer or caption: Good, or Fix. Fix asks one question: "What should it have said?"</p></div>
+      <div><h3>Rule 2: Fixes say where they went</h3><p>"Saved as a rule for similar questions. Undo." No hidden state.</p></div>
+      <div><h3>Rule 3: Try a tricky customer</h3><p>Buttons like "Angry customer", "Asks for a person", "Asks something you don't cover". Borrowed from simulation testing in ElevenLabs and Salesforce.</p></div>
+    </div>
+  </div>
+
+  <div class="dev-grid">
+    <!-- chat -->
+    <div>
+      <div class="dev-cap"><h3>Chat <span class="pill">Text agent</span></h3><p>A real widget at its real size, with a fix flow under each answer.</p></div>
+      <div class="phone">
+        <div class="ph-head blue"><span>Maison Lumière Assistant</span><span>···</span></div>
+        <div class="ph-body">
+          <div class="bub u">Can I return a shirt after 10 days?</div>
+          <div class="bub a">Returns are accepted within 7 days of delivery, unused and with tags.</div>
+          <div class="src">Used: <span class="tag">Returns policy</span></div>
+          <div class="acts"><span>Good</span><span class="hl">Fix this answer</span></div>
+          <div class="fixbox"><b>What should it have said?</b>
+            <div class="ta">Within 10 days for unused shirts. Sale items 7 days.</div>
+            <div class="acts"><span class="hl">Save for similar questions</span><span>Cancel</span></div></div>
+        </div>
+        <div class="ph-foot"><div class="input">Type a message</div></div>
+      </div>
+    </div>
+
+    <!-- voice inbound -->
+    <div>
+      <div class="dev-cap"><h3>Voice in <span class="pill">Voice agent</span></h3><p>Full-panel orb, live captions, interrupt any time, like modern voice assistants. Afterwards, a reviewable transcript.</p></div>
+      <div class="phone">
+        <div class="callbg">
+          <div class="state">Speaking</div>
+          <div class="orb"></div>
+          <div class="cap">"We deliver in New York in 2 days. For the <em>Maison Lumière</em> collection, there is a handmade wait of 5 days."</div>
+          <div class="small" style="opacity:.7;font-size:11px;text-align:center">You can interrupt at any time</div>
+          <div class="ctl"><span>Mute</span><span>Type</span><span>Speaker</span><span class="end">End</span></div>
+        </div>
+      </div>
+      <div class="phone" style="margin-top:12px;height:auto">
+        <div class="ph-head" style="background:var(--off-60);color:var(--black)"><span>After the call · 1:12</span><span class="pill warn">2 to review</span></div>
+        <div class="ph-body" style="padding:10px">
+          <div class="tl a">Agent: For the jam-dani collection…<span class="flag">Mispronounced</span></div>
+          <div class="acts"><span class="hl">Fix pronunciation</span><span>Not an issue</span></div>
+          <div class="tl u">You: "Do you take Klarna?"</div>
+          <div class="tl a">Agent: Sorry, can you repeat?<span class="flag">Misheard</span></div>
+          <div class="acts"><span class="hl">Add as understood word</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- outbound -->
+    <div>
+      <div class="dev-cap"><h3>Voice out <span class="pill new">Outbound</span></h3><p>The agent calls the user's own phone, with sample customer details filled in.</p></div>
+      <div class="phone">
+        <div class="ph-head" style="background:var(--off-60);color:var(--black)"><span>Test an outgoing call</span></div>
+        <div class="ph-body" style="gap:10px">
+          <div><div class="small" style="font-weight:600;margin-bottom:4px">Which job?</div><div class="input" style="min-height:30px;font-size:12px">Confirm tomorrow's appointment</div></div>
+          <div><div class="small" style="font-weight:600;margin-bottom:4px">Pretend to be this customer</div>
+            <div class="input" style="min-height:30px;font-size:12px">first_name: Alex</div>
+            <div class="input" style="min-height:30px;font-size:12px;margin-top:4px">appointment: 4 pm tomorrow</div></div>
+          <div><div class="small" style="font-weight:600;margin-bottom:4px">Your phone</div><div class="input" style="min-height:30px;font-size:12px">+1 212 ••• ••••</div></div>
+          <span class="btn pri" style="justify-content:center">Call my phone</span>
+          <div class="banner info" style="margin:0;font-size:11.5px"><span class="dot b"></span><div>Your phone will ring from your agent's number. Answer to hear it.</div></div>
+          <div class="small muted" style="font-size:11.5px">After the call you'll see: was the goal reached (Confirmed, Rescheduled, Declined), plus the same fixable transcript.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- all-in-one -->
+    <div>
+      <div class="dev-cap"><h3>Chat + call <span class="pill">All-in-one</span></h3><p>One widget that does both. A call can move to chat and back without losing the thread.</p></div>
+      <div class="phone">
+        <div class="ph-head blue"><span>Maison Lumière Assistant</span><span>Call · ···</span></div>
+        <div class="ph-body">
+          <div class="strip-call"><span>On a call · 0:42</span><span>Back to call</span></div>
+          <div class="bub a">Here's the link to the Maison Lumière collection.</div>
+          <div class="acts"><span>Good</span><span class="hl">Fix this answer</span></div>
+          <div class="bub u">Thanks, can you hold my size?</div>
+          <div class="bub a">Yes. What size do you wear?</div>
+          <div class="src">Said aloud and shown here</div>
+        </div>
+        <div class="ph-foot"><div class="input">Type a message</div><span class="tag">Call</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" style="margin-top:22px">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Rehearsal · side panel on every channel</div>
+      <div class="win-body">
+        <div class="row spread"><h3>What you've taught</h3><span class="pill ok">3 fixes</span></div>
+        <div class="list">
+          <div class="li"><span class="tag">Answer</span><div class="grow"><b>Returns for unused shirts: 10 days</b><span>Applies to similar questions</span></div><span class="btn sm ghost">Undo</span></div>
+          <div class="li"><span class="tag">Word</span><div class="grow"><b>Maison Lumière → may-ZOHN loo-mee-AIR</b><span>Greeting, calls, outbound</span></div><span class="btn sm ghost">Undo</span></div>
+          <div class="li"><span class="tag">Heard</span><div class="grow"><b>"Klarna" understood as a payment service</b></div><span class="btn sm ghost">Undo</span></div>
+        </div>
+        <div class="sep"></div>
+        <h3>Scenario checks</h3>
+        <div class="list">
+          <div class="li"><span class="dot g"></span><div class="grow"><b>Answer a question about returns</b></div><span class="pill ok">Passed</span></div>
+          <div class="li"><span class="dot g"></span><div class="grow"><b>Collect a lead</b></div><span class="pill ok">Passed</span></div>
+          <div class="li"><span class="dot y"></span><div class="grow"><b>Hand over to a person</b><span>Not tried yet</span></div><span class="btn sm">Try it</span></div>
+          <div class="li"><span class="dot y"></span><div class="grow"><b>Confirm an appointment (call)</b><span>Not tried yet</span></div><span class="btn sm">Try it</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>Each channel gets the right test surface</b><span>The panel is chosen by what the user selected in step 1. Chat-only never sees call screens. A user with calls sees chat first (faster to try) and is nudged to try a call.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>The scenario list comes from the goals</b><span>Goals from step 3 become the checks. "Not tried yet" is the nudge. All green is not required to go live, but missing checks show on the go-live screen.</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>Browser call before phone call</b><span>Zendesk offers both. A browser test needs no phone setup, so it is the first call for a new user. A phone test comes once a number is connected.</span></div></div>
+      <div class="note"><span class="k">4</span><div><b>Voice is judged by ear</b><span>Fin Voice simulates with real audio for this reason. After each call the transcript marks places that looked wrong: long silence, repeated "sorry", a name said differently from how it was written.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTBOUND -->
+<section class="block" id="outbound">
+  <div class="sec-head"><div><h2>Outbound and campaign calls</h2><p>Outbound is a goal of the same agent, not a separate product. A campaign is the same agent doing that goal for a list of people. The journey adds safeguards because mistakes here reach real customers.</p></div></div>
+  <div class="flow">
+    <div><b>1 Goal and script</b><span>Pick a goal card. The script is written for the user; they edit in plain words.</span></div>
+    <div><b>2 Who to call</b><span>Segment, previous campaign, CSV, or pasted numbers. Shows how many are callable and how many are skipped.</span></div>
+    <div class="gate"><b>3 Safety check</b><span>Consent, do-not-call, calling hours by the customer's country, caller ID. Must be cleared.</span></div>
+    <div><b>4 Test on yourself</b><span>The agent calls your phone with sample details.</span></div>
+    <div><b>5 Dry run</b><span>Review 3 real contacts' scripts before dialling, without calling.</span></div>
+    <div class="gate"><b>6 Launch</b><span>Start now or schedule. Optionally start with 10% of the list.</span></div>
+  </div>
+  <div class="stage" style="margin-top:16px">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Calling campaign · Step 3 · Safety check</div>
+      <div class="win-body">
+        <div class="m-title">Where are your customers?</div>
+        <div class="m-sub">We apply calling hours and consent rules for each country you pick.</div>
+        <div class="q"><div class="ql">Countries you will call <span class="pin">1</span></div>
+          <div class="input f" style="flex-wrap:wrap;gap:6px;min-height:42px"><span class="pill info">United States ×</span><span class="pill info">India ×</span><span class="muted small">Search or add a country</span></div>
+          <div class="list" style="margin-top:6px">
+            <div class="li"><span class="cb on" style="border-color:var(--primary);background:var(--primary)"></span><div class="grow"><b>United States</b></div></div>
+            <div class="li"><span class="cb on" style="border-color:var(--primary);background:var(--primary)"></span><div class="grow"><b>India</b></div></div>
+            <div class="li"><span class="cb"></span><div class="grow"><b>United Arab Emirates</b></div></div>
+          </div>
+        </div>
+        <div class="q"><div class="ql">What we will apply <span class="pin">2</span></div>
+          <div class="list" style="margin-top:0">
+            <div class="li"><span class="dot g"></span><div class="grow"><b>Calling hours</b><span>United States 9 am to 8 pm · India 9 am to 7 pm (customer's local time)</span></div><span class="pill ok">Applied</span></div>
+            <div class="li"><span class="dot g"></span><div class="grow"><b>Do-not-call and opt-outs</b><span>12 contacts will be skipped</span></div><span class="pill ok">Applied</span></div>
+            <div class="li"><span class="dot y"></span><div class="grow"><b>Consent</b><span>I confirm these customers agreed to be called</span></div><span class="btn sm">Confirm</span></div>
+          </div>
+        </div>
+        <div class="banner warn"><span class="dot y"></span><div>The hours and rules above are examples. The real values per country need legal sign-off before build.</div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>Multi-select country dropdown</b><span>The user picks every country they call. Contacts from a file are matched by country code, and any country found in the list but not picked is flagged.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Rules follow the countries</b><span>Calling hours, do-not-call checks and the consent wording change with the selection. The user sees what was applied, in plain words.</span></div></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>The user is told what's happening</h3>
+      <div class="list" style="margin-top:10px">
+        <div class="li"><span class="dot b"></span><div class="grow"><b>Campaign started</b><span>"Confirm tomorrow's appointments: calling 128 people until 6 pm."</span></div></div>
+        <div class="li"><span class="dot y"></span><div class="grow"><b>Paused automatically</b><span>"5 calls in a row weren't answered. Your caller number may be flagged. Review."</span></div><span class="btn sm">Review</span></div>
+        <div class="li"><span class="dot y"></span><div class="grow"><b>Needs you</b><span>"3 customers asked for a callback from a person."</span></div><span class="btn sm">Open</span></div>
+        <div class="li"><span class="dot g"></span><div class="grow"><b>Finished</b><span>"128 called · 41 confirmed · 9 rescheduled · 14 no answer."</span></div><span class="btn sm">See results</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Where they hear it</h3>
+      <ul>
+        <li>Bell in the header, and an item on Home, for anything that needs action.</li>
+        <li>Email for pause, failure and finish, so a closed browser tab doesn't hide a problem.</li>
+        <li>Quiet by default for routine progress. Per-campaign setting: "Tell me only when something needs me".</li>
+        <li>Plain outcomes, not call codes: Goal reached, Callback asked, No answer, Not interested, Asked not to be called.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Calling rules differ by country. The safety check should be configured with legal input. I have not researched specific regulations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 LIVE -->
+<section class="block" id="live">
+  <div class="sec-head"><span class="num">6</span><div><h2>Go live: start small</h2><p>Replaces a single "Go live" button with a readiness view and a staged start. Staged rollout is how Fin recommends deploying.</p></div></div>
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i>&nbsp; Go live</div>
+      <div class="win-body">
+        <div class="m-title">Ready to start work?</div>
+        <div class="list">
+          <div class="li"><span class="dot g"></span><div class="grow"><b>It knows your business</b></div><span class="pill ok">Done</span></div>
+          <div class="li"><span class="dot y"></span><div class="grow"><b>2 sources failed</b><span>Questions about store locations will go to your team</span></div><span class="btn sm">Fix</span></div>
+          <div class="li"><span class="dot g"></span><div class="grow"><b>Chat rehearsed · 4 of 4 checks passed</b></div><span class="pill ok">Done</span></div>
+          <div class="li"><span class="dot y"></span><div class="grow"><b>Calls not rehearsed</b><span>You haven't heard it on a call yet</span></div><span class="btn sm">Try a call</span></div>
+          <div class="li"><span class="dot g"></span><div class="grow"><b>Team is ready to take over</b><span>2 teammates invited</span></div><span class="pill ok">Done</span></div>
+        </div>
+        <div class="q"><div class="ql">How do you want to start? <span class="pin">1</span></div>
+          <div class="opt on"><span class="cb rb"></span><div><b>Start small <span class="pill info">Recommended</span></b><span class="s">Chat: only visitors on your help and product pages. Calls: only outside office hours. Widen whenever you like.</span></div></div>
+          <div class="opt"><span class="cb rb"></span><div><b>Draft mode</b><span class="s">Agent suggests replies; your team approves each one</span></div></div>
+          <div class="opt"><span class="cb rb"></span><div><b>Everyone, everywhere</b></div></div>
+        </div>
+        <div class="row spread" style="margin-top:16px"><span class="small muted">You can switch it off in one click</span><span class="btn pri">Go live</span></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="k">1</span><div><b>The default is the careful option</b><span>A beginner who clicks the big button gets a small, safe start. A "week one" review (see Coach) suggests when to widen.</span></div></div>
+      <div class="note"><span class="k">2</span><div><b>Open issues are shown, not hidden</b><span>Failed sources and untested channels appear as items, each with a fix. Go live is never forbidden for them; it is informed.</span></div></div>
+      <div class="note"><span class="k">3</span><div><b>Connect channels here, not earlier</b><span>Phone number, website snippet, WhatsApp. Setup so far worked without any of them, so nobody gets stuck on a technical task before seeing value.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 COACH -->
+<section class="block" id="coach">
+  <div class="sec-head"><span class="num">7</span><div><h2>Coach: the agent keeps improving</h2><p>After go-live, Home becomes a short weekly to-do list. This keeps the rehearsal habit (see a problem, fix it on the spot) going with real customers.</p></div></div>
+  <div class="win">
+    <div class="win-bar"><i></i><i></i><i></i>&nbsp; Home · after going live</div>
+    <div class="win-body">
+      <div class="row spread"><div><div class="m-title">Your agent this week</div><div class="m-sub">Maison Lumière Assistant · live on chat, calls after hours</div></div><div class="row"><span class="pill ok">Answered 212 on its own</span><span class="pill info">18 handed to your team</span></div></div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card" style="box-shadow:none"><h3>7 questions it couldn't answer</h3><p>Teach it once, and it answers next time.</p><div style="margin-top:10px"><span class="btn sm pri">Teach answers</span></div></div>
+        <div class="card" style="box-shadow:none"><h3>3 calls to review</h3><p>Flagged for a long silence or an upset customer.</p><div style="margin-top:10px"><span class="btn sm pri">Review calls</span></div></div>
+        <div class="card" style="box-shadow:none"><h3>Ready to widen?</h3><p>The agent did well on help pages. Add product pages?</p><div style="margin-top:10px"><span class="btn sm pri">Widen rollout</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section class="block" id="alerts">
+  <div class="sec-head"><div><h2>Notifications and failure handling</h2><p>One rule: anything that needs the user shows in the product first, then by email if it is still open.</p></div></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Event</th><th>In the product</th><th>Email</th><th>Message example</th></tr></thead>
+      <tbody>
+        <tr><td>A knowledge source failed</td><td>Red dot on "What it knows", Home task, bell. Inline on the Teach and Go-live screens</td><td>After 1 hour if still open</td><td>"2 pages couldn't be read. Your agent can't answer store-location questions yet. Fix in a minute."</td></tr>
+        <tr><td>A source failed on re-sync</td><td>Warning on the source, bell</td><td>Daily digest</td><td>"We couldn't refresh your policies page. Your agent is using the last good copy."</td></tr>
+        <tr><td>Training finished</td><td>Ready meter, toast</td><td>No</td><td>"Your agent has learned 61 pages. Meet it."</td></tr>
+        <tr><td>Voice word flagged in a test call</td><td>Inline on the transcript</td><td>No</td><td>"'Maison Lumière' may have been mispronounced. Fix it."</td></tr>
+        <tr><td>Phone number or caller ID not verified</td><td>Go-live item, banner on calling pages</td><td>Yes</td><td>"We need to verify your number before the agent can call."</td></tr>
+        <tr><td>Campaign started, paused, finished</td><td>Bell, Home, campaign page</td><td>Pause and finish: yes. Start: optional</td><td>See the Outbound section.</td></tr>
+        <tr><td>Questions agent couldn't answer</td><td>Home weekly card</td><td>Weekly digest</td><td>"7 questions it couldn't answer this week."</td></tr>
+        <tr><td>Agent switched off for a problem</td><td>Full-width banner, bell</td><td>Immediately</td><td>"Your agent paused itself. Customers are being sent to your team. Here is why."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- VARIANTS -->
+<section class="block" id="variants">
+  <div class="sec-head"><div><h2>What each choice changes</h2><p>One journey, with parts shown or hidden by the user's answers in step 1. Nothing here needs the user to know the product names.</p></div></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Stage</th><th>Chat only</th><th>Calls in</th><th>Calls out</th><th>Chat + calls</th></tr></thead>
+      <tbody>
+        <tr><td>1 Hire</td><td>Same screen</td><td>Same screen</td><td>Same screen</td><td>Same screen</td></tr>
+        <tr><td>2 Teach</td><td>Website, files, text</td><td>Same, plus menu, hours, services</td><td>Same, plus offers and call topics</td><td>Union</td></tr>
+        <tr><td>3 Goals</td><td>Support, leads, bookings</td><td>Support, bookings, messages</td><td>Confirm, remind, feedback, follow up</td><td>All that apply</td></tr>
+        <tr><td>4 Shape</td><td>Name, tone, greeting, colour</td><td>Adds voice, pace, pronunciation, understood words</td><td>Same as calls in, plus an outbound greeting</td><td>One identity, plus voice</td></tr>
+        <tr><td>5 Rehearse</td><td>Chat panel</td><td>Voice-in panel</td><td>Voice-out panel</td><td>Chat plus call panel</td></tr>
+        <tr><td>6 Go live</td><td>Website snippet, socials</td><td>Phone number, website call button</td><td>Caller ID, safety check</td><td>All</td></tr>
+        <tr><td>"Team steps in" = yes</td><td>Live Chat inbox</td><td>Transfer to a teammate's phone</td><td>Callback task for the team</td><td>Inbox plus call transfer</td></tr>
+        <tr><td>"Team steps in" = no</td><td>Agent takes a message and emails you</td><td>Agent takes a voicemail-style message</td><td>Agent logs a callback request</td><td>Both</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Words we change</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Today</th><th>Proposed</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Live Chat &amp; AI Agent / Voice Agent / All-in-One</td><td>"Hire your AI agent" with channels</td><td>Users know where customers reach them, not product names</td></tr>
+        <tr><td>Knowledge</td><td>What it knows</td><td>Reads like a person</td></tr>
+        <tr><td>Configuration, Guardrails</td><td>The job, Rules</td><td>Matches the hiring story</td></tr>
+        <tr><td>Playground</td><td>Rehearsal</td><td>Says what to do there</td></tr>
+        <tr><td>Calling job</td><td>Calling campaign</td><td>Common phrase for non-technical users (confirm with your team)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- OPEN -->
+<section class="block" id="open">
+  <div class="sec-head"><div><h2>Decisions made, and what is still open</h2><p>The first four were confirmed by you. The last two are still mine to propose.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>1. Team question: confirmed <span class="pill ok">Decided</span></h3><p>"Live Chat + AI" vs "AI only" is asked as "who steps in when the agent can't help".</p></div>
+    <div class="card"><h3>2. Goal tracking: confirmed <span class="pill ok">Decided</span></h3><p>Goal outcomes are reported in the Agent analytics dashboard. Each goal card's success sentence becomes a metric there.</p></div>
+    <div class="card"><h3>3. Pronunciation: confirmed <span class="pill ok">Decided</span></h3><p>Enhance the current pronunciation feature rather than replace it. See the Shape section.</p></div>
+    <div class="card"><h3>4. Outbound countries: confirmed <span class="pill ok">Decided</span></h3><p>A multi-select country dropdown in the safety check. Exact rules per country still need legal sign-off.</p></div>
+    <div class="card"><h3>5. How much of Step 1 and 2 stays?</h3><p>The prototype's existing crawl-failure options (robots.txt, firewall, store connect) are good and I keep them as the fixes. The change is where they appear and that failures persist.</p></div>
+    <div class="card"><h3>6. Prototype scope</h3><p>When you approve, I suggest rebuilding in this order: Hire and Teach, then Rehearse, then Voice words, then Goals, then Outbound and Go live.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Journey proposal built from the REVE Chat Onboarding prototype V11.8.18 and public competitor documentation. Wireframes show structure and copy, not final visuals.</div></footer>
+</body>
+</html>
