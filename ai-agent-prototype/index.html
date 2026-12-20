@@ -4111,17 +4111,23 @@ function callPanel(kind){
 }
 function reviewPanel(c){
  const open=c.lines.filter(l=>l.flag&&!l.done).length;
- return `<div class="phone"><div class="ph-head" style="background:var(--off-60);color:var(--black)"><span>After the call · ${fmt(c.secs)}</span><span class="pill ${open?'warn':'ok'}">${open?open+' to review':'All clear'}</span></div><div class="review">
- ${c.kind==='out'?`<div class="res">Goal reached: appointment confirmed</div>`:''}
- ${c.lines.map((l,i)=>{
-  const txt=esc(l.text.replace(/\u0001|\u0002/g,''));
-  let h=`<div class="tl ${l.who}"><span class="who">${l.who==='a'?'Agent':'You'}</span>${txt}${l.flag&&!l.done?` <span class="pill bad">${l.flag}</span>`:''}${l.flag&&l.done?' <span class="pill ok">Fixed</span>':''}</div>`;
+ const turns=c.lines.map((l,i)=>{
+  const txt=esc(clean(l.text));
+  if(l.who==='u')return `<div class="rw-row rw-row-user pg-me"><div class="rw-bubble rw-bubble-user">${txt}</div></div>`;
+  let meta,bar='';
   if(l.flag&&!l.done){
-   h+=`<div class="acts">${l.flag==='Mispronounced'?`<button class="hl" data-act="rvfixp" data-i="${i}">Fix pronunciation</button>`:`<button class="hl" data-act="rvterm" data-i="${i}">Add as understood word</button>`}<button data-act="rvdismiss" data-i="${i}">Not an issue</button></div>`;
-   if(S.fix==='rv'+i)h+=`<div class="fixbox"><b>Fix "${esc(BN())}"</b><div class="row"><input id="rvsay" type="text" data-bind="tmp.rvsay" value="${esc(S.tmp.rvsay!=null?S.tmp.rvsay:'may-ZOHN loo-mee-AIR')}" style="flex:1;min-width:120px"><button class="btn sm" data-act="hear" data-k="rvsay">Hear it</button></div><div class="acts"><button class="hl" data-act="rvsave" data-i="${i}">Save</button></div></div>`;
-  }
-  return h;}).join('')}
- <div class="row" style="margin-top:6px"><button class="btn sm" data-act="${c.kind==='out'?'outagain':'startcall'}" data-id="in">Call again</button></div></div></div>`;
+   meta=`<div class="pg-meta"><span class="srcchip warn">${oic('alertc',13)}${esc(l.flag)}</span></div>`;
+   bar=`<div class="rvbar" role="group" aria-label="Review this line"><span class="rvq">Review this line</span><button class="rvb bad" data-act="${l.flag==='Mispronounced'?'rvfixp':'rvterm'}" data-i="${i}">${oic('thumbdown',15)}${l.flag==='Mispronounced'?'Fix pronunciation':'Add as understood word'}</button><span class="rvsep"></span><button class="rvb" data-act="rvdismiss" data-i="${i}">Not an issue</button></div>`;
+   if(S.fix==='rv'+i)bar+=`<div class="revbox gap"><b class="t13">How should "${esc(BN())}" sound?</b><div class="row g8" style="margin-top:8px"><input class="inp" id="rvsay" data-bind="tmp.rvsay" value="${esc(S.tmp.rvsay!=null?S.tmp.rvsay:'may-ZOHN loo-mee-AIR')}" style="flex:1;min-width:120px"><button class="btn sm" data-act="hear" data-k="rvsay">Hear it</button></div><div class="row g8" style="margin-top:8px"><button class="btn p sm" data-act="rvsave" data-i="${i}">Save</button></div></div>`;
+  }else meta=`<div class="pg-meta"><span class="srcchip">${oic('check',13)}Answered</span>${l.flag===null&&l.done?'':''}</div>${l.done&&l.fixed?'':''}`;
+  if(l.done&&l.flag!==undefined&&l.flag!==null)meta+=`<div class="checkline ok-t">${oic('check',13)}Fixed · call again to check</div>`;
+  return `<div class="pg-turn"><span class="pg-av">${agav(28)}</span><div class="pg-col"><div class="rw-msg"><div class="rw-row"><div class="rw-bubble">${txt}</div></div></div>${meta}${bar}</div></div>`;
+ }).join('');
+ const sum=`<div class="vsumm"><div class="row g8"><span class="icbox sm green">${oic('check',14)}</span><div class="grow"><div class="b6 t13">The summary your team gets after every call</div><div class="t12 muted">With the recording and transcript.</div></div></div><div class="vsumm-g"><span class="k">${c.kind==='out'?'Customer':'Caller'}</span><span>Test call from your browser · ${fmt(c.secs)}</span>${c.kind==='out'?`<span class="k">Goal</span><span>Reached: appointment confirmed</span>`:`<span class="k">Wanted</span><span>Delivery, returns and payment questions</span>`}<span class="k">Next step</span><span class="b5">${open?open+' line'+(open>1?'s':'')+' to review above':'Nothing to fix. Ready to go live.'}</span></div></div>`;
+ const html=`<div class="pg-c" style="height:100%"><div class="pg-c-h"><span class="t13 b6 grow">Call transcript</span><span class="pill ${open?'warn':'ok'}">${open?open+' to review':'All clear'}</span></div>
+ <div class="pg-thread" id="thread"><div class="inner"><div class="rw rw-lightbrand" style="--rw-accent:${S.color}"><div class="vcall-div"><span>Test call · ${fmt(c.secs)}</span></div>${turns}${sum}</div></div></div>
+ <div class="pg-comp"><div class="inner"><div class="row g8"><button class="btn p" data-act="${c.kind==='out'?'outagain':'startcall'}" data-id="in">${oic('phone',15)}Call again</button></div><div class="t12 muted mt8 row g6">${oic('lock',12)}Private test call. No real callers.</div></div></div></div>`;
+ return `<div style="width:100%;min-width:0">`+shWrap('rv',html,'height:640px;border:1px solid var(--border);border-radius:12px;overflow:hidden')+`</div>`;
 }
 function outPanel(){
  const c=S.call&&S.call.kind==='out'&&S.call.mode==='full'?S.call:null;
